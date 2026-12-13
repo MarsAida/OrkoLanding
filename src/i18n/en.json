@@ -234,8 +234,8 @@
         "name": "Built together",
         "audience": "For needs that don't fit a template.",
         "points": [
-          "A template of your own, with its own setup screen and dashboard.",
-          "Integrations built for the systems you use.",
+          "We adapt the flow to your business processes with you, drawing on what we've learned in production.",
+          "We build the template and integrations you need.",
           "An isolated installation that's yours alone."
         ],
         "cta": "Book a demo",
@@ -319,7 +319,7 @@
       },
       {
         "question": "Do we need a technical team?",
-        "answer": "Not for templates; filling in the form is enough. When you build your own flow, the drag-and-drop editor and Copilot make the work easier. If you prefer, our team handles the setup from start to finish.",
+        "answer": "Not for templates; filling in the form is enough. When you build your own flow, the drag-and-drop editor and Copilot make the work easier. If you prefer, our team handles the setup from start to finish, and shares what we've learned in production while designing the flow and fitting it to your processes.",
         "anchor": ""
       },
       {
@@ -381,7 +381,7 @@
     },
     "steps": [
       "We listen to your use case and how you work today.",
-      "We show on screen how it would be built in Orko.",
+      "We share what has worked in similar cases and show how it would be built in Orko.",
       "We scope the work and timeline together."
     ]
   },

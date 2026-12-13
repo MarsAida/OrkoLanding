@@ -234,8 +234,8 @@
         "name": "Birlikte geliştirelim",
         "audience": "İhtiyacı şablonlara sığmayanlar için.",
         "points": [
-          "Size özel şablon; kendi kurulum ekranı ve panosuyla.",
-          "Kullandığınız sistemlere özel entegrasyon.",
+          "Akışı iş süreçlerinize birlikte uyarlarız; sahadaki deneyimimizle.",
+          "Size özel şablon ve entegrasyon geliştiririz.",
           "Yalnızca size ait, izole kurulum."
         ],
         "cta": "Demo isteyin",
@@ -319,7 +319,7 @@
       },
       {
         "question": "Kullanmak için teknik ekip gerekir mi?",
-        "answer": "Şablonlarda gerekmez; formu doldurmanız yeterli. Kendi akışınızı kurarken sürükle-bırak editör ve Copilot işi kolaylaştırır. İsterseniz kurulumu baştan sona bizim ekibimiz yapar.",
+        "answer": "Şablonlarda gerekmez; formu doldurmanız yeterli. Kendi akışınızı kurarken sürükle-bırak editör ve Copilot işi kolaylaştırır. İsterseniz kurulumu baştan sona bizim ekibimiz yapar; akışı tasarlarken ve iş süreçlerinize uyarlarken sahada edindiğimiz deneyimi de paylaşırız.",
         "anchor": ""
       },
       {
@@ -381,7 +381,7 @@
     },
     "steps": [
       "Senaryonuzu ve bugün nasıl çalıştığınızı dinleriz.",
-      "Orko'da nasıl kurulacağını ekranda gösteririz.",
+      "Benzer işlerde neyin işe yaradığını paylaşır, Orko'da nasıl kurulacağını gösteririz.",
       "Süreyi ve kapsamı birlikte çıkarırız."
     ]
   },
