@@ -94,11 +94,11 @@
       },
       {
         "title": "In-store voice assistant",
-        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
+        "body": "Talks one-on-one with shoppers at the kiosk; compares products, gives stock and product details, and answers in the shopper's language."
       },
       {
         "title": "A helper for store teams",
-        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting."
+        "body": "Sales staff check stock, similar products and technical details from their phone, and keep product knowledge fresh with training content and short quizzes."
       },
       {
         "title": "Sales analysis",
@@ -170,26 +170,19 @@
         "compare": [
           "Cast iron · 7 pieces",
           "Steel · 9 pieces"
-        ]
+        ],
+        "tag": "Multilingual"
       },
       "staff": {
         "label": "Store team",
-        "question": "Which stores have this coffee machine in white?",
-        "answer": "In stock at three stores:",
-        "stores": [
-          [
-            "Ankara",
-            "4 left"
-          ],
-          [
-            "Izmir",
-            "2 left"
-          ],
-          [
-            "Bursa",
-            "1 left"
-          ]
-        ]
+        "tag": "Product training",
+        "question": "Quick quiz: which hobs does this cookware set work on?",
+        "options": [
+          "Gas hobs only",
+          "All hobs, including induction",
+          "Electric hobs only"
+        ],
+        "progress": "Question 2 / 5"
       },
       "sales": {
         "label": "Sales analysis",

@@ -94,11 +94,11 @@
       },
       {
         "title": "Mağazada sesli asistan",
-        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
+        "body": "Kioskta müşteriyle birebir, sesli konuşur; ürünleri karşılaştırır, stok ve ürün bilgisini verir, müşterinin dilinde yanıtlar."
       },
       {
         "title": "Mağaza ekibinin yardımcısı",
-        "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez."
+        "body": "Satış danışmanı stoğu, benzer ürünü ve teknik bilgiyi telefonundan sorar; eğitim içerikleri ve kısa sınavlarla ürün bilgisini tazeler."
       },
       {
         "title": "Satış analizi",
@@ -170,26 +170,19 @@
         "compare": [
           "Döküm · 7 parça",
           "Çelik · 9 parça"
-        ]
+        ],
+        "tag": "Çok dilli"
       },
       "staff": {
         "label": "Mağaza ekibi",
-        "question": "Bu kahve makinesinin beyazı hangi mağazalarda var?",
-        "answer": "Üç mağazada stokta:",
-        "stores": [
-          [
-            "Ankara",
-            "4 adet"
-          ],
-          [
-            "İzmir",
-            "2 adet"
-          ],
-          [
-            "Bursa",
-            "1 adet"
-          ]
-        ]
+        "tag": "Ürün eğitimi",
+        "question": "Kısa sınav: Bu tencere seti hangi ocaklarda kullanılır?",
+        "options": [
+          "Yalnızca gazlı ocak",
+          "İndüksiyon dahil tüm ocaklar",
+          "Yalnızca elektrikli ocak"
+        ],
+        "progress": "Soru 2 / 5"
       },
       "sales": {
         "label": "Satış analizi",

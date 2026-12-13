@@ -38,6 +38,8 @@ const beyondIcons = { umvion: 'phone', alarko: 'message-square' } as const;
 /** Satır sırasıyla panel içeriği: hepsi kodla çizilmiş, temsilî sahneler (gerçek ekran görüntüsü değil). */
 /** Sıra `karaca.uses` ile aynı. */
 const scenes = ['aida', 'kiosk', 'staff', 'sales', 'reviews', 'survey'] as const;
+/** Sınav kartında işaretli görünen seçenek (çeviri dosyalarındaki `scenes.staff.options` sırasına göre). */
+const QUIZ_PICK = 1;
 const WAVE = [0.4, 0.7, 0.5, 0.9, 1, 0.8, 0.55, 0.75, 0.45];
 const BARS = [1, 0.72, 0.5, 0.36];
 const sc = k.scenes;
@@ -107,9 +109,12 @@ const sc = k.scenes;
                 </div>
               ) : scene === 'kiosk' ? (
                 <div class="card" aria-hidden="true">
-                  <p class="card__meta">
-                    <Icon name="mic" size={16} />
-                    {sc.kiosk.label}
+                  <p class="card__meta card__meta--split">
+                    <span>
+                      <Icon name="mic" size={16} />
+                      {sc.kiosk.label}
+                    </span>
+                    <span class="card__tag">{sc.kiosk.tag}</span>
                   </p>
                   <span class="card__wave">
                     {WAVE.map((h, b) => (
@@ -128,20 +133,28 @@ const sc = k.scenes;
                 </div>
               ) : scene === 'staff' ? (
                 <div class="card" aria-hidden="true">
-                  <p class="card__meta">
-                    <Icon name="users" size={16} />
-                    {sc.staff.label}
+                  <p class="card__meta card__meta--split">
+                    <span>
+                      <Icon name="users" size={16} />
+                      {sc.staff.label}
+                    </span>
+                    <span class="card__tag">{sc.staff.tag}</span>
                   </p>
-                  <p class="card__bubble card__bubble--a">{sc.staff.question}</p>
-                  <p class="card__bubble card__bubble--q">{sc.staff.answer}</p>
+                  <p class="card__bubble card__bubble--q">{sc.staff.question}</p>
                   <ul class="stock" role="list">
-                    {sc.staff.stores.map(([store, count], n) => (
-                      <li style={`--i:${n}`}>
-                        <span>{store}</span>
-                        <span class="stock__count">{count}</span>
+                    {sc.staff.options.map((option, n) => (
+                      <li class:list={[n === QUIZ_PICK && 'is-picked']} style={`--i:${n}`}>
+                        <span>{option}</span>
+                        {n === QUIZ_PICK && <Icon name="check" size={16} />}
                       </li>
                     ))}
                   </ul>
+                  <div class="card__progress">
+                    <span>{sc.staff.progress}</span>
+                    <span class="card__bar">
+                      <span />
+                    </span>
+                  </div>
                 </div>
               ) : scene === 'sales' ? (
                 <div class="card" aria-hidden="true">
@@ -589,6 +602,20 @@ const sc = k.scenes;
     border-radius: 8px;
     background: var(--mist);
     font-weight: 500;
+  }
+
+  .stock li.is-picked {
+    background: var(--mint-soft);
+    box-shadow: inset 0 0 0 1.5px var(--mint-strong);
+    font-weight: 600;
+  }
+
+  .card__tag {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--mist);
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
   .stock__count {
