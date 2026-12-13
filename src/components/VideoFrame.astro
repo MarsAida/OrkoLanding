@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 
 const items = Array.isArray(media) ? media : [media];
-const widths = [640, 960, 1280, 1600, 2000];
+const widths = [640, 960, 1280, 1600, 2000, 2480];
 
 const layers = await Promise.all(
   items.map(async (item, index) => {
@@ -67,6 +67,7 @@ const layers = await Promise.all(
           <div
             class:list={['frame__layer', item.fit === 'contain' && 'frame__layer--contain']}
             data-layer={item.id}
+            style={item.focus ? `--focus:${item.focus}` : undefined}
             data-active={active ? '' : undefined}
             aria-hidden={active ? undefined : 'true'}
           >
@@ -170,6 +171,18 @@ const layers = await Promise.all(
 
   .frame__viewport {
     overflow: hidden;
+  }
+
+  /* Durağan görsel seçiliyken çok yavaş yakınlaşma; videoda uygulanmaz. */
+  :global(.motion) .frame__layer[data-active] img.frame__media {
+    transform-origin: var(--focus, 50% 50%);
+    animation: frame-zoom 7s linear forwards;
+  }
+
+  @keyframes frame-zoom {
+    to {
+      transform: scale(1.04);
+    }
   }
 
   .frame__layer--contain {

@@ -5,7 +5,7 @@
     "langShort": "EN",
     "langName": "English",
     "title": "Orko | Enterprise AI agent platform",
-    "description": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants run on Orko every day.",
+    "description": "Build, test and run AI agents that chat, talk and handle phone calls, all from one place. Karaca's assistants run on Orko every day.",
     "ogImageAlt": "Orko: AI agents, proven in production."
   },
   "a11y": {
@@ -26,7 +26,8 @@
     "capabilities": "capabilities",
     "faq": "faq",
     "demo": "demo",
-    "faqData": "faq-data"
+    "faqData": "faq-data",
+    "product": "product"
   },
   "nav": {
     "karaca": "Orko at Karaca",
@@ -40,13 +41,28 @@
   "hero": {
     "eyebrow": "Enterprise AI agent platform",
     "title": "AI agents, proven in production.",
-    "lead": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
+    "lead": "Build, test and run AI agents that chat, talk and handle phone calls, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free",
     "trialNote": "Free account, no credit card. Try your first assistant in minutes.",
     "chat": {
-      "customer": "Looking for a gift for my mom, around $60.",
-      "agent": "I found three tea sets in your budget. Want to see the ones in stock?"
+      "scenes": [
+        {
+          "label": "Mobile app",
+          "customer": "Looking for a gift for my mom, around $60.",
+          "agent": "I found three tea sets in your budget. Want to see the ones in stock?"
+        },
+        {
+          "label": "In-store kiosk",
+          "customer": "What's the difference between these two pot sets?",
+          "agent": "The left one is cast iron, the right one steel. The right one also works on induction."
+        },
+        {
+          "label": "Phone",
+          "customer": "My order still hasn't arrived.",
+          "agent": "I've opened a ticket and passed it to the team. Could you confirm your number?"
+        }
+      ]
     }
   },
   "karaca": {
@@ -71,46 +87,77 @@
       }
     ],
     "title": "What Karaca does with Orko today",
-    "imageAlt": "The Aida shopping assistant in the Karaca mobile app",
     "uses": [
       {
         "title": "Shopping assistant — Aida",
-        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
+        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns.",
+        "imageAlt": "The Aida shopping assistant in the Karaca mobile app"
       },
       {
         "title": "In-store voice assistant",
-        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
+        "body": "Talks with shoppers at the kiosk; compares products and gives stock information.",
+        "imageAlt": "Voice assistant kiosks in a Karaca store"
       },
       {
         "title": "A helper for store teams",
-        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting."
+        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting.",
+        "imageAlt": "The store-team assistant on a staff member's phone"
       },
       {
         "title": "Review analysis and summaries",
-        "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page."
+        "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page.",
+        "imageAlt": ""
       },
       {
         "title": "Employee satisfaction survey",
-        "body": "Calls employees on behalf of HR and runs the survey by voice."
+        "body": "Calls employees on behalf of HR and runs the survey by voice.",
+        "imageAlt": ""
       },
       {
         "title": "Sales analysis — Luma",
-        "body": "Examines sales data and answers a manager's question with a report."
+        "body": "Examines sales data and answers a manager's question with a report.",
+        "imageAlt": "The Luma sales analysis assistant on a phone"
       }
     ],
     "beyond": {
-      "label": "Beyond Karaca",
+      "title": "Not just Karaca.",
       "items": {
         "umvion": {
           "logoAlt": "Umvion",
-          "name": "Umvion",
-          "body": "Orko's voice agent answers callers to its support line and passes the ticket to the team by email or Teams."
+          "channel": "Phone",
+          "title": "A support assistant on the phone",
+          "body": "Orko's voice agent answers callers to the support line and passes the ticket to the team by email or Teams."
         },
         "alarko": {
           "logoAlt": "Alarko Carrier",
-          "name": "Alarko Carrier",
+          "channel": "Web and mobile",
+          "title": "A digital advisor",
           "body": "Is building the digital advisor for its web and mobile channels on Orko."
         }
+      }
+    },
+    "listLabel": "Uses at Karaca",
+    "scenes": {
+      "reviews": {
+        "source": "Marketplace reviews",
+        "count": "1,248 reviews",
+        "likedLabel": "Liked",
+        "liked": [
+          "Easy to clean",
+          "Looks stylish"
+        ],
+        "complaintsLabel": "Complaints",
+        "complaints": [
+          "Loose lid"
+        ],
+        "summary": "Buyers like how easy it is to clean and how it looks; a loose lid is the most common complaint."
+      },
+      "survey": {
+        "title": "Employee satisfaction survey",
+        "duration": "01:42",
+        "question": "How would you rate your workload from 1 to 5?",
+        "answer": "I'd say four.",
+        "progress": "Question 3 of 8"
       }
     }
   },
@@ -152,39 +199,11 @@
         "note": "That's how Karaca's employee survey came about."
       }
     },
-    "footnote": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us.",
-    "showcase": {
-      "title": "See Orko at work.",
-      "pause": "Pause autoplay",
-      "play": "Resume autoplay",
-      "tryLink": "Try this template",
-      "items": {
-        "tplSurvey": {
-          "name": "Voice Survey",
-          "sentence": "Orko calls, asks and collects the answers."
-        },
-        "tplQa": {
-          "name": "E-commerce Q&A",
-          "sentence": "Answers marketplace questions with your store's knowledge."
-        },
-        "tplAgent": {
-          "name": "Agent",
-          "sentence": "An assistant on your site that speaks from your own knowledge."
-        },
-        "flowBuild": {
-          "name": "Flow editor",
-          "sentence": "Lay out your business rules by drag and drop, or describe them to Copilot."
-        },
-        "flowDebug": {
-          "name": "Step-by-step testing",
-          "sentence": "See what went in, what came out and which decision was made at every step."
-        }
-      }
-    }
+    "footnote": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us."
   },
   "channels": {
     "title": "Build once, run on every channel.",
-    "body": "The same agent chats on your site, talks in your stores, picks up the phone and works through thousands of records in the background, with the same knowledge, tools and rules everywhere.",
+    "body": "The same agent chats on your site, talks in your stores, handles phone calls and works through thousands of records in the background, with the same knowledge, tools and rules everywhere.",
     "items": [
       {
         "name": "Chat widget",
@@ -200,7 +219,7 @@
       },
       {
         "name": "Phone",
-        "example": "Umvion's support line"
+        "example": "Inbound and outbound calls"
       },
       {
         "name": "Batch jobs",
@@ -222,7 +241,7 @@
     "items": {
       "voice": {
         "title": "Voice and phone",
-        "body": "It talks in real time, stops when interrupted and switches to the caller's language. Mid-conversation, it connects to your systems and gets things done."
+        "body": "It talks in real time, stops when interrupted and switches to the other person's language. It places calls or answers incoming ones, and connects to your systems to get things done mid-conversation."
       },
       "approval": {
         "title": "Human approval",
@@ -348,5 +367,33 @@
     "flowBuild": "An agent flow in the Orko flow editor",
     "flowDebug": "An agent flow in the Orko flow editor",
     "flowLive": "An agent flow in the Orko flow editor"
+  },
+  "showcase": {
+    "title": "See Orko at work.",
+    "pause": "Pause autoplay",
+    "play": "Resume autoplay",
+    "tryLink": "Try this template",
+    "items": {
+      "tplSurvey": {
+        "name": "Voice Survey",
+        "sentence": "Orko calls, asks and collects the answers."
+      },
+      "tplQa": {
+        "name": "E-commerce Q&A",
+        "sentence": "Answers marketplace questions with your store's knowledge."
+      },
+      "tplAgent": {
+        "name": "Agent",
+        "sentence": "An assistant on your site that speaks from your own knowledge."
+      },
+      "flowBuild": {
+        "name": "Flow editor",
+        "sentence": "Lay out your business rules by drag and drop, or describe them to Copilot."
+      },
+      "flowDebug": {
+        "name": "Step-by-step testing",
+        "sentence": "See what went in, what came out and which decision was made at every step."
+      }
+    }
   }
 }

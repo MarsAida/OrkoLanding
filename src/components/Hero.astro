@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Icon, { type IconName } from './Icon.astro';
 import VideoFrame from './VideoFrame.astro';
 import { getMedia } from '../data/media';
 import { links } from '../data/links';
@@ -11,6 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
+const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
 ---
 
 <section class="hero surface-mint on-mint" aria-labelledby="hero-title">
@@ -34,12 +36,45 @@ const dict = t(locale);
         sizes="(min-width: 1100px) 990px, 124vw"
         eager
       />
-      {/* Dekoratif konuşma: müşteri yazar, ajan "yazıyor", ajan yanıtlar; döngüyle tekrar eder. */}
+      {/* Dekoratif: üç sahne (mobil uygulama, kiosk, telefon) sırayla oynar. Kart yüksekliği en uzun sahneye göre sabit. */}
       <div class="chat" aria-hidden="true">
-        <p class="chat__bubble chat__bubble--customer">{dict.hero.chat.customer}</p>
-        <div class="chat__reply">
-          <span class="chat__typing"><span></span><span></span><span></span></span>
-          <p class="chat__bubble chat__bubble--agent">{dict.hero.chat.agent}</p>
+        <div class="chat__scenes">
+          {
+            dict.hero.chat.scenes.map((scene, i) => (
+              <div class="scene" style={`--s:${i}`}>
+                <p class="scene__label">
+                  <Icon name={sceneIcons[i]} size={16} />
+                  {scene.label}
+                </p>
+                {i === 1 ? (
+                  <div class="bubble bubble--customer bubble--voice">
+                    <span class="wave">
+                      {[0.5, 0.9, 0.6, 1, 0.7, 0.85, 0.45].map((h, b) => (
+                        <span style={`--h:${h};--b:${b}`} />
+                      ))}
+                    </span>
+                    <span class="transcript">{scene.customer}</span>
+                  </div>
+                ) : (
+                  <p class="bubble bubble--customer">{scene.customer}</p>
+                )}
+                <div class="reply">
+                  <span class="typing">
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <div class="agent">
+                    {i === 1 && <Icon name="volume-2" size={16} class="agent__voice" />}
+                    <p class="bubble bubble--agent">{scene.agent}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="chat__dots">
+          {dict.hero.chat.scenes.map((_, i) => <span style={`--s:${i}`} />)}
         </div>
       </div>
     </div>
@@ -90,11 +125,9 @@ const dict = t(locale);
   .chat {
     position: relative;
     z-index: 1;
-    display: grid;
-    gap: 10px;
     width: 300px;
     margin-top: -24px;
-    padding: 16px;
+    padding: 14px 16px 12px;
     background: var(--paper);
     border-radius: var(--radius-media);
     box-shadow: 0 12px 40px rgb(11 43 38 / 0.18);
@@ -102,34 +135,95 @@ const dict = t(locale);
     line-height: 1.4;
   }
 
-  .chat__bubble {
+  /* Üç sahne aynı ızgara hücresinde: kart en uzun sahne kadar yüksek ve hiç zıplamaz. */
+  .chat__scenes {
+    display: grid;
+  }
+
+  .scene {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .scene:not(:first-child) {
+    visibility: hidden;
+  }
+
+  .scene__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .bubble {
     max-width: 88%;
     padding: 10px 14px;
     border-radius: 14px;
   }
 
-  .chat__bubble--customer {
+  .bubble--customer {
     justify-self: end;
     background: var(--mist);
     border-bottom-right-radius: 4px;
   }
 
-  /* Yazıyor göstergesi ve ajan balonu aynı hücrede: kartın yüksekliği hiç değişmez. */
-  .chat__reply {
+  .bubble--voice {
+    display: grid;
+    gap: 6px;
+  }
+
+  .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+  }
+
+  .wave span {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--ink-2);
+    transform: scaleY(calc(var(--h) * 0.6));
+  }
+
+  .reply {
     display: grid;
     justify-items: start;
   }
 
-  .chat__reply > * {
+  .reply > * {
     grid-area: 1 / 1;
   }
 
-  .chat__bubble--agent {
+  .agent {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .agent :global(.agent__voice) {
+    flex: none;
+    margin-bottom: 10px;
+    color: var(--ink-2);
+  }
+
+  .bubble--agent {
+    max-width: 100%;
     background: var(--mint-soft);
     border-bottom-left-radius: 4px;
   }
 
-  .chat__typing {
+  .agent:has(:global(.agent__voice)) .bubble--agent {
+    max-width: 88%;
+  }
+
+  .typing {
     display: inline-flex;
     gap: 4px;
     padding: 14px;
@@ -139,11 +233,30 @@ const dict = t(locale);
     opacity: 0;
   }
 
-  .chat__typing span {
+  .typing span {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: var(--ink-2);
+  }
+
+  .chat__dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .chat__dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink);
+    opacity: 0.2;
+  }
+
+  .chat__dots span:first-child {
+    opacity: 1;
   }
 
   /* ≥1100px: iki sütun, dikeyde ortalı. Çerçeve sağ sütunun solundan başlar ve ızgaranın
@@ -152,7 +265,7 @@ const dict = t(locale);
     .hero {
       display: flex;
       align-items: center;
-      height: max(600px, min(100svh - var(--nav-h), 680px));
+      height: max(600px, min(100svh - var(--nav-h), 640px));
       padding-block: 40px;
     }
 
@@ -204,7 +317,7 @@ const dict = t(locale);
   /* ---- Hareket (yalnızca html.motion) ---- */
 
   :global(.motion) .hero__text > * {
-    animation: reveal var(--dur-2) var(--ease) backwards;
+    animation: hero-in var(--dur-2) var(--ease) backwards;
     animation-delay: calc(100ms + var(--i) * 70ms);
   }
 
@@ -212,79 +325,168 @@ const dict = t(locale);
     animation: intro-right var(--dur-3) var(--ease) 150ms backwards;
   }
 
-  /* Döngü 8,5 sn: müşteri 0,3 sn'de, "yazıyor" 2,2–3,1 sn, ajan 3,1 sn'de; 3 sn bekler, silinir. */
-  :global(.motion) .chat__bubble--customer {
-    animation: chat-customer 8.5s var(--ease) 0.9s infinite both;
+  /* Döngü 21 sn: her sahne 7 sn (müşteri 0,3 sn'de, "yazıyor" 2,0–2,9 sn, yanıt 2,9 sn'de, ~3 sn
+     bekleme), sahneler arası 300ms çapraz solma. Sahne k'nin öğeleri k × 7 sn gecikmeyle oynar. */
+  :global(.motion) .scene {
+    visibility: visible;
+    animation: scene 21s linear infinite both;
+    animation-delay: calc(var(--s) * 7s);
   }
 
-  :global(.motion) .chat__typing {
-    animation: chat-typing 8.5s linear 0.9s infinite both;
+  :global(.motion) .bubble--customer {
+    animation: msg-customer 21s var(--ease) infinite both;
+    animation-delay: calc(var(--s) * 7s);
   }
 
-  :global(.motion) .chat__typing span {
+  :global(.motion) .transcript {
+    animation: msg-transcript 21s var(--ease) infinite both;
+    animation-delay: calc(var(--s) * 7s);
+  }
+
+  :global(.motion) .wave span {
+    animation: wave 21s ease-in-out infinite both;
+    animation-delay: calc(7s + var(--b) * 70ms);
+  }
+
+  :global(.motion) .typing {
+    animation: msg-typing 21s linear infinite both;
+    animation-delay: calc(var(--s) * 7s);
+  }
+
+  :global(.motion) .typing span {
     animation: chat-dot 0.9s ease-in-out infinite;
   }
 
-  :global(.motion) .chat__typing span:nth-child(2) {
+  :global(.motion) .typing span:nth-child(2) {
     animation-delay: 0.15s;
   }
 
-  :global(.motion) .chat__typing span:nth-child(3) {
+  :global(.motion) .typing span:nth-child(3) {
     animation-delay: 0.3s;
   }
 
-  :global(.motion) .chat__bubble--agent {
-    animation: chat-agent 8.5s var(--ease) 0.9s infinite both;
+  :global(.motion) .agent {
+    animation: msg-agent 21s var(--ease) infinite both;
+    animation-delay: calc(var(--s) * 7s);
   }
 
-  @keyframes chat-customer {
+  :global(.motion) .chat__dots span {
+    animation: scene-dot 21s linear infinite both;
+    animation-delay: calc(var(--s) * 7s);
+  }
+
+  @keyframes scene {
+    0% {
+      opacity: 0;
+    }
+    1.43%,
+    32.62% {
+      opacity: 1;
+    }
+    34.05%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes scene-dot {
+    0% {
+      opacity: 0.2;
+    }
+    1.43%,
+    32.62% {
+      opacity: 1;
+    }
+    34.05%,
+    100% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes msg-customer {
     0%,
-    3.5% {
+    1.43% {
       opacity: 0;
       transform: translateY(6px);
     }
-    8.2%,
-    76.5% {
-      opacity: 1;
-      transform: none;
-    }
-    83.5%,
+    3.33%,
     100% {
-      opacity: 0;
+      opacity: 1;
       transform: none;
     }
   }
 
-  @keyframes chat-typing {
+  @keyframes msg-transcript {
     0%,
-    25.9% {
+    7.14% {
       opacity: 0;
     }
-    27.5%,
-    35% {
+    8.57%,
+    100% {
       opacity: 1;
     }
-    36.5%,
+  }
+
+  @keyframes msg-typing {
+    0%,
+    9.52% {
+      opacity: 0;
+    }
+    10%,
+    13.81% {
+      opacity: 1;
+    }
+    14.29%,
     100% {
       opacity: 0;
     }
   }
 
-  @keyframes chat-agent {
+  @keyframes msg-agent {
     0%,
-    36.5% {
+    13.81% {
       opacity: 0;
       transform: translateY(6px);
     }
-    41.2%,
-    76.5% {
+    15.71%,
+    100% {
       opacity: 1;
       transform: none;
     }
-    83.5%,
+  }
+
+  /* Kiosk sahnesinde ses dalgası 0,3–1,5 sn arasında oynar, sonra durur. */
+  @keyframes wave {
+    0%,
+    1.43% {
+      transform: scaleY(0.15);
+    }
+    2.4% {
+      transform: scaleY(var(--h));
+    }
+    3.3% {
+      transform: scaleY(calc(var(--h) * 0.4));
+    }
+    4.3% {
+      transform: scaleY(calc(var(--h) * 0.95));
+    }
+    5.2% {
+      transform: scaleY(calc(var(--h) * 0.5));
+    }
+    6.2% {
+      transform: scaleY(calc(var(--h) * 0.85));
+    }
+    7.14%,
     100% {
-      opacity: 0;
-      transform: none;
+      transform: scaleY(calc(var(--h) * 0.6));
+    }
+  }
+
+  /* Belirme ile aynı, ama tam sıfır değil: tarayıcı metni ilk karede "boyanmış" sayar ve LCP gecikmez. */
+  @keyframes hero-in {
+    from {
+      opacity: 0.001;
+      transform: translateY(20px);
     }
   }
 

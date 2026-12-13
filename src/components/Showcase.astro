@@ -1,6 +1,7 @@
 ---
 /*
- * Ürün vitrini: yatay seçici (beş öğe) ve altında tek video çerçevesi.
+ * Ürün vitrini (ayrı bölüm, mist zemin): yatay seçici (beş öğe) ve altında tam ızgara genişliğinde
+ * tek çerçeve; altında solda cümle, sağda "Bu şablonu deneyin →" ve duraklat/oynat.
  * Seçili öğenin çizgisi 7 sn'de dolar, dolunca sıradakine geçer. Bölüm görünmüyorken, fare
  * çerçevenin üstündeyken ya da klavye odağı seçicideyken durur. Kullanıcı bir öğe seçerse otomatik
  * geçiş kapanır; duraklat/oynat düğmesi (WCAG 2.2.2) yeniden başlatabilir. Hareket kapalıysa hiç başlamaz.
@@ -17,98 +18,81 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const s = dict.paths.showcase;
+const s = dict.showcase;
 
 type ItemId = keyof typeof s.items & MediaId;
 const items = Object.entries(s.items) as [ItemId, (typeof s.items)['tplSurvey']][];
 const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
 ---
 
-<div class="show" data-showcase data-reveal>
-  <div class="show__head">
-    <h3 class="show__title" id="show-title">{s.title}</h3>
-    <button
-      type="button"
-      class="show__toggle"
-      data-show-toggle
-      data-label-pause={s.pause}
-      data-label-play={s.play}
-    >
-      <span class="show__toggle-pause"><Icon name="pause" size={18} /></span>
-      <span class="show__toggle-play"><Icon name="play" size={18} /></span>
-      <span class="visually-hidden" data-show-toggle-label>{s.pause}</span>
-    </button>
-  </div>
+<section class="show surface-mist section" id={dict.ids.product} aria-labelledby="show-title" data-showcase>
+  <div class="container">
+    <h2 class="h2" id="show-title" data-reveal>{s.title}</h2>
 
-  <div class="show__tabs" role="tablist" aria-labelledby="show-title">
-    {
-      items.map(([id, item], index) => (
+    <div class="show__tabs" role="tablist" aria-labelledby="show-title" data-reveal>
+      {
+        items.map(([id, item], index) => (
+          <button
+            type="button"
+            role="tab"
+            class="show__tab"
+            id={`show-tab-${id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls="show-panel"
+            tabindex={index === 0 ? 0 : -1}
+            data-item={id}
+          >
+            <span class="show__name">{item.name}</span>
+            <span class="show__bar" aria-hidden="true">
+              <span class="show__fill" />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`} data-reveal>
+      <div class="show__frame" data-show-frame>
+        <VideoFrame
+          media={items.map(([id]) => getMedia(id, locale))}
+          playLabel={dict.a11y.playVideo}
+          sizes="(min-width: 1368px) 1240px, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
+        />
+      </div>
+      <div class="show__foot">
+        <div class="show__captions">
+          {
+            items.map(([id, item], index) => (
+              <div class="show__caption" data-caption={id} hidden={index !== 0}>
+                <p>{item.sentence}</p>
+                {tryLinks[id] && (
+                  <a class="show__link" href={tryLinks[id]} target="_blank" rel="noopener">
+                    {s.tryLink}
+                    <Icon name="arrow-right" size={16} />
+                    <span class="visually-hidden"> ({dict.a11y.opensInNewTab})</span>
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
         <button
           type="button"
-          role="tab"
-          class="show__tab"
-          id={`show-tab-${id}`}
-          aria-selected={index === 0 ? 'true' : 'false'}
-          aria-controls="show-panel"
-          tabindex={index === 0 ? 0 : -1}
-          data-item={id}
+          class="show__toggle"
+          data-show-toggle
+          data-label-pause={s.pause}
+          data-label-play={s.play}
         >
-          <span class="show__name">{item.name}</span>
-          <span class="show__bar" aria-hidden="true">
-            <span class="show__fill" />
-          </span>
+          <span class="show__toggle-pause"><Icon name="pause" size={18} /></span>
+          <span class="show__toggle-play"><Icon name="play" size={18} /></span>
+          <span class="visually-hidden" data-show-toggle-label>{s.pause}</span>
         </button>
-      ))
-    }
-  </div>
-
-  <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`}>
-    <div class="show__frame" data-show-frame>
-      <VideoFrame
-        media={items.map(([id]) => getMedia(id, locale))}
-        playLabel={dict.a11y.playVideo}
-        sizes="(min-width: 1240px) 1120px, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
-      />
+      </div>
     </div>
-    {
-      items.map(([id, item], index) => (
-        <div class="show__caption" data-caption={id} hidden={index !== 0}>
-          <p>{item.sentence}</p>
-          {tryLinks[id] && (
-            <a class="show__link" href={tryLinks[id]} target="_blank" rel="noopener">
-              {s.tryLink}
-              <Icon name="arrow-right" size={16} />
-              <span class="visually-hidden"> ({dict.a11y.opensInNewTab})</span>
-            </a>
-          )}
-        </div>
-      ))
-    }
   </div>
-</div>
+</section>
 
 <style>
-  /* Seçici, çerçeve ve cümle tek ekrana sığsın: en çok 1120px, kısa ekranlarda daha dar. */
-  .show {
-    max-width: min(1120px, max(640px, (100svh - 64px - 300px) * 1.6));
-    margin-top: 88px;
-  }
-
-  .show__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .show__title {
-    font-size: 1.75rem;
-    font-stretch: 112%;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-  }
-
   .show__toggle {
     display: none;
     place-items: center;
@@ -149,7 +133,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
   .show__tabs {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 24px;
+    gap: var(--gutter);
     margin-top: 24px;
   }
 
@@ -215,14 +199,32 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     margin-top: 24px;
   }
 
+  /* Çerçeve mist zeminde beyaz durur. */
+  .show__frame :global(.frame__viewport),
+  .show__frame :global(.frame__layer--contain) {
+    background: var(--paper);
+  }
+
   /* Seçici, çerçeve ve cümle tek ekrana sığsın: çerçeve en çok 1120px, kısa ekranlarda daha dar. */
+
+  .show__foot {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .show__captions {
+    flex: 1;
+    min-width: 0;
+  }
 
   .show__caption {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px 20px;
-    margin-top: 20px;
+    justify-content: space-between;
+    gap: 8px 24px;
     font-size: 1.125rem;
     line-height: 1.45;
   }
@@ -252,13 +254,6 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
   }
 
   @media (max-width: 899px) {
-    .show {
-      margin-top: 64px;
-    }
-
-    .show__title {
-      font-size: 1.5rem;
-    }
 
     /* Mobilde seçici yatay kaydırılır ve kenar boşluğuna taşar. */
     .show__tabs {

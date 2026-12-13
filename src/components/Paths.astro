@@ -4,7 +4,6 @@
  */
 import Button from './Button.astro';
 import Icon, { type IconName } from './Icon.astro';
-import Showcase from './Showcase.astro';
 import { links } from '../data/links';
 import { t, type Locale } from '../i18n';
 
@@ -32,8 +31,10 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
       {
         columns.map(([id, col]) => (
           <li class:list={['col', id === 'custom' && 'col--ink surface-ink']}>
-            <Icon name={icons[id]} size={24} class="col__icon" />
-            <h3 class="col__name">{col.name}</h3>
+            <h3 class="col__name">
+              <Icon name={icons[id]} size={22} class="col__icon" />
+              <span>{col.name}</span>
+            </h3>
             <p class="col__audience">{col.audience}</p>
             <ul class="col__points" role="list">
               {col.points.map((point) => (
@@ -50,7 +51,7 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
                 </Button>
               )}
               {id === 'flow' && (
-                <Button href={links.app} variant="secondary" external newTabLabel={dict.a11y.opensInNewTab}>
+                <Button href={links.app} external newTabLabel={dict.a11y.opensInNewTab}>
                   {col.cta}
                 </Button>
               )}
@@ -59,16 +60,23 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
                   {col.cta}
                 </Button>
               )}
-              <p class="col__note">{col.note}</p>
+              {id === 'flow' ? (
+                <p class="col__note" aria-describedby="paths-footnote">
+                  {col.note}
+                  <span aria-hidden="true">*</span>
+                </p>
+              ) : (
+                <p class="col__note">{col.note}</p>
+              )}
             </div>
           </li>
         ))
       }
     </ul>
 
-    <p class="paths__footnote small muted" data-reveal>{p.footnote}</p>
-
-    <Showcase locale={locale} />
+    <p class="paths__footnote muted" id="paths-footnote" data-reveal>
+      <span aria-hidden="true">* </span>{p.footnote}
+    </p>
   </div>
 </section>
 
@@ -83,7 +91,7 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    margin: 48px 0 0;
+    margin: 40px 0 0;
   }
 
   .col {
@@ -101,6 +109,9 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
   }
 
   .col :global(.col__icon) {
+    flex: none;
+    /* 24px satır yüksekliğinin (1,15 × 24px ≈ 27,6px) ortasına */
+    margin-top: 3px;
     color: var(--ink);
   }
 
@@ -108,8 +119,11 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     color: var(--mint);
   }
 
+  /* İkon adın solunda, ilk satıra hizalı; ad uzunsa ikinci satıra iner. */
   .col__name {
-    margin-top: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
     font-size: 1.5rem;
     font-stretch: 112%;
     font-weight: 700;
@@ -179,7 +193,8 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
 
   .paths__footnote {
     margin-top: 24px;
-    max-width: none;
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
 
   @media (max-width: 1099px) {

@@ -5,7 +5,7 @@
     "langShort": "TR",
     "langName": "Türkçe",
     "title": "Orko | Kurumsal yapay zekâ ajan platformu",
-    "description": "Müşterilerinizle yazışan, konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
+    "description": "Müşterilerinizle yazışan, konuşan, telefonda görüşen yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
     "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
   },
   "a11y": {
@@ -26,7 +26,8 @@
     "capabilities": "yetenekler",
     "faq": "sss",
     "demo": "demo",
-    "faqData": "sss-veri"
+    "faqData": "sss-veri",
+    "product": "urun"
   },
   "nav": {
     "karaca": "Karaca'da Orko",
@@ -40,13 +41,28 @@
   "hero": {
     "eyebrow": "Kurumsal yapay zekâ ajan platformu",
     "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
-    "lead": "Müşterilerinizle yazışan, konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
+    "lead": "Müşterilerinizle yazışan, konuşan, telefonda görüşen yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
     "primaryCta": "Demo isteyin",
     "secondaryCta": "Ücretsiz deneyin",
     "trialNote": "Ücretsiz hesap, kredi kartı yok. İlk asistanınızı dakikalar içinde deneyin.",
     "chat": {
-      "customer": "Annem için hediye arıyorum, 2.000 TL civarı.",
-      "agent": "Bütçenize uyan üç çay seti buldum. Stokta olanları göstereyim mi?"
+      "scenes": [
+        {
+          "label": "Mobil uygulama",
+          "customer": "Annem için hediye arıyorum, 2.000 TL civarı.",
+          "agent": "Bütçenize uyan üç çay seti buldum. Stokta olanları göstereyim mi?"
+        },
+        {
+          "label": "Mağaza kiosku",
+          "customer": "Bu iki tencere setinin farkı ne?",
+          "agent": "Soldaki döküm, sağdaki çelik. Sağdaki indüksiyona da uygun."
+        },
+        {
+          "label": "Telefon",
+          "customer": "Siparişim hâlâ gelmedi.",
+          "agent": "Kaydınızı açtım ve ekibe ilettim. Numaranızı teyit eder misiniz?"
+        }
+      ]
     }
   },
   "karaca": {
@@ -71,46 +87,77 @@
       }
     ],
     "title": "Karaca bugün Orko ile neler yapıyor?",
-    "imageAlt": "Karaca mobil uygulamasında Aida alışveriş asistanı",
     "uses": [
       {
         "title": "Alışveriş asistanı — Aida",
-        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
+        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır.",
+        "imageAlt": "Karaca mobil uygulamasında Aida alışveriş asistanı"
       },
       {
         "title": "Mağazada sesli asistan",
-        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
+        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir.",
+        "imageAlt": "Karaca mağazasındaki sesli asistan kioskları"
       },
       {
         "title": "Mağaza ekibinin yardımcısı",
-        "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez."
+        "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez.",
+        "imageAlt": "Mağaza ekibinin telefonundaki asistan ekranı"
       },
       {
         "title": "Yorum analizi ve özeti",
-        "body": "Pazar yerlerindeki on binlerce yorumu okur, ürün sayfası için özet yazar."
+        "body": "Pazar yerlerindeki on binlerce yorumu okur, ürün sayfası için özet yazar.",
+        "imageAlt": ""
       },
       {
         "title": "Çalışan memnuniyeti anketi",
-        "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar."
+        "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar.",
+        "imageAlt": ""
       },
       {
         "title": "Satış analizi — Luma",
-        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
+        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar.",
+        "imageAlt": "Luma satış analizi asistanının ekranı"
       }
     ],
     "beyond": {
-      "label": "Karaca'nın dışında da",
+      "title": "Karaca'yla sınırlı değil.",
       "items": {
         "umvion": {
           "logoAlt": "Umvion",
-          "name": "Umvion",
+          "channel": "Telefon",
+          "title": "Telefonda destek asistanı",
           "body": "Destek hattını arayanları Orko'nun sesli ajanı karşılıyor; kaydı e-posta ya da Teams ile ekibe iletiyor."
         },
         "alarko": {
           "logoAlt": "Alarko Carrier",
-          "name": "Alarko Carrier",
+          "channel": "Web ve mobil",
+          "title": "Dijital danışman",
           "body": "Web ve mobildeki dijital danışmanını Orko ile kuruyor."
         }
+      }
+    },
+    "listLabel": "Karaca'daki kullanımlar",
+    "scenes": {
+      "reviews": {
+        "source": "Pazar yeri yorumları",
+        "count": "1.248 yorum",
+        "likedLabel": "Beğenilenler",
+        "liked": [
+          "Kolay temizleniyor",
+          "Şık görünüyor"
+        ],
+        "complaintsLabel": "Şikâyetler",
+        "complaints": [
+          "Kapak gevşek"
+        ],
+        "summary": "Kullanıcılar temizlik kolaylığını ve görünümü beğeniyor; kapağın gevşekliği en sık dile getirilen konu."
+      },
+      "survey": {
+        "title": "Çalışan memnuniyeti anketi",
+        "duration": "01:42",
+        "question": "İş yükünüzü 1 ile 5 arasında nasıl değerlendirirsiniz?",
+        "answer": "Dört diyebilirim.",
+        "progress": "Soru 3 / 8"
       }
     }
   },
@@ -152,39 +199,11 @@
         "note": "Karaca'nın çalışan anketi böyle doğdu."
       }
     },
-    "footnote": "Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi birkaç gelişmiş özellik görüşme sonrasında açılır.",
-    "showcase": {
-      "title": "Orko'yu iş başında görün.",
-      "pause": "Otomatik geçişi durdur",
-      "play": "Otomatik geçişi başlat",
-      "tryLink": "Bu şablonu deneyin",
-      "items": {
-        "tplSurvey": {
-          "name": "Sesli anket",
-          "sentence": "Orko arar, sorar, sonuçları toplar."
-        },
-        "tplQa": {
-          "name": "E-ticaret soru-cevap",
-          "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt."
-        },
-        "tplAgent": {
-          "name": "Asistan",
-          "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
-        },
-        "flowBuild": {
-          "name": "Akış editörü",
-          "sentence": "İş kurallarınızı sürükleyip bırakarak dizin ya da Copilot'a anlatın."
-        },
-        "flowDebug": {
-          "name": "Adım adım deneme",
-          "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
-        }
-      }
-    }
+    "footnote": "Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi birkaç gelişmiş özellik görüşme sonrasında açılır."
   },
   "channels": {
     "title": "Bir kez kurun, her kanalda çalışsın.",
-    "body": "Aynı ajan sitenizde yazışır, mağazada konuşur, telefonu açar, arka planda binlerce kaydı işler. Bilgisi, araçları ve kuralları her yerde aynıdır.",
+    "body": "Aynı ajan sitenizde yazışır, mağazada konuşur, telefonda görüşür, arka planda binlerce kaydı işler. Bilgisi, araçları ve kuralları her yerde aynıdır.",
     "items": [
       {
         "name": "Sohbet penceresi",
@@ -200,7 +219,7 @@
       },
       {
         "name": "Telefon",
-        "example": "Umvion destek hattı"
+        "example": "Gelen ve giden arama"
       },
       {
         "name": "Toplu iş",
@@ -222,7 +241,7 @@
     "items": {
       "voice": {
         "title": "Ses ve telefon",
-        "body": "Gerçek zamanlı konuşur, sözü kesilince durur, arayanın diline geçer. Konuşurken sistemlerinize bağlanıp işlem yapar."
+        "body": "Gerçek zamanlı konuşur, sözü kesilince durur, karşısındakinin diline geçer. Arar ya da gelen aramayı karşılar; konuşurken sistemlerinize bağlanıp işlem yapar."
       },
       "approval": {
         "title": "İnsan onayı",
@@ -348,5 +367,33 @@
     "flowBuild": "Orko akış editöründe bir ajan akışı",
     "flowDebug": "Orko akış editöründe bir ajan akışı",
     "flowLive": "Orko akış editöründe bir ajan akışı"
+  },
+  "showcase": {
+    "title": "Orko'yu iş başında görün.",
+    "pause": "Otomatik geçişi durdur",
+    "play": "Otomatik geçişi başlat",
+    "tryLink": "Bu şablonu deneyin",
+    "items": {
+      "tplSurvey": {
+        "name": "Sesli anket",
+        "sentence": "Orko arar, sorar, sonuçları toplar."
+      },
+      "tplQa": {
+        "name": "E-ticaret soru-cevap",
+        "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt."
+      },
+      "tplAgent": {
+        "name": "Asistan",
+        "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
+      },
+      "flowBuild": {
+        "name": "Akış editörü",
+        "sentence": "İş kurallarınızı sürükleyip bırakarak dizin ya da Copilot'a anlatın."
+      },
+      "flowDebug": {
+        "name": "Adım adım deneme",
+        "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
+      }
+    }
   }
 }

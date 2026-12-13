@@ -8,6 +8,9 @@
  *
  * ve ilgili satırı `recorded('<id>')` ile değiştirin, ör. `hero: recorded('hero'),`.
  * `.webp` dosyası videonun kapak karesidir. Başka kod değişikliği gerekmez.
+ *
+ * Video şart değil: yalnızca 2× çözünürlüklü durağan bir ekran görüntüsü de olur (16:10, ~2480×1550).
+ * `src/assets/` altına koyup içe aktarın ve `same({ poster: gorsel, focus: '50% 30%' })` yazın.
  * Alt metinler src/i18n/*.json içindeki `media` anahtarlarından gelir.
  */
 import type { ImageMetadata } from 'astro';
@@ -35,6 +38,11 @@ export interface MediaSource {
    * büyütüp sol üstten kırpar (ör. düğümler yarım kesilmesin diye). Kayıtlar 16:10 geldiğinde kaldırın.
    */
   zoom?: number;
+  /**
+   * Durağan görselde (video yokken) seçiliyken oynayan yavaş yakınlaşmanın (7 sn'de 1,00 → 1,04)
+   * merkezi, CSS `transform-origin` biçiminde: ör. `'30% 20%'`. Varsayılan orta.
+   */
+  focus?: string;
 }
 
 export interface Media extends MediaSource {
