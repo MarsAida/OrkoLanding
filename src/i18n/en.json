@@ -360,13 +360,13 @@
     "address": "Istanbul University-Cerrahpaşa Avcılar Campus, Technopark Building, Avcılar / Istanbul"
   },
   "media": {
-    "hero": "An agent flow in the Orko flow editor",
-    "tplSurvey": "Cover image of the Voice Survey template",
-    "tplQa": "Cover image of the E-commerce Q&A template",
-    "tplAgent": "Cover image of the Agent template",
-    "flowBuild": "An agent flow in the Orko flow editor",
-    "flowDebug": "An agent flow in the Orko flow editor",
-    "flowLive": "An agent flow in the Orko flow editor"
+    "hero": "The flow of Karaca's Aida assistant in the Orko flow editor: a router and its branches",
+    "tplGallery": "New project dialog in Orko with eight ready-made templates",
+    "tplSurvey": "Question editor in the Voice Survey template",
+    "tplQa": "E-commerce Q&A template: choosing between reviewing every answer and sending confident ones automatically",
+    "tplAgent": "Agent template: persona and preset roles",
+    "flowBuild": "Orko flow editor: steps on the left, the agent flow in the middle",
+    "flowDebug": "Debug panel listing each step of the flow with its duration; the path taken is highlighted on the canvas"
   },
   "showcase": {
     "title": "See Orko at work.",
@@ -374,13 +374,17 @@
     "play": "Resume autoplay",
     "tryLink": "Try this template",
     "items": {
+      "tplGallery": {
+        "name": "Templates",
+        "sentence": "Pick one of eight ready-made templates and fill in the form."
+      },
       "tplSurvey": {
         "name": "Voice Survey",
         "sentence": "Orko calls, asks and collects the answers."
       },
       "tplQa": {
         "name": "E-commerce Q&A",
-        "sentence": "Answers marketplace questions with your store's knowledge."
+        "sentence": "Answers marketplace questions with your store's knowledge; review them first if you like."
       },
       "tplAgent": {
         "name": "Agent",

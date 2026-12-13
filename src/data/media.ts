@@ -16,12 +16,22 @@
 import type { ImageMetadata } from 'astro';
 import { locales, t, type Locale } from '../i18n';
 
-import flow from '../assets/tour/flow.png';
-import voiceSurvey from '../assets/templates/voice-survey-template.png';
-import ecommerceQa from '../assets/templates/ecommerce-qa-template.png';
-import agent from '../assets/templates/agent-template.png';
+import heroTr from '../assets/screens/tr/hero.png';
+import heroEn from '../assets/screens/en/hero.png';
+import tplGalleryTr from '../assets/screens/tr/tplGallery.png';
+import tplGalleryEn from '../assets/screens/en/tplGallery.png';
+import tplSurveyTr from '../assets/screens/tr/tplSurvey.png';
+import tplSurveyEn from '../assets/screens/en/tplSurvey.png';
+import tplQaTr from '../assets/screens/tr/tplQa.png';
+import tplQaEn from '../assets/screens/en/tplQa.png';
+import tplAgentTr from '../assets/screens/tr/tplAgent.png';
+import tplAgentEn from '../assets/screens/en/tplAgent.png';
+import flowBuildTr from '../assets/screens/tr/flowBuild.png';
+import flowBuildEn from '../assets/screens/en/flowBuild.png';
+import flowDebugTr from '../assets/screens/tr/flowDebug.png';
+import flowDebugEn from '../assets/screens/en/flowDebug.png';
 
-export type MediaId = 'hero' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'flowBuild' | 'flowDebug' | 'flowLive';
+export type MediaId = 'hero' | 'tplGallery' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'flowBuild' | 'flowDebug';
 
 export interface MediaSource {
   /** Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol. */
@@ -69,15 +79,21 @@ function recorded(id: MediaId): Record<Locale, MediaSource> {
 }
 void recorded;
 
+/** Dile göre ayrı ekran görüntüsü (2400×1500, 16:10; gerçek üründen, 2× çözünürlük). */
+function shots(tr: ImageMetadata, en: ImageMetadata): Record<Locale, MediaSource> {
+  return { tr: { poster: tr }, en: { poster: en } } as Record<Locale, MediaSource>;
+}
+void same;
+
 const sources: Record<MediaId, Record<Locale, MediaSource>> = {
-  // 1384px genişliğin ilk 1120px'i: 16:10 çerçevede Router düğümünün altında biter.
-  hero: same({ poster: flow, zoom: 1384 / 1120 }),
-  tplSurvey: same({ poster: voiceSurvey, fit: 'contain' }),
-  tplQa: same({ poster: ecommerceQa, fit: 'contain' }),
-  tplAgent: same({ poster: agent, fit: 'contain' }),
-  flowBuild: same({ poster: flow, fit: 'contain' }),
-  flowDebug: same({ poster: flow, fit: 'contain' }),
-  flowLive: same({ poster: flow, fit: 'contain' }),
+  // Hero: yalnızca tuval (1600×1000); çerçevenin görünen sol ~%88'ine göre kadrajlandı.
+  hero: shots(heroTr, heroEn),
+  tplGallery: shots(tplGalleryTr, tplGalleryEn),
+  tplSurvey: shots(tplSurveyTr, tplSurveyEn),
+  tplQa: shots(tplQaTr, tplQaEn),
+  tplAgent: shots(tplAgentTr, tplAgentEn),
+  flowBuild: shots(flowBuildTr, flowBuildEn),
+  flowDebug: shots(flowDebugTr, flowDebugEn),
 };
 
 export function getMedia(id: MediaId, locale: Locale): Media {

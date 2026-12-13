@@ -102,3 +102,14 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. Sonr
 | E5 | Ekran görüntüleri | `docs/screens/` doğrudan Chrome'dan (CDP), `/tr/?static` adresinden, bölüm sınırlarından kesilerek alındı |
 | E7 | Kullanılmayan görseller | Beş "diğer şablon" kapağı (`comment-*`, `image-to-image`, `product-search`, `voice-agent-template-v2`) sayfada yok; dosyalar silinmedi. `kiosk.webp`, `connectly-screen.png`, `luma-screen.png` v5 ile Karaca panelinde |
 | E8 | Hareket betiği boyutu | Sıkıştırılmış: `motion` 0,6 KB, vitrin 0,9 KB, kanallar 0,6 KB, Karaca 0,6 KB (toplam ~2,9 KB; sınır 4 KB) |
+
+## v5 sonrası: gerçek ekran görüntüleri (planlayıcı tarafından)
+
+| # | Konu | Yapılan | Dosya |
+|---|---|---|---|
+| S1 | Hero ve vitrin görselleri | Geçici kapaklar yerine gerçek üründen alınmış 2400×1500 (16:10, 2×) ekran görüntüleri; TR ve EN arayüz ayrı. Proje adı görüntüde "Kiosk Aida", akış adı "Kiosk Flow" olarak düzeltildi; anket soruları ve segment adları genel örneklerle değiştirildi (müşterinin iç metni görünmesin diye). | `src/assets/screens/{tr,en}/`, `src/data/media.ts` |
+| S2 | Vitrin öğeleri | Altı öğe: Şablonlar · Sesli anket · E-ticaret soru-cevap · Asistan · Akış editörü · Adım adım deneme. Görüntüler preprod ortamından, akışların kayıtlı düzeniyle ("Düzeni toparla" kullanılmadan) alındı. Seçici sütun sayısı öğe sayısından gelir (`--show-count`). | `src/i18n/*.json`, `Showcase.astro` |
+| S3 | Hero görseli | Uygulama çerçevesi olmadan yalnızca tuval (akış seçici, yönlendirici ve dalları), 1600×1000; `zoom` kullanılmıyor. | `src/data/media.ts` |
+| S4 | Akış görüntüleri (TR) | `flowBuild` ve `flowDebug` `tools/screens/shots-flow-straight.mjs` ile: başlangıç düğümünün altındaki çizgi yalnızca görüntüde düzleştirildi | `src/assets/screens/tr/` |
+| S5 | Karaca paneli ölçekleri (v5 Madde 3'ten sapma) | ≥1024px'de telefon ekranları panel iç yüksekliğinin %84'ü yerine %96'sına çıktı (1440px'de 208×416px; yine kendi boyutlarını aşmıyor); kod kartları tam iç genişlikte (334px), 15px yazı, 22px dolgu. Mobilde v5 ölçüleri kaldı (380px panele sığsın diye) | `Karaca.astro` |
+| S6 | Vitrin altı öğeyle | 1440, 1180, 768, 390px'de denetlendi: seçici 1180px'de altı sütuna sığıyor, mobilde yatay kaydırılıyor; yatay taşma yok. Sayfa yüksekliği 1440×900'de TR 6.978px, EN 6.994px; Lighthouse mobil 100 | — |

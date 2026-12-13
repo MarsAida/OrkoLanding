@@ -1,6 +1,6 @@
 ---
 /*
- * Ürün vitrini (ayrı bölüm, mist zemin): yatay seçici (beş öğe) ve altında tam ızgara genişliğinde
+ * Ürün vitrini (ayrı bölüm, mist zemin): yatay seçici (öğe sayısı i18n'den gelir) ve altında tam ızgara genişliğinde
  * tek çerçeve; altında solda cümle, sağda "Bu şablonu deneyin →" ve duraklat/oynat.
  * Seçili öğenin çizgisi 7 sn'de dolar, dolunca sıradakine geçer. Bölüm görünmüyorken, fare
  * çerçevenin üstündeyken ya da klavye odağı seçicideyken durur. Kullanıcı bir öğe seçerse otomatik
@@ -29,7 +29,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
   <div class="container">
     <h2 class="h2" id="show-title" data-reveal>{s.title}</h2>
 
-    <div class="show__tabs" role="tablist" aria-labelledby="show-title" data-reveal>
+    <div class="show__tabs" role="tablist" aria-labelledby="show-title" style={`--show-count:${items.length}`} data-reveal>
       {
         items.map(([id, item], index) => (
           <button
@@ -132,7 +132,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
 
   .show__tabs {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--show-count, 5), minmax(0, 1fr));
     gap: var(--gutter);
     margin-top: 24px;
   }

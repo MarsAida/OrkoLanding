@@ -55,7 +55,7 @@ Ekran görüntüleri 1440×900 ve 390×844'te, `/tr/?static` adresinden alındı
   | Çalışan memnuniyeti anketi | Kodla çizilmiş kart B: giden arama, süre 01:42, ses dalgası, soru ve yanıt balonları, "Soru 3 / 8" ilerleme |
   | Satış analizi — Luma | `luma-screen.png`, telefon çerçevesi |
 
-  Görseller ortalı, panelin en çok %84 yüksekliğinde, kendi piksel boyutundan büyük gösterilmez. Kartlar beyaz, 14px yarıçap, hero kartıyla aynı gölge; metinleri `karaca.scenes` anahtarlarında. <1024px panel listenin üstünde, en çok 380px.
+  Görseller ortalı, panelin en çok %84 yüksekliğinde (masaüstünde telefon ekranları %96), kendi piksel boyutundan büyük gösterilmez. Kartlar beyaz, 14px yarıçap, hero kartıyla aynı gölge; metinleri `karaca.scenes` anahtarlarında. <1024px panel listenin üstünde, en çok 380px.
 - Alt: 1px çizgi, 72px boşluk, H3 **Karaca'yla sınırlı değil.** (genişlik 112, 700, `clamp(1.5rem, 2.4vw, 2rem)`). Altında iki eşit kart: 1px `rgb(255 255 255 / .16)` kenarlık, 14px yarıçap, 32px dolgu, saydam; üzerine gelince kenarlık mint. İçerik: beyaz logo (Umvion 28px, Alarko Carrier 24px) · kanal satırı (16px ikon + 13px/600 mint) · başlık (20px/600) · cümle (16px, beyaz %72). Mobilde alt alta.
 - **Wix'te:** Panel ≈ **Wix Tabs (dikey)** ya da çoklu durum kutusu (multi-state box): satırlar sekme, panel durumlar; hover ile değişim ve 4 sn'lik otomatik geçiş ⚠ Velo ister. Yapışkan panel ≈ Wix "Sticky". Kod kartları Wix'te kutu + metin + hap olarak kurulabilir (ya da görsel olarak dışa aktarılır). ⚠ Sayan rakamlar Wix'te yok (Velo / uygulama; yoksa sabit).
 
@@ -68,7 +68,7 @@ Ekran görüntüleri 1440×900 ve 390×844'te, `/tr/?static` adresinden alındı
 
 ### Ürün vitrini
 - Ayrı bölüm, mist zemin, normal dikey boşluk. H2 **Orko'yu iş başında görün.**
-- Beş eşit sütunlu yatay seçici (ızgaranın tamamı): ad 16px/600, altında 2px çizgi; seçili öğenin çizgisi 7 sn'de dolar (`#13B68D`), dolunca sıradakine geçer. Kullanıcı seçince otomatik geçiş kapanır.
+- Altı eşit sütunlu yatay seçici (Şablonlar · Sesli anket · E-ticaret soru-cevap · Asistan · Akış editörü · Adım adım deneme; sütun sayısı öğe sayısından gelir): ad 16px/600, altında 2px çizgi; seçili öğenin çizgisi 7 sn'de dolar (`#13B68D`), dolunca sıradakine geçer. Kullanıcı seçince otomatik geçiş kapanır.
 - Altında tam ızgara genişliğinde (en çok 1240px) 16:10 çerçeve; içi beyaz, aynı gölge, 200ms çapraz solma.
 - Alt satır: solda seçili öğenin cümlesi (18px); sağda "Bu şablonu deneyin →" (şablon öğelerinde) ve duraklat/oynat düğmesi (44px daire).
 - Durağan ekran görüntüsü seçiliyken 7 sn'de 1,00 → 1,04 yavaş yakınlaşma (merkez `media.ts` → `focus`). Videoda yok.
@@ -169,8 +169,7 @@ Kütüphane yok; `src/scripts/motion.ts` + CSS. Değişkenler: `--ease: cubic-be
 | `src/assets/stories/aida.webp` | Karaca paneli: Aida | Mevcut repo |
 | `src/assets/stories/kiosk.webp` | Karaca paneli: mağaza kiosku | Canlı site (`static.wixstatic.com/media/6c9b1b_ec6af7a301a444d2ba1c7be9c895d733~mv2.webp`) |
 | `src/assets/stories/connectly-screen.png`, `luma-screen.png` | Karaca paneli: telefon ekranları (500×1030; en çok 250px gösterilir) | Repodaki eski `connectly.png` / `luma.png`'den kesildi |
-| `src/assets/templates/{voice-survey,ecommerce-qa,agent}-template.png` | Vitrinin geçici kapakları (doğal boyutta, büyütülmez) | Orko `public/images/` |
-| `src/assets/tour/flow.png` | Hero ve akış öğelerinin geçici görseli | Mevcut repo |
+| `src/assets/screens/{tr,en}/*.png` | Hero (1600×1000, yalnızca tuval) ve vitrinin altı ekranı (2400×1500, 16:10, 2×); dile göre ayrı. Wix'e aynı dosyalar yüklenir | Gerçek üründen (preprod), `tools/screens/` betikleriyle; içerik maskeleri ve kurallar `tools/screens/README.md` içinde |
 
 Wix'te Umvion için tek renkli (beyaz) bir sürüm hazırlamak gerekir.
 

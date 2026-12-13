@@ -634,6 +634,34 @@ const sc = k.scenes;
     color: var(--on-ink-2);
   }
 
+  /* Masaüstünde telefon ekranları ve kod kartları Aida görseliyle aynı ağırlıkta görünsün:
+     telefonlar panelin iç yüksekliğinin %96'sına (yine kendi boyutlarını aşmadan), kartlar tam iç
+     genişliğe ve biraz daha büyük yazıya çıkar. */
+  @media (min-width: 1024px) {
+    .panel__layer :global(.panel__img--phone) {
+      max-height: 96%;
+    }
+
+    .card {
+      width: 100%;
+      gap: 12px;
+      padding: 22px;
+      font-size: 0.9375rem;
+    }
+
+    .card__meta,
+    .card__rating,
+    .card__label,
+    .chip,
+    .card__progress {
+      font-size: 0.875rem;
+    }
+
+    .card__wave {
+      height: 44px;
+    }
+  }
+
   @media (max-width: 1023px) {
     .panel,
     .uses {

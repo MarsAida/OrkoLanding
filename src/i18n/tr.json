@@ -360,13 +360,13 @@
     "address": "İstanbul Üniversitesi-Cerrahpaşa Avcılar Yerleşkesi, Teknokent Binası, Avcılar / İstanbul"
   },
   "media": {
-    "hero": "Orko akış editöründe bir ajan akışı",
-    "tplSurvey": "Sesli anket şablonunun kapak görseli",
-    "tplQa": "E-ticaret soru-cevap şablonunun kapak görseli",
-    "tplAgent": "Asistan şablonunun kapak görseli",
-    "flowBuild": "Orko akış editöründe bir ajan akışı",
-    "flowDebug": "Orko akış editöründe bir ajan akışı",
-    "flowLive": "Orko akış editöründe bir ajan akışı"
+    "hero": "Orko akış editöründe Karaca'nın Aida asistanının akışı: yönlendirici ve dalları",
+    "tplGallery": "Orko'da yeni proje penceresi: sekiz hazır şablon",
+    "tplSurvey": "Sesli anket şablonunda soruların düzenlendiği ekran",
+    "tplQa": "E-ticaret soru-cevap şablonunda yanıtların onaya mı gideceği, otomatik mi gönderileceği seçimi",
+    "tplAgent": "Asistan şablonunda persona ve hazır rol seçimi",
+    "flowBuild": "Orko akış editörü: solda adımlar, ortada ajan akışı",
+    "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli"
   },
   "showcase": {
     "title": "Orko'yu iş başında görün.",
@@ -374,13 +374,17 @@
     "play": "Otomatik geçişi başlat",
     "tryLink": "Bu şablonu deneyin",
     "items": {
+      "tplGallery": {
+        "name": "Şablonlar",
+        "sentence": "Sekiz hazır şablondan birini seçin, formu doldurun."
+      },
       "tplSurvey": {
         "name": "Sesli anket",
         "sentence": "Orko arar, sorar, sonuçları toplar."
       },
       "tplQa": {
         "name": "E-ticaret soru-cevap",
-        "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt."
+        "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt; isterseniz önce siz onaylayın."
       },
       "tplAgent": {
         "name": "Asistan",
