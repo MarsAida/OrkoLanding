@@ -14,9 +14,9 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
 
-// İllüstrasyon: solda yedi kanal, ortada Orko, sağda yanıt (dönen konuşma kartı).
+// İllüstrasyon: solda sekiz kanal, ortada Orko, sağda yanıt (dönen konuşma kartı).
 const channels = dict.channels.items;
-const channelIcons: IconName[] = ['globe', 'smartphone', 'mic', 'phone', 'store', 'mail', 'layers'];
+const channelIcons: IconName[] = ['globe', 'smartphone', 'mic', 'phone', 'store', 'mail', 'layers', 'braces'];
 const PILL = 40;
 const GAP = 12;
 const H = channels.length * PILL + (channels.length - 1) * GAP;

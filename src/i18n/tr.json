@@ -109,7 +109,7 @@
         "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar."
       },
       {
-        "title": "Satış analizi — Luma",
+        "title": "Satış analizi",
         "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
       }
     ],
@@ -266,9 +266,12 @@
       },
       {
         "name": "Toplu işler"
+      },
+      {
+        "name": "API"
       }
     ],
-    "diagramLabel": "Yedi kanaldan gelen istekler tek bir Orko ajanında toplanıyor: web sitesi, mobil uygulama, mağaza kiosku, telefon, pazar yeri, e-posta ve takvim, toplu işler."
+    "diagramLabel": "Sekiz kanaldan gelen istekler tek bir Orko ajanında toplanıyor: web sitesi, mobil uygulama, mağaza kiosku, telefon, pazar yeri, e-posta ve takvim, toplu işler ve API."
   },
   "capabilities": {
     "title": "İşin ciddi tarafı da düşünüldü.",
@@ -325,7 +328,7 @@
       },
       {
         "question": "Mevcut sistemlerimize bağlanır mı?",
-        "answer": "Evet. Trendyol, Hepsiburada, Gmail, Microsoft 365 ve Teams bağlantıları hazır. Kendi servislerinizi API tanımıyla ya da MCP üzerinden bağlarsınız; hazırda olmayan bir bağlantıyı biz geliştiririz.",
+        "answer": "Evet. Trendyol, Hepsiburada, Gmail, Microsoft 365 ve Teams bağlantıları hazır. Kendi servislerinizi API tanımıyla ya da MCP üzerinden bağlarsınız; hazırda olmayan bir bağlantıyı biz geliştiririz. Ajanı kendi uygulamanızdan da API ile çağırırsınız.",
         "anchor": ""
       },
       {

@@ -109,7 +109,7 @@
         "body": "Calls employees on behalf of HR and runs the survey by voice."
       },
       {
-        "title": "Sales analysis — Luma",
+        "title": "Sales analysis",
         "body": "Examines sales data and answers a manager's question with a report."
       }
     ],
@@ -266,9 +266,12 @@
       },
       {
         "name": "Batch jobs"
+      },
+      {
+        "name": "API"
       }
     ],
-    "diagramLabel": "Requests from seven channels meet in a single Orko agent: website, mobile app, in-store kiosk, phone, marketplaces, email and calendar, batch jobs."
+    "diagramLabel": "Requests from eight channels meet in a single Orko agent: website, mobile app, in-store kiosk, phone, marketplaces, email and calendar, batch jobs and the API."
   },
   "capabilities": {
     "title": "The serious side is covered too.",
@@ -325,7 +328,7 @@
       },
       {
         "question": "Does it connect to our existing systems?",
-        "answer": "Yes. Connections to Trendyol, Hepsiburada, Gmail, Microsoft 365 and Teams are ready. You connect your own services through an API definition or over MCP, and we build any connection that isn't available yet.",
+        "answer": "Yes. Connections to Trendyol, Hepsiburada, Gmail, Microsoft 365 and Teams are ready. You connect your own services through an API definition or over MCP, and we build any connection that isn't available yet. You can also call the agent from your own application through the API.",
         "anchor": ""
       },
       {
