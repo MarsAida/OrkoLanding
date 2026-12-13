@@ -16,8 +16,8 @@
 import type { ImageMetadata } from 'astro';
 import { locales, t, type Locale } from '../i18n';
 
-import heroTr from '../assets/screens/tr/hero-b.png';
-import heroEn from '../assets/screens/en/hero-b.png';
+import heroTr from '../assets/screens/tr/hero-c.png';
+import heroEn from '../assets/screens/en/hero-c.png';
 import tplGalleryTr from '../assets/screens/tr/tplGallery.png';
 import tplGalleryEn from '../assets/screens/en/tplGallery.png';
 import tplSurveyTr from '../assets/screens/tr/tplSurvey.png';

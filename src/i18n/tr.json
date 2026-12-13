@@ -371,12 +371,10 @@
       "errorRequired": "İş e-postanızı yazın.",
       "errorEmail": "E-posta adresi eksik ya da hatalı görünüyor. Örnek: ad@sirketiniz.com",
       "successTitle": "Talebinizi aldık.",
-      "successBody": "Teşekkürler. Ekibimiz yazdığınız adrese dönüş yapacak.",
-      "mailtoPrefix": "Formla uğraşmak istemiyorsanız doğrudan yazın:"
+      "successBody": "Teşekkürler. Ekibimiz yazdığınız adrese dönüş yapacak."
     },
     "trial": {
-      "title": "Ya da kendiniz deneyin.",
-      "body": "Ücretsiz hesap, kredi kartı yok. Dakikalar içinde ilk asistanınızla konuşun.",
+      "prefix": "Beklemeden denemek isterseniz:",
       "cta": "Ücretsiz hesap açın"
     }
   },

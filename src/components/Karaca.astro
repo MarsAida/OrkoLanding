@@ -95,7 +95,9 @@ const sc = k.scenes;
                   <div class="tiles">
                     {sc.aida.products.map((name, n) => (
                       <div class="tile" style={`--i:${n}`}>
-                        <span class="tile__thumb" />
+                        <span class="tile__thumb">
+                          <Icon name="coffee" size={22} />
+                        </span>
                         <span class="tile__name">{name}</span>
                       </div>
                     ))}
@@ -554,8 +556,10 @@ const sc = k.scenes;
   }
 
   .tile__thumb {
-    display: block;
+    display: grid;
+    place-items: center;
     aspect-ratio: 4 / 3;
+    color: var(--mint-strong);
     border-radius: 6px;
     background: var(--mint-soft);
   }

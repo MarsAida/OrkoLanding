@@ -371,12 +371,10 @@
       "errorRequired": "Enter your work email.",
       "errorEmail": "This email address looks incomplete or mistyped. Example: name@yourcompany.com",
       "successTitle": "We've got your request.",
-      "successBody": "Thank you. Our team will get back to you at the address you gave.",
-      "mailtoPrefix": "Rather skip the form? Write to us directly:"
+      "successBody": "Thank you. Our team will get back to you at the address you gave."
     },
     "trial": {
-      "title": "Or try it yourself.",
-      "body": "Free account, no credit card. Talk to your first assistant in minutes.",
+      "prefix": "Rather try it right away?",
       "cta": "Open a free account"
     }
   },

@@ -10,6 +10,7 @@ for (const lang of ['en', 'tr']) {
   await page.getByRole('button', { name: T.collapse }).click(); await page.waitForTimeout(700);
   const pane = await page.locator('.react-flow').boundingBox();
   await setView(page, 0.68, 844, 904, 290 / pane.width, 60 / pane.height); await page.waitForTimeout(300);
+  await page.evaluate(() => { document.querySelectorAll('.react-flow__node').forEach(n => { const r = n.getBoundingClientRect(); const p = document.querySelector('.react-flow').getBoundingClientRect(); if (r.left < p.left + 8 && r.right > p.left) n.style.visibility = 'hidden'; }); });
   await snapClip(page, `out2/${lang}/hero.png`, { x: pane.x, y: pane.y, width: 608, height: 380 });
   console.log(lang, 'ok');
 }
