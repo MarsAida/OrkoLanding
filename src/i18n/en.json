@@ -102,7 +102,7 @@
       },
       {
         "title": "Sales analysis",
-        "body": "Examines sales data and answers a manager's question with a report."
+        "body": "Senior management explores sales data by asking questions and gets the answer as a report."
       },
       {
         "title": "Review analysis and summaries",
@@ -400,7 +400,11 @@
     "logoAlt": "Orko",
     "marsLogoAlt": "Mars Teknoloji",
     "addressLabel": "Address",
-    "address": "Istanbul University-Cerrahpaşa Avcılar Campus, Technopark Building, Avcılar / Istanbul"
+    "address": "Istanbul University-Cerrahpaşa Avcılar Campus, Technopark Building, Avcılar / Istanbul",
+    "addressLines": [
+      "Istanbul University-Cerrahpaşa Avcılar Campus",
+      "Technopark Building, Avcılar / Istanbul"
+    ]
   },
   "media": {
     "hero": "The flow of Karaca's Aida assistant in the Orko flow editor: a router and its branches",

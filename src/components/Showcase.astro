@@ -50,15 +50,15 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
       }
     </div>
 
-    <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`} data-reveal>
-      <div class="show__frame" data-show-frame>
+    <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`}>
+      <div class="show__frame" data-show-frame data-reveal>
         <VideoFrame
           media={items.map(([id]) => getMedia(id, locale))}
           playLabel={dict.a11y.playVideo}
           sizes="(min-width: 1368px) 810px, (min-width: 1024px) 62vw, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
         />
       </div>
-      <div class="show__foot">
+      <div class="show__foot" data-reveal>
         <div class="show__captions">
           {
             items.map(([id, item], index) => (

@@ -33,7 +33,9 @@ const form = dict.demo.form;
         </div>
         <div>
           <dt class="small">{dict.footer.addressLabel}</dt>
-          <dd class="demo__address">{dict.footer.address}</dd>
+          <dd class="demo__address">
+            {dict.footer.addressLines.map((line) => <span>{line}</span>)}
+          </dd>
         </div>
       </dl>
     </div>
@@ -159,8 +161,9 @@ const form = dict.demo.form;
     margin-top: 16px;
   }
 
-  .demo__address {
-    max-width: 34ch;
+  /* Adres iki anlamlı satır: yerleşke, sonra bina ve ilçe. */
+  .demo__address span {
+    display: block;
   }
 
   .demo__contact dt {
@@ -169,7 +172,6 @@ const form = dict.demo.form;
 
   .demo__contact dd {
     margin-top: 2px;
-    max-width: 36ch;
   }
 
   .demo__contact a {

@@ -102,7 +102,7 @@
       },
       {
         "title": "Satış analizi",
-        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
+        "body": "Üst yönetim satış verisini soru sorarak inceler; yanıtı rapor olarak alır."
       },
       {
         "title": "Yorum analizi ve özeti",
@@ -400,7 +400,11 @@
     "logoAlt": "Orko",
     "marsLogoAlt": "Mars Teknoloji",
     "addressLabel": "Adres",
-    "address": "İstanbul Üniversitesi-Cerrahpaşa Avcılar Yerleşkesi, Teknokent Binası, Avcılar / İstanbul"
+    "address": "İstanbul Üniversitesi-Cerrahpaşa Avcılar Yerleşkesi, Teknokent Binası, Avcılar / İstanbul",
+    "addressLines": [
+      "İstanbul Üniversitesi-Cerrahpaşa Avcılar Yerleşkesi",
+      "Teknokent Binası, Avcılar / İstanbul"
+    ]
   },
   "media": {
     "hero": "Orko akış editöründe Karaca'nın Aida asistanının akışı: yönlendirici ve dalları",
