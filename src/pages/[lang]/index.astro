@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import VideoFrame from '../../components/VideoFrame.astro';
+import { getMedia } from '../../data/media';
+import { locales, t, type Locale } from '../../i18n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const dict = t(locale);
+---
+
+<Base locale={locale}>
+  <!-- Aşama 1 iskeleti: bölümler Aşama 3'te kurulacak. -->
+  <section class="surface-mint on-mint section">
+    <div class="container">
+      <LangSwitch locale={locale} />
+      <p class="eyebrow" style="margin-top: 48px">{dict.hero.eyebrow}</p>
+      <h1 class="h1" style="margin-top: 20px; max-width: 14ch">{dict.hero.title}</h1>
+      <p class="lead" style="margin-top: 28px">{dict.hero.lead}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+        <Button href="#demo" block>{dict.hero.primaryCta}</Button>
+        <Button
+          href="https://ai.orko.cloud"
+          variant="secondary"
+          external
+          newTabLabel={dict.a11y.opensInNewTab}
+          block
+        >
+          {dict.hero.secondaryCta}
+        </Button>
+      </div>
+      <div class="skeleton-frame">
+        <VideoFrame media={getMedia('hero', locale)} playLabel={dict.a11y.playVideo} eager />
+      </div>
+    </div>
+  </section>
+  <section class="section" id="demo">
+    <div class="container">
+      <p class="h2">İŞĞÜÖÇ ışğüöç</p>
+      <p class="prose" style="margin-top: 16px">İŞĞÜÖÇ ışğüöç</p>
+      <p class="eyebrow" style="margin-top: 16px">istanbul ışık iğde</p>
+      <div style="margin-top: 24px">
+        <Button href="https://ai.orko.cloud" variant="link">{dict.hero.secondaryCta}</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .skeleton-frame {
+    margin-top: 56px;
+  }
+</style>

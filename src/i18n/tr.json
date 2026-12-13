@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "lang": "tr",
+    "ogLocale": "tr_TR",
+    "langShort": "TR",
+    "langName": "Türkçe",
+    "title": "Orko | Sahada kanıtlanmış kurumsal AI ajan platformu",
+    "description": "Orko ile sohbet, ses ve telefon üzerinde çalışan AI ajanlarını tasarlayın, test edin ve tek yerden yönetin. Karaca'nın asistanı Aida, iki Black Friday'i Orko üzerinde sorunsuz geçirdi."
+  },
+  "a11y": {
+    "skipToContent": "İçeriğe geç",
+    "switchLanguage": "Sayfayı Türkçe görüntüle",
+    "playVideo": "Videoyu oynat",
+    "opensInNewTab": "yeni sekmede açılır"
+  },
+  "hero": {
+    "eyebrow": "Kurumsal AI ajan platformu",
+    "title": "Sahada kanıtlanmış yapay zekâ ajanları.",
+    "lead": "Orko ile sohbet, ses ve telefon üzerinde çalışan AI ajanlarını tasarlayın, test edin ve tek yerden yönetin. Karaca'nın asistanı Aida, iki Black Friday'i Orko üzerinde sorunsuz geçirdi.",
+    "primaryCta": "Demo planlayın",
+    "secondaryCta": "Ücretsiz deneyin"
+  },
+  "media": {
+    "hero": "Orko akış editöründe bir ajan akışı",
+    "tour1": "Orko'da hazır şablon seçimi",
+    "tour2": "Orko akış editöründe bir ajan akışı",
+    "tour3": "Orko akış editöründe bir ajan akışı",
+    "tour4": "E-ticaret soru-cevap şablonunda onay bekleyen yanıt",
+    "tour5": "Sesli asistan şablonu"
+  }
+}

@@ -1,0 +1,141 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'link';
+  /** Koyu (ink) zemin üzerinde mi; ikincil düğme ve bağlantı renklerini çevirir. */
+  onDark?: boolean;
+  /** Yeni sekmede açılır; ekran okuyucu için `newTabLabel` metni eklenir. */
+  external?: boolean;
+  newTabLabel?: string;
+  type?: 'button' | 'submit';
+  /** Mobilde tam genişlik. */
+  block?: boolean;
+  class?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const {
+  href,
+  variant = 'primary',
+  onDark = false,
+  external = false,
+  newTabLabel,
+  type = 'button',
+  block = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, onDark && 'btn--on-dark', block && 'btn--block', className];
+const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...externalAttrs} {...rest}>
+      <span><slot /></span>
+      {variant === 'link' && <Icon name="arrow-right" size={18} class="btn__arrow" />}
+      {external && newTabLabel && <span class="visually-hidden">({newTabLabel})</span>}
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <span><slot /></span>
+      {variant === 'link' && <Icon name="arrow-right" size={18} class="btn__arrow" />}
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: var(--fs-body);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: var(--radius-control);
+    transition:
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out);
+  }
+
+  .btn--primary,
+  .btn--secondary {
+    min-height: var(--control-h);
+    padding-inline: 24px;
+  }
+
+  .btn--primary {
+    background: var(--ink);
+    color: var(--paper);
+    border: 1.5px solid var(--ink);
+  }
+
+  .btn--primary:hover {
+    background: var(--ink-hover);
+    border-color: var(--ink-hover);
+  }
+
+  .btn--secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+
+  .btn--secondary:hover {
+    background: rgba(11, 43, 38, 0.06);
+  }
+
+  .btn--secondary.btn--on-dark {
+    color: var(--paper);
+    border-color: var(--paper);
+  }
+
+  .btn--secondary.btn--on-dark:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn--primary.btn--on-dark {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
+  .btn--primary.btn--on-dark:hover {
+    background: var(--mint-soft);
+    border-color: var(--mint-soft);
+  }
+
+  .btn--link {
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .btn--link :global(.btn__arrow) {
+    flex: none;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .btn--link:hover :global(.btn__arrow) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 767px) {
+    .btn--block {
+      display: flex;
+      width: 100%;
+    }
+  }
+</style>

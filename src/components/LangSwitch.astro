@@ -1,0 +1,70 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { locales, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+---
+
+<ul class:list={['lang', className]} role="list">
+  {
+    locales.map((l) => {
+      const dict = t(l);
+      const current = l === locale;
+      return (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(l)}
+            hreflang={dict.meta.lang}
+            lang={dict.meta.lang}
+            aria-current={current ? 'page' : undefined}
+            aria-label={dict.a11y.switchLanguage}
+          >
+            {dict.meta.langShort}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .lang a {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding-inline: 6px;
+    border-radius: var(--radius-control);
+    color: inherit;
+    opacity: 0.72;
+    text-decoration: none;
+  }
+
+  .lang a:hover {
+    opacity: 1;
+  }
+
+  .lang a[aria-current='page'] {
+    opacity: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+</style>

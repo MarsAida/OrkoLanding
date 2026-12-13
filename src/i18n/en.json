@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "lang": "en",
+    "ogLocale": "en_US",
+    "langShort": "EN",
+    "langName": "English",
+    "title": "Orko | Enterprise AI agent platform, proven in production",
+    "description": "Design, test and operate AI agents across chat, voice and phone, from one place. Karaca's assistant Aida has run through two Black Fridays on Orko without incident."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "switchLanguage": "View this page in English",
+    "playVideo": "Play video",
+    "opensInNewTab": "opens in a new tab"
+  },
+  "hero": {
+    "eyebrow": "Enterprise AI agent platform",
+    "title": "AI agents, proven in production.",
+    "lead": "Design, test and operate AI agents across chat, voice and phone, from one place. Karaca's assistant Aida has run through two Black Fridays on Orko without incident.",
+    "primaryCta": "Book a demo",
+    "secondaryCta": "Try it free"
+  },
+  "media": {
+    "hero": "An agent flow in the Orko flow editor",
+    "tour1": "Choosing a template in Orko",
+    "tour2": "An agent flow in the Orko flow editor",
+    "tour3": "An agent flow in the Orko flow editor",
+    "tour4": "A reply awaiting approval in the E-commerce Q&A template",
+    "tour5": "The Voice Agent template"
+  }
+}

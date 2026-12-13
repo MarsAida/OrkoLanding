@@ -1,0 +1,59 @@
+:root {
+  /* Renk */
+  --mint: #25c8a4;
+  --mint-strong: #13b68d;
+  --mint-soft: #e8fbf6;
+  --ink: #0b2b26;
+  --ink-hover: #143d36;
+  --ink-2: #3d5651;
+  --paper: #ffffff;
+  --mist: #f3f7f5;
+  --line: rgba(11, 43, 38, 0.14);
+  --line-on-ink: rgba(255, 255, 255, 0.16);
+  --on-ink-2: rgba(255, 255, 255, 0.72);
+
+  /* Yazı */
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --display-wdth: 122;
+  --h3-wdth: 110;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --display-leading: 1;
+
+  --fs-h1: clamp(2.6rem, 6.2vw, 5.75rem);
+  --fs-h2: clamp(2rem, 3.8vw, 3.5rem);
+  --fs-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --fs-figure: clamp(2.75rem, 5vw, 4.5rem);
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --body-leading: 1.55;
+  --measure: 62ch;
+
+  /* Izgara ve boşluk */
+  --container: 1240px;
+  --gutter: 24px;
+  --edge: clamp(20px, 5vw, 64px);
+  --section-y: 128px;
+  --nav-h: 72px;
+
+  /* Biçim */
+  --radius-control: 10px;
+  --radius-media: 14px;
+  --radius-pill: 999px;
+  --shadow-frame: 0 30px 80px -30px rgba(11, 43, 38, 0.35);
+  --control-h: 52px;
+
+  /* Hareket */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-reveal: 500ms;
+  --dur-swap: 200ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-y: 72px;
+  }
+}
