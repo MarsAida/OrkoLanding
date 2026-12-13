@@ -102,7 +102,7 @@
       },
       {
         "title": "Sales analysis",
-        "body": "Senior management explores sales data by asking questions and gets the answer as a report."
+        "body": "Senior management explores sales data in a chat: they ask a question and get the answer."
       },
       {
         "title": "Review analysis and summaries",
@@ -200,7 +200,7 @@
           "Home textile",
           "Small appliances"
         ],
-        "summary": "Kitchen comes first, followed by tableware."
+        "summary": "Kitchen comes first, followed by tableware:"
       }
     },
     "statsNote": "Figures cover the period since the assistants went live."

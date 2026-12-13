@@ -150,6 +150,7 @@ const sc = k.scenes;
                     {sc.sales.label}
                   </p>
                   <p class="card__bubble card__bubble--a">{sc.sales.question}</p>
+                  <p class="card__bubble card__bubble--q">{sc.sales.summary}</p>
                   <ul class="bars" role="list">
                     {sc.sales.bars.map((name, n) => (
                       <li style={`--w:${BARS[n]};--i:${n}`}>
@@ -160,7 +161,6 @@ const sc = k.scenes;
                       </li>
                     ))}
                   </ul>
-                  <p class="card__summary">{sc.sales.summary}</p>
                 </div>
               ) : scene === 'reviews' ? (
                 <div class="card" aria-hidden="true">

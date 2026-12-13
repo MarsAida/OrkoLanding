@@ -102,7 +102,7 @@
       },
       {
         "title": "Satış analizi",
-        "body": "Üst yönetim satış verisini soru sorarak inceler; yanıtı rapor olarak alır."
+        "body": "Üst yönetim satış verisini sohbet ederek inceler; sorusunu yazar, yanıtını alır."
       },
       {
         "title": "Yorum analizi ve özeti",
@@ -200,7 +200,7 @@
           "Ev tekstili",
           "Küçük ev aletleri"
         ],
-        "summary": "Mutfak grubu ilk sırada; sofra ürünleri onu izliyor."
+        "summary": "Mutfak grubu ilk sırada, sofra ürünleri onu izliyor:"
       }
     },
     "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar."
