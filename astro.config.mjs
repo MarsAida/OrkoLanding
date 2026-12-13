@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/OrkoLanding',
   trailingSlash: 'always',
   output: 'static',
+  devToolbar: { enabled: false },
   i18n: {
     locales,
     defaultLocale,

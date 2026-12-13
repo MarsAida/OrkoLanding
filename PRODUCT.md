@@ -54,4 +54,4 @@ WhatsApp, Slack veya Telegram entegrasyonu; paralel dallar; alt akışlar; çokl
 
 ## Terimler
 
-Türkçe sayfada ürün adları Türkçe: Bilgi bankası, Onay kutusu, Deneme alanı (Playground), Sesli anket; "Copilot" ve "Playground" özel ad olarak kalabilir. "AI" Türkçe sayfada yalnızca "AI ajan platformu" etiketinde. İngilizce sayfada: Flow, Playground, Approvals, Copilot, Knowledge Base.
+Türkçe sayfada ürün adları Türkçe: Bilgi bankası, Onay kutusu, Deneme alanı (Playground), Sesli anket; "Copilot" ve "Playground" özel ad olarak kalabilir. Türkçe sayfada "yapay zekâ" yazılır; "AI" yalnızca marka adında (© ORKO AI Platform). "Mesajlaşma" kullanılmaz (sunulmayan WhatsApp/SMS kanallarını çağrıştırır). İngilizce sayfada: Flow, Playground, Approvals, Copilot, Knowledge Base.

@@ -16,9 +16,9 @@ Bölüm başlıkları, düğmeler, sekmeler, form etiketleri, hata/başarı mesa
 | # | Bölüm | Zemin | Wix bağlantı (anchor) TR / EN | Masaüstü | Mobil |
 |---|---|---|---|---|---|
 | — | Gezinme (üstte sabit, 84px; mobilde 64px) | Beyaz `#FFFFFF`, altta 1px çizgi | — | [01](screens/desktop/01-nav-hero.jpg) | [01](screens/mobile/01-nav-hero.jpg) |
-| 1 | Hero | Mint `#25C8A4` | — | (aynı görsel) | (aynı görsel) |
+| 1 | Hero (≥1100px iki sütun) | Mint `#25C8A4` | — | (aynı görsel) | (aynı görsel) |
 | 2 | Kanıt (Karaca logosu + 4 rakam) | Beyaz | — | [02](screens/desktop/02-kanit.jpg) | [02](screens/mobile/02-kanit.jpg) |
-| 3 | Karaca'da Orko (öne çıkan kart + 5 kart) | Mist `#F3F7F5` | `karaca` / `karaca` | [03](screens/desktop/03-karacada.jpg) | [03](screens/mobile/03-karacada.jpg) |
+| 3 | Karaca'da Orko (solda Aida kartı, sağda 5 satırlık liste) | Mist `#F3F7F5` | `karaca` / `karaca` | [03](screens/desktop/03-karacada.jpg) | [03](screens/mobile/03-karacada.jpg) |
 | 4 | Nasıl başlanır (üç yol, sekmeli) | Beyaz | `baslangic` / `getting-started` | [04](screens/desktop/04-nasil-baslanir.jpg) | [04](screens/mobile/04-nasil-baslanir.jpg) |
 | 5 | Kanallar | Ink `#0B2B26` | — | [05](screens/desktop/05-kanallar.jpg) | [05](screens/mobile/05-kanallar.jpg) |
 | 6 | Yetenekler (3×2) | Beyaz | `yetenekler` / `capabilities` | [06](screens/desktop/06-yetenekler.jpg) | [06](screens/mobile/06-yetenekler.jpg) |
@@ -28,9 +28,13 @@ Bölüm başlıkları, düğmeler, sekmeler, form etiketleri, hata/başarı mesa
 | 10 | Demo (form) | Mint | `demo` / `demo` | [10](screens/desktop/10-demo.jpg) | [10](screens/mobile/10-demo.jpg) |
 | 11 | Alt bilgi | Ink | — | [11](screens/desktop/11-alt-bilgi.jpg) | [11](screens/mobile/11-alt-bilgi.jpg) |
 
-Ekran görüntüleri 1440×900 (masaüstü) ve 390×844 (mobil) ekranda, Türkçe sayfadan alındı. Sayfanın toplam yüksekliği 1440×900'de 7.863px.
+Ekran görüntüleri 1440×900 (masaüstü) ve 390×844 (mobil) ekranda, Türkçe sayfadan alındı. Sayfanın toplam yüksekliği 1440×900'de 6.797px.
 
-Hero'daki ürün çerçevesi metinle aynı sol kenardan başlar; alt 96px'i (mobilde 48px) mint alandan taşıp kanıt bölümünün üstüne biner. Sayfadaki tek üst üste binme budur.
+**Hero:**
+- **≥1100px:** İki sütun, dikeyde ortalı. Solda 6 sütun: üst etiket, H1, giriş, düğmeler. Sağda ürün çerçevesi: sağ sütunun sol kenarından başlar, genişliği `clamp(540px, 53vw, 800px)` (1440px'de ~763px) olduğu için ızgaranın sağına taşar. Sağ kenarı ekran dışında kalabilir; hero `overflow: hidden`.
+- **Yükseklik:** `max(600px, min(100svh − 84px, 760px))`. Hero kendi içinde biter, alt bölüme binmez.
+- **<1100px:** Metin üstte, altında tam genişlik çerçeve.
+- **Wix'te:** Taşma için çerçeve şeridin dışına uzatılıp şerit kırpılır.
 
 ## 3. Renkler
 
@@ -38,7 +42,7 @@ Hero'daki ürün çerçevesi metinle aynı sol kenardan başlar; alt 96px'i (mob
 |---|---|---|
 | `--mint` | `#25C8A4` | Hero ve demo zemini; koyu zeminde vurgu (kanal ikonları, seçili sekme numarası); koyu zeminde odak halkası |
 | `--mint-strong` | `#13B68D` | Metin imleci. Odak halkası için **kullanılmıyor** (kontrast yetersiz) |
-| `--mint-soft` | `#E8FBF6` | Seçili alt sekme zemini, kart etiketleri (hap), öne çıkan kartın görsel alanı, kart görsel zemini, seçili dil |
+| `--mint-soft` | `#E8FBF6` | Seçili alt sekme zemini, etiket hapları, Aida kartının görsel alanı, seçili dil |
 | `--ink` | `#0B2B26` | Ana metin, birincil düğme, seçili üst sekme, koyu bölüm zemini, açık zeminde odak halkası, logolar |
 | `--ink-hover` | `#143D36` | Birincil düğme üzerine gelince |
 | `--ink-2` | `#3D5651` | Açık zeminde ikincil metin |
@@ -68,7 +72,7 @@ Tek aile: **Archivo** (SIL Open Font License). Kaynak: [Google Fonts → Archivo
 
 | Rol | Boyut (min → max) | Stil |
 |---|---|---|
-| H1 | 41,6 → 92px | Expanded ExtraBold, satır yüksekliği 0,98, harf aralığı −%2 |
+| H1 | ≥1100px: 40 → 60px (`clamp(2.5rem, 3.9vw, 3.75rem)`); 768–1099px: 48 → 68px; mobil: 32 → 40px (`clamp(2rem, 8.4vw, 2.5rem)`) | Expanded ExtraBold, satır yüksekliği 0,98, harf aralığı −%2. Türkçe en çok 3 satır |
 | H2 | 28 → 44px (`clamp(1.75rem, 3vw, 2.75rem)`) | SemiExpanded Bold, satır yüksekliği 1,08 |
 | H2 küçük (Karaca'nın dışında, Kurumsal güven, SSS) | 24 → 32px | SemiExpanded Bold |
 | H3 | 20px | SemiBold, normal genişlik, satır yüksekliği 1,3 |
@@ -76,9 +80,9 @@ Tek aile: **Archivo** (SIL Open Font License). Kaynak: [Google Fonts → Archivo
 | Giriş paragrafı | 18 → 22px | Regular, satır yüksekliği 1,45, en çok ~62 karakter |
 | Gövde | 17px | Regular, satır yüksekliği 1,55 |
 | Küçük | 14px | Regular |
-| Üst etiket | 13px | SemiBold, büyük harf, harf aralığı +%8 (yalnızca hero) |
+| Üst etiket (yalnızca hero) | 15px | SemiBold, cümle düzeni, harf aralığı yok, tek satır |
 
-Başlıklar cümle düzeninde. Büyük harfe çevrilen etiketlerde sayfa dili Türkçe olmalı (i → İ).
+Başlıklar ve etiketler cümle düzeninde; sayfada büyük harfe çevrilen metin yok.
 
 ## 5. Izgara, boşluk, biçim
 
@@ -101,14 +105,14 @@ Başlıklar cümle düzeninde. Büyük harfe çevrilen etiketlerde sayfa dili T�
 | `src/assets/logos/mars-logo.png` | "Powered by" (koyu zeminde beyaza çevrilir; `links.ts` → `showPoweredBy` ile kapatılabilir) | Mevcut repo |
 | `public/favicon.ico` | Favicon | Orko `public/favicon.ico` |
 | `public/og/tr.png`, `public/og/en.png` | Paylaşım görseli 1200×630 | Bu işte üretildi |
-| `src/assets/customers/karaca.svg` | Karaca logosu (kanıt bölümü, ink, 36px) | `https://www.karaca.com/homepage/_next/static/media/karaca.18zadd84dr4do.svg` |
-| `src/assets/customers/alarko-carrier.svg` | Alarko Carrier logosu (ink, 22px) | `https://www.alarko-carrier.com.tr/assets/img/system/alarko-logo-01.svg` |
-| `src/assets/customers/umvion.png` | Umvion işareti ve adı (ink, 36px) | `https://www.umvion.com/assets/img/umvion-logo.png`, üstten 112px kesildi (alt yazısız) |
-| `src/assets/stories/aida.webp` | Alışveriş asistanı (öne çıkan kart) | Mevcut repo |
-| `src/assets/stories/kiosk.webp` | Mağazada sesli asistan | `https://static.wixstatic.com/media/6c9b1b_ec6af7a301a444d2ba1c7be9c895d733~mv2.webp` (canlı site) |
-| `src/assets/stories/connectly-screen.png` | Mağaza ekibinin yardımcısı (yalnızca ekran) | Repodaki eski `connectly.png`'den kesildi |
-| `src/assets/stories/luma-screen.png` | Satış analizi — Luma (yalnızca ekran) | Repodaki eski `luma.png`'den kesildi |
-| `src/assets/templates/*.png` (8 dosya) | Şablon kapakları ("Diğer şablonlar" 96px; öne çıkan üç şablonun geçici çerçeve görseli) | Orko `public/images/*-template.png` |
+| `src/assets/customers/karaca.svg` | Karaca logosu (kanıt bölümü, ink, 36px; mobilde 28px) | `https://www.karaca.com/homepage/_next/static/media/karaca.18zadd84dr4do.svg` |
+| `src/assets/customers/alarko-carrier.svg` | Alarko Carrier logosu (ink, 26px) | `https://www.alarko-carrier.com.tr/assets/img/system/alarko-logo-01.svg` |
+| `src/assets/customers/umvion.png` | Umvion işareti ve adı (ink, 32px) | `https://www.umvion.com/assets/img/umvion-logo.png`, üstten 112px kesildi (alt yazısız) |
+| `src/assets/stories/aida.webp` | Alışveriş asistanı (Aida kartı; bölümdeki **tek** görsel, kendi boyutundan büyük gösterilmez) | Mevcut repo |
+| `src/assets/stories/kiosk.webp` | **Şu an kullanılmıyor** (v3); ileride net ekran görüntüsüyle dönebilir | `https://static.wixstatic.com/media/6c9b1b_ec6af7a301a444d2ba1c7be9c895d733~mv2.webp` (canlı site) |
+| `src/assets/stories/connectly-screen.png` | **Şu an kullanılmıyor** (v3) | Repodaki eski `connectly.png`'den kesildi |
+| `src/assets/stories/luma-screen.png` | **Şu an kullanılmıyor** (v3) | Repodaki eski `luma.png`'den kesildi |
+| `src/assets/templates/*.png` (8 dosya) | Şablon kapakları ("Diğer şablonlar" 64px; öne çıkan üç şablonun geçici çerçeve görseli, en çok 1,5× büyütülür) | Orko `public/images/*-template.png` |
 | `src/assets/tour/flow.png` | Hero ve "Kendi akışınızla" geçici görseli | Mevcut repo |
 
 Logolar tek renk: ink (koyu zeminde beyaz). Umvion PNG olduğu için web'de maskeyle renklendiriliyor; Wix'te tek renkli bir sürüm hazırlamak gerekir.
@@ -128,7 +132,7 @@ Video sessiz ve döngüde oynar, görünüme girince yüklenir; "hareketi azalt"
 |---|---|---|
 | Demo formu | İstemci tarafı doğrulama + başarı mesajı; gerçek gönderim yok (JS yoksa `mailto:` açar) | **Wix Forms**. Alanlar: Adınız soyadınız · İş e-postanız (zorunlu) · Şirketiniz · Konu (3 seçenek) · Mesajınız; düğme "Demo isteyin". Hata/başarı metinleri `demo.form` anahtarlarında. Bildirim: `info@marsteknoloji.com.tr` |
 | Nasıl başlanır: üç yol | Üst düzey yatay sekmeler (numara + ad + özet) | **Wix Tabs** (yatay). Mobilde yatay kaydırılan haplar |
-| Hazır şablonla / Kendi akışınızla içindeki listeler | Solda dikey alt sekmeler, sağda tek video çerçevesi; seçilen öğe açılır ve çerçeve değişir | **Wix Tabs** (dikey) iç içe, ya da her öğe için ayrı satır (metin + video). Mobilde açıklama videonun altında |
+| Hazır şablonla / Kendi akışınızla içindeki listeler | Solda dikey alt sekmeler, sağda tek video çerçevesi (üstten hizalı); seçilen öğe açılır ve çerçeve değişir. "Hazır şablonla"da "Diğer şablonlar" listesi sol sütunda, alt sekmelerin altında (tek sütun: 64px kapak, ad, açıklama). "Şablon dar gelirse…" satırı en altta tam genişlikte | **Wix Tabs** (dikey) iç içe, ya da her öğe için ayrı satır (metin + video). Mobilde açıklama videonun altında |
 | SSS | `<details>` akordeon | **Wix akordeon**, hepsi kapalı başlar |
 | Dil seçici | Gezinmede küre ikonlu açılır liste; alt bilgide TR/EN | **Wix Multilingual** dil menüsü (açılır, küre ikonlu) |
 | Mobil menü | 1100px altında tam genişlik panel | Wix mobil menüsü: dört bağlantı, "Demo isteyin", "Giriş yap", dil |
@@ -146,7 +150,9 @@ Her dilde `hreflang` (tr, en, x-default) ve `canonical` tanımlı.
 
 ## 9. Ölçümler (referans sürüm)
 
-- Lighthouse 12: masaüstü performans 100, mobil 93; erişilebilirlik, en iyi uygulamalar ve SEO her iki dilde 100.
+- Lighthouse 12: masaüstü performans 100, mobil 96; erişilebilirlik, en iyi uygulamalar ve SEO 100.
+- İlk ekran (1440×900, 1512×860, 1180×800, 1366×768): H1, giriş, iki düğme ve ürün çerçevesinin tamamı görünüyor.
+- `impeccable detect`: uyarı yok (1440 ve 390px, iki dil).
 - Kontrast: tüm metinler ≥ 6:1; odak halkası ve form kenarları ≥ 3:1.
 - Yatay taşma yok: 1440, 1180, 768, 390px.
 - Gezinme 84px, içindeki düğme 40px; 1180px'de öğeler arası en az 28px.

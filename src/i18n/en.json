@@ -4,8 +4,8 @@
     "ogLocale": "en_US",
     "langShort": "EN",
     "langName": "English",
-    "title": "Orko | AI agent platform for chat, voice and phone",
-    "description": "Build, test and run AI agents that chat with your customers, talk to them and answer the phone, all from one place. Karaca's assistants run on Orko every day.",
+    "title": "Orko | Enterprise AI agent platform",
+    "description": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants run on Orko every day.",
     "ogImageAlt": "Orko: AI agents, proven in production."
   },
   "a11y": {
@@ -36,9 +36,9 @@
     "demo": "Book a demo"
   },
   "hero": {
-    "eyebrow": "AI agent platform for chat, voice and phone",
+    "eyebrow": "Enterprise AI agent platform",
     "title": "AI agents, proven in production.",
-    "lead": "Build, test and run AI agents that chat with your customers, talk to them and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
+    "lead": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free"
   },
@@ -46,10 +46,22 @@
     "logoAlt": "Karaca",
     "statement": "Karaca's AI assistants run on Orko every day.",
     "stats": [
-      { "value": "7%", "label": "higher sales conversion" },
-      { "value": "40%", "label": "less load on customer service" },
-      { "value": "600+", "label": "store staff with a daily assistant" },
-      { "value": "~30,000", "label": "AI calls a day" }
+      {
+        "value": "7%",
+        "label": "higher sales conversion"
+      },
+      {
+        "value": "40%",
+        "label": "less load on customer service"
+      },
+      {
+        "value": "600+",
+        "label": "store staff with a daily assistant"
+      },
+      {
+        "value": "~30,000",
+        "label": "AI calls a day"
+      }
     ]
   },
   "karaca": {
@@ -58,11 +70,17 @@
     "featured": {
       "tag": "Mobile app",
       "title": "Shopping assistant — Aida",
-      "body": "Aida chats with shoppers in Karaca's mobile app: it works out what they're after, finds the product, suggests gifts and explains the current campaigns. It held up the same way on the busiest days of the year: two Black Fridays, without a hitch.",
+      "body": "Aida chats with shoppers in Karaca's mobile app: it works out what they're after, finds the product, suggests gifts and explains the current campaigns. It held up the same way on the busiest days of the year.",
       "imageAlt": "The Aida shopping assistant in the Karaca mobile app",
       "stats": [
-        { "value": "7%", "label": "higher sales conversion" },
-        { "value": "40%", "label": "lower customer service load" }
+        {
+          "value": "2",
+          "label": "Black Fridays without incident"
+        },
+        {
+          "value": "24/7",
+          "label": "there for the customer"
+        }
       ]
     },
     "items": {
@@ -70,36 +88,31 @@
         "tag": "In store",
         "title": "In-store voice assistant",
         "body": "It talks with shoppers at the in-store kiosk. It compares products and gives stock and product details in seconds, answering in whichever language the shopper speaks.",
-        "highlight": "",
-        "imageAlt": "Voice assistant kiosks in a Karaca store"
+        "highlight": ""
       },
       "connectly": {
         "tag": "Store staff",
         "title": "A helper for store teams",
         "body": "Sales staff ask about stock, similar products or technical details on their phone, and get the answer without keeping the customer waiting.",
-        "highlight": "Used by more than 600 store staff.",
-        "imageAlt": "The assistant on a store employee's phone"
+        "highlight": "Used by more than 600 store staff."
       },
       "reviews": {
         "tag": "Marketplaces",
         "title": "Review analysis and summaries",
         "body": "It reads tens of thousands of reviews of Karaca products on marketplaces, picks out what people like and what they complain about, and writes a short summary for the product page.",
-        "highlight": "",
-        "imageAlt": ""
+        "highlight": ""
       },
       "survey": {
         "tag": "Phone",
         "title": "Employee satisfaction survey",
         "body": "On behalf of HR, it calls employees, runs the survey by voice and gathers the results in one dashboard. It was built from Orko's Voice Survey template.",
-        "highlight": "",
-        "imageAlt": ""
+        "highlight": ""
       },
       "luma": {
         "tag": "Data",
         "title": "Sales analysis — Luma",
         "body": "It examines sales data, spots trends and answers a manager's question with a report.",
-        "highlight": "",
-        "imageAlt": "The Luma sales analysis assistant"
+        "highlight": ""
       }
     }
   },
@@ -108,9 +121,21 @@
     "lead": "Try a ready-made template today, build your own flow, or tell us what you need.",
     "tablistLabel": "Ways to get started",
     "tabs": {
-      "template": { "number": "01", "name": "With a ready-made template", "summary": "Fill in a form, and it runs." },
-      "flow": { "number": "02", "name": "With your own flow", "summary": "You set the rules." },
-      "custom": { "number": "03", "name": "Built together with us", "summary": "When the templates don't cover it." }
+      "template": {
+        "number": "01",
+        "name": "With a ready-made template",
+        "summary": "Fill in a form, and it runs."
+      },
+      "flow": {
+        "number": "02",
+        "name": "With your own flow",
+        "summary": "You set the rules."
+      },
+      "custom": {
+        "number": "03",
+        "name": "Built together with us",
+        "summary": "When the templates don't cover it."
+      }
     },
     "template": {
       "text": "No flows to draw, no code to write. Every template comes with its own setup screen and its own results dashboard.",
@@ -119,26 +144,53 @@
         "tplSurvey": {
           "name": "Voice Survey",
           "sentence": "Orko calls, asks and collects the answers.",
-          "steps": ["Write your questions", "Upload the contact list and pick calling hours", "Follow the results on the dashboard"]
+          "steps": [
+            "Write your questions",
+            "Upload the contact list and pick calling hours",
+            "Follow the results on the dashboard"
+          ]
         },
         "tplQa": {
           "name": "E-commerce Q&A",
           "sentence": "Answers marketplace questions with your store's knowledge.",
-          "steps": ["Connect your store", "Add your product information", "Approve the drafts, or let it send the ones it's sure of"]
+          "steps": [
+            "Connect your store",
+            "Add your product information",
+            "Approve the drafts, or let it send the ones it's sure of"
+          ]
         },
         "tplAgent": {
           "name": "Agent",
           "sentence": "An assistant on your site that speaks from your own knowledge.",
-          "steps": ["Write its instructions", "Add your knowledge and its tools", "Style it and drop it on your site"]
+          "steps": [
+            "Write its instructions",
+            "Add your knowledge and its tools",
+            "Style it and drop it on your site"
+          ]
         }
       },
       "othersTitle": "Other templates",
       "others": {
-        "voiceAgent": { "name": "Voice Agent", "body": "A real-time voice agent with adjustable voice, tone and tools." },
-        "commentAnalysis": { "name": "Comment Analysis", "body": "Analyse reviews against criteria you define." },
-        "commentSummary": { "name": "Comment Summary", "body": "Turn hundreds of reviews into a short summary fit for a product page." },
-        "productSearch": { "name": "Product Search", "body": "Search your catalogue by text, by photo or by similar product." },
-        "imageToImage": { "name": "Image to image", "body": "Restage photos with a written instruction, one at a time or in bulk." }
+        "voiceAgent": {
+          "name": "Voice Agent",
+          "body": "A real-time voice agent with adjustable voice, tone and tools."
+        },
+        "commentAnalysis": {
+          "name": "Comment Analysis",
+          "body": "Analyse reviews against criteria you define."
+        },
+        "commentSummary": {
+          "name": "Comment Summary",
+          "body": "Turn hundreds of reviews into a short summary fit for a product page."
+        },
+        "productSearch": {
+          "name": "Product Search",
+          "body": "Search your catalogue by text, by photo or by similar product."
+        },
+        "imageToImage": {
+          "name": "Image to image",
+          "body": "Restage photos with a written instruction, one at a time or in bulk."
+        }
       },
       "footnote": "If a template feels too narrow, turn the project into a free-form flow in one click."
     },
@@ -162,9 +214,18 @@
     "custom": {
       "text": "The platform is ours. Our team builds the template, integration or plug-in you need, together with you. That's how Karaca's employee satisfaction survey came about: the ready-made Voice Survey template, adapted to what HR needed.",
       "items": [
-        { "title": "A template of your own", "body": "with its own setup screen and dashboard" },
-        { "title": "Custom integration", "body": "connections to the systems you use" },
-        { "title": "Dedicated installation", "body": "an isolated environment that's yours alone" }
+        {
+          "title": "A template of your own",
+          "body": "with its own setup screen and dashboard"
+        },
+        {
+          "title": "Custom integration",
+          "body": "connections to the systems you use"
+        },
+        {
+          "title": "Dedicated installation",
+          "body": "an isolated environment that's yours alone"
+        }
       ],
       "cta": "Tell us your use case"
     }
@@ -173,13 +234,34 @@
     "title": "Build once, run on every channel.",
     "body": "The same agent chats on your site, talks in your stores, picks up the phone and works through thousands of records in the background, with the same knowledge, tools and rules everywhere.",
     "items": [
-      { "name": "Chat widget", "example": "One line of code on your site" },
-      { "name": "API", "example": "Karaca's mobile app" },
-      { "name": "Voice", "example": "The in-store kiosk" },
-      { "name": "Phone", "example": "Umvion's support line" },
-      { "name": "Batch jobs", "example": "Tens of thousands of reviews" },
-      { "name": "Marketplaces", "example": "Trendyol, Hepsiburada" },
-      { "name": "Email", "example": "Replies from the inbox" }
+      {
+        "name": "Chat widget",
+        "example": "One line of code on your site"
+      },
+      {
+        "name": "API",
+        "example": "Karaca's mobile app"
+      },
+      {
+        "name": "Voice",
+        "example": "The in-store kiosk"
+      },
+      {
+        "name": "Phone",
+        "example": "Umvion's support line"
+      },
+      {
+        "name": "Batch jobs",
+        "example": "Tens of thousands of reviews"
+      },
+      {
+        "name": "Marketplaces",
+        "example": "Trendyol, Hepsiburada"
+      },
+      {
+        "name": "Email",
+        "example": "Replies from the inbox"
+      }
     ]
   },
   "capabilities": {
@@ -188,32 +270,56 @@
       "voice": {
         "title": "Voice and phone",
         "body": "It talks in real time, stops when interrupted, and connects to your systems to get things done mid-conversation.",
-        "points": ["In the browser and on phone lines", "Voice survey campaigns", "Switches to the caller's language"]
+        "points": [
+          "In the browser and on phone lines",
+          "Voice survey campaigns",
+          "Switches to the caller's language"
+        ]
       },
       "approval": {
         "title": "Human approval",
         "body": "A reply to a customer, or a record written to your system, can wait for a person's approval at any step you choose. What gets approved is exactly what goes out.",
-        "points": ["Approvals inbox", "Edit, then approve", "Decisions on record"]
+        "points": [
+          "Approvals inbox",
+          "Edit, then approve",
+          "Decisions on record"
+        ]
       },
       "security": {
         "title": "Security",
         "body": "The external tools an agent uses are registered; a tool whose definition changes is switched off automatically. Attempts to trick the agent are stopped before they reach the model.",
-        "points": ["Pinned tool definitions", "Isolated code execution", "AES-256 encryption"]
+        "points": [
+          "Pinned tool definitions",
+          "Isolated code execution",
+          "AES-256 encryption"
+        ]
       },
       "knowledge": {
         "title": "Knowledge Base",
         "body": "PDFs, spreadsheets, web pages, product catalogues: the agent grounds its answers in your own knowledge.",
-        "points": ["Combined meaning and keyword search", "Queries over tabular data", "Product search by photo"]
+        "points": [
+          "Combined meaning and keyword search",
+          "Queries over tabular data",
+          "Product search by photo"
+        ]
       },
       "integrations": {
         "title": "Integrations and models",
         "body": "Trendyol, Hepsiburada, Gmail, Microsoft 365, Teams and your own services. You choose the model.",
-        "points": ["MCP and OpenAPI tools", "Gemini, OpenAI, Anthropic, Azure", "Bring your own API key"]
+        "points": [
+          "MCP and OpenAPI tools",
+          "Gemini, OpenAI, Anthropic, Azure",
+          "Bring your own API key"
+        ]
       },
       "governance": {
         "title": "Cost and access",
         "body": "See the cost of every call and the spend of every project. You decide who can do what.",
-        "points": ["Per-call cost", "Roles and permissions", "Audit log"]
+        "points": [
+          "Per-call cost",
+          "Roles and permissions",
+          "Audit log"
+        ]
       }
     }
   },
@@ -236,12 +342,30 @@
     "title": "Your data stays under your control.",
     "body": "Start on the shared cloud, or run in an isolated installation that's yours alone. You decide who sees your data and how long it's kept.",
     "items": [
-      { "title": "Dedicated installation", "body": "An environment of your own, separated from other customers at the network level." },
-      { "title": "Roles and permissions", "body": "Six built-in roles, roles you define yourself, and role-bound API keys." },
-      { "title": "Encryption", "body": "Passwords, conversations and session data are encrypted with AES-256." },
-      { "title": "Retention period", "body": "You decide, per project, how long conversation records are kept." },
-      { "title": "Audit log", "body": "Changes to permissions, keys and approvals are recorded." },
-      { "title": "KVKK and enterprise sign-in", "body": "KVKK notices ready to use; sign in with Google or Microsoft." }
+      {
+        "title": "Dedicated installation",
+        "body": "An environment of your own, separated from other customers at the network level."
+      },
+      {
+        "title": "Roles and permissions",
+        "body": "Six built-in roles, roles you define yourself, and role-bound API keys."
+      },
+      {
+        "title": "Encryption",
+        "body": "Passwords, conversations and session data are encrypted with AES-256."
+      },
+      {
+        "title": "Retention period",
+        "body": "You decide, per project, how long conversation records are kept."
+      },
+      {
+        "title": "Audit log",
+        "body": "Changes to permissions, keys and approvals are recorded."
+      },
+      {
+        "title": "KVKK and enterprise sign-in",
+        "body": "KVKK notices ready to use; sign in with Google or Microsoft."
+      }
     ]
   },
   "faq": {
@@ -303,7 +427,7 @@
     }
   },
   "footer": {
-    "tagline": "AI agent platform for chat, voice and phone.",
+    "tagline": "Enterprise AI agent platform.",
     "columns": {
       "product": "Product",
       "company": "Company",

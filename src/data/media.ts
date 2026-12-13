@@ -27,7 +27,7 @@ export interface MediaSource {
   video?: { mp4: string; webm?: string };
   /**
    * Varsayılan `cover` (16:10 çerçeveyi doldurur, üstten hizalı). `contain`: görsel kırpılmadan,
-   * `--mist` zeminde ortalanır ve kendi piksel boyutunun en çok 2 katına kadar büyütülür.
+   * `--mist` zeminde ortalanır ve kendi piksel boyutunun en çok 1,5 katına kadar büyütülür.
    */
   fit?: 'cover' | 'contain';
 }

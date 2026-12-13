@@ -76,6 +76,14 @@ const media = items.map((item) => getMedia(item.id, locale));
       sizes="(min-width: 1368px) 760px, (min-width: 900px) 58vw, 100vw"
     />
   </div>
+
+  {
+    Astro.slots.has('below') && (
+      <div class="mtabs__below">
+        <slot name="below" />
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -86,8 +94,25 @@ const media = items.map((item) => getMedia(item.id, locale));
     );
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--panel-w);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'list panel'
+      'below panel';
     column-gap: calc(2 * var(--gutter));
     align-items: start;
+  }
+
+  .mtabs__list {
+    grid-area: list;
+  }
+
+  .mtabs__panel {
+    grid-area: panel;
+  }
+
+  .mtabs__below {
+    grid-area: below;
+    margin-top: 32px;
   }
 
   .mtabs__list {
@@ -178,6 +203,10 @@ const media = items.map((item) => getMedia(item.id, locale));
   @media (max-width: 899px) {
     .mtabs {
       display: block;
+    }
+
+    .mtabs__below {
+      margin-top: 36px;
     }
 
     .mtabs__list {

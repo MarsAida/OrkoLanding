@@ -32,7 +32,7 @@ const dict = t(locale);
 
 <style>
   .proof {
-    padding-top: calc(96px + clamp(40px, 4.5vh, 64px));
+    padding-top: clamp(48px, 7vh, 88px);
     padding-bottom: clamp(48px, 7vh, 88px);
   }
 
@@ -67,9 +67,21 @@ const dict = t(locale);
     max-width: 22ch;
   }
 
+  @media (max-width: 899px) {
+    .proof__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+
+    .proof__stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
   @media (max-width: 767px) {
     .proof {
-      padding-top: calc(48px + 40px);
+      padding-top: 48px;
     }
 
     .proof__stats {
@@ -89,6 +101,10 @@ const dict = t(locale);
 
     .proof__stat .figure {
       font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+
+    .proof__head :global(.logo) {
+      --logo-scale: calc(28 / 36);
     }
   }
 </style>

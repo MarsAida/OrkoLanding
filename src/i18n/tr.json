@@ -4,8 +4,8 @@
     "ogLocale": "tr_TR",
     "langShort": "TR",
     "langName": "Türkçe",
-    "title": "Orko | Mesajlaşma, sesli görüşme ve telefon için AI ajan platformu",
-    "description": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
+    "title": "Orko | Kurumsal yapay zekâ ajan platformu",
+    "description": "Müşterilerinizle yazışan, konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
     "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
   },
   "a11y": {
@@ -36,9 +36,9 @@
     "demo": "Demo isteyin"
   },
   "hero": {
-    "eyebrow": "Mesajlaşma, sesli görüşme ve telefon için AI ajan platformu",
+    "eyebrow": "Kurumsal yapay zekâ ajan platformu",
     "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
-    "lead": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
+    "lead": "Müşterilerinizle yazışan, konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
     "primaryCta": "Demo isteyin",
     "secondaryCta": "Ücretsiz deneyin"
   },
@@ -46,10 +46,22 @@
     "logoAlt": "Karaca",
     "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor.",
     "stats": [
-      { "value": "%7", "label": "satış dönüşümünde artış" },
-      { "value": "%40", "label": "müşteri hizmetlerine gelen yükte azalma" },
-      { "value": "600+", "label": "mağaza çalışanının günlük yardımcısı" },
-      { "value": "~30.000", "label": "günlük yapay zekâ çağrısı" }
+      {
+        "value": "%7",
+        "label": "satış dönüşümünde artış"
+      },
+      {
+        "value": "%40",
+        "label": "müşteri hizmetlerine gelen yükte azalma"
+      },
+      {
+        "value": "600+",
+        "label": "mağaza çalışanının günlük yardımcısı"
+      },
+      {
+        "value": "~30.000",
+        "label": "günlük yapay zekâ çağrısı"
+      }
     ]
   },
   "karaca": {
@@ -58,11 +70,17 @@
     "featured": {
       "tag": "Mobil uygulama",
       "title": "Alışveriş asistanı — Aida",
-      "body": "Karaca'nın mobil uygulamasında müşteriyle yazışır; ne aradığını anlar, ürünü bulur, hediye önerir, kampanyaları anlatır. Yılın en yoğun günlerinde de aynı şekilde çalıştı: iki Black Friday, sorunsuz.",
+      "body": "Karaca'nın mobil uygulamasında müşteriyle yazışır; ne aradığını anlar, ürünü bulur, hediye önerir, kampanyaları anlatır. Yılın en yoğun günlerinde de aynı şekilde çalıştı.",
       "imageAlt": "Karaca mobil uygulamasında Aida alışveriş asistanı",
       "stats": [
-        { "value": "%7", "label": "satış dönüşümünde artış" },
-        { "value": "%40", "label": "müşteri hizmetleri yükünde azalma" }
+        {
+          "value": "2",
+          "label": "Black Friday, sorunsuz"
+        },
+        {
+          "value": "7/24",
+          "label": "müşterinin yanında"
+        }
       ]
     },
     "items": {
@@ -70,36 +88,31 @@
         "tag": "Mağaza",
         "title": "Mağazada sesli asistan",
         "body": "Mağazadaki kioskta müşteriyle sesli konuşur. Ürünleri karşılaştırır, stok ve ürün bilgisini saniyeler içinde verir; müşteri hangi dilde konuşursa o dilde yanıtlar.",
-        "highlight": "",
-        "imageAlt": "Karaca mağazasındaki sesli asistan kioskları"
+        "highlight": ""
       },
       "connectly": {
         "tag": "Mağaza ekibi",
         "title": "Mağaza ekibinin yardımcısı",
         "body": "Satış danışmanı stoğu, benzer ürünü, teknik bilgiyi telefonundan sorar; yanıtı müşteriyi bekletmeden alır.",
-        "highlight": "600'den fazla mağaza çalışanı kullanıyor.",
-        "imageAlt": "Mağaza ekibinin telefonundaki asistan ekranı"
+        "highlight": "600'den fazla mağaza çalışanı kullanıyor."
       },
       "reviews": {
         "tag": "Pazar yeri",
         "title": "Yorum analizi ve özeti",
         "body": "Pazar yerlerinde Karaca ürünlerine yazılan on binlerce yorumu okur. Neyin beğenildiğini, neyin şikâyet konusu olduğunu çıkarır; ürün sayfası için kısa bir özet yazar.",
-        "highlight": "",
-        "imageAlt": ""
+        "highlight": ""
       },
       "survey": {
         "tag": "Telefon",
         "title": "Çalışan memnuniyeti anketi",
         "body": "İnsan kaynakları adına çalışanları telefonla arar, anketi sesli yapar, sonuçları tek panoda toplar. Orko'nun Sesli Anket şablonundan geliştirildi.",
-        "highlight": "",
-        "imageAlt": ""
+        "highlight": ""
       },
       "luma": {
         "tag": "Veri",
         "title": "Satış analizi — Luma",
         "body": "Satış verisini inceler, eğilimleri çıkarır; yöneticinin sorusunu rapor olarak yanıtlar.",
-        "highlight": "",
-        "imageAlt": "Luma satış analizi asistanının ekranı"
+        "highlight": ""
       }
     }
   },
@@ -108,9 +121,21 @@
     "lead": "Hazır bir şablonla bugün deneyin, kendi akışınızı kurun ya da ihtiyacınızı bize anlatın.",
     "tablistLabel": "Başlama yolları",
     "tabs": {
-      "template": { "number": "01", "name": "Hazır şablonla", "summary": "Formu doldurun, çalışsın." },
-      "flow": { "number": "02", "name": "Kendi akışınızla", "summary": "Kuralları siz koyun." },
-      "custom": { "number": "03", "name": "Birlikte geliştirelim", "summary": "İhtiyacınız şablonlarda yoksa." }
+      "template": {
+        "number": "01",
+        "name": "Hazır şablonla",
+        "summary": "Formu doldurun, çalışsın."
+      },
+      "flow": {
+        "number": "02",
+        "name": "Kendi akışınızla",
+        "summary": "Kuralları siz koyun."
+      },
+      "custom": {
+        "number": "03",
+        "name": "Birlikte geliştirelim",
+        "summary": "İhtiyacınız şablonlarda yoksa."
+      }
     },
     "template": {
       "text": "Akış çizmek, kod yazmak yok. Her şablonun kendi kurulum ekranı ve kendi sonuç panosu var.",
@@ -119,26 +144,53 @@
         "tplSurvey": {
           "name": "Sesli anket",
           "sentence": "Orko arar, sorar, sonuçları toplar.",
-          "steps": ["Soruları yazın", "Kişi listesini yükleyin, arama saatlerini seçin", "Sonuçları panoda izleyin"]
+          "steps": [
+            "Soruları yazın",
+            "Kişi listesini yükleyin, arama saatlerini seçin",
+            "Sonuçları panoda izleyin"
+          ]
         },
         "tplQa": {
           "name": "E-ticaret soru-cevap",
           "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt.",
-          "steps": ["Mağazanızı bağlayın", "Ürün bilginizi ekleyin", "Taslakları onaylayın ya da emin olduklarını kendisi göndersin"]
+          "steps": [
+            "Mağazanızı bağlayın",
+            "Ürün bilginizi ekleyin",
+            "Taslakları onaylayın ya da emin olduklarını kendisi göndersin"
+          ]
         },
         "tplAgent": {
           "name": "Asistan",
           "sentence": "Sitenize kendi bilginizle konuşan bir asistan.",
-          "steps": ["Talimatını yazın", "Bilginizi ve araçlarını ekleyin", "Görünümünü ayarlayıp sitenize koyun"]
+          "steps": [
+            "Talimatını yazın",
+            "Bilginizi ve araçlarını ekleyin",
+            "Görünümünü ayarlayıp sitenize koyun"
+          ]
         }
       },
       "othersTitle": "Diğer şablonlar",
       "others": {
-        "voiceAgent": { "name": "Sesli asistan", "body": "Sesi, üslubu ve araçları ayarlanabilen gerçek zamanlı sesli ajan." },
-        "commentAnalysis": { "name": "Yorum analizi", "body": "Yorumları belirlediğiniz ölçütlere göre analiz edin." },
-        "commentSummary": { "name": "Yorum özeti", "body": "Yüzlerce yorumu ürün sayfasına uygun kısa bir özete dönüştürün." },
-        "productSearch": { "name": "Ürün arama", "body": "Kataloğunuzda metinle, fotoğrafla ya da benzer ürünle arayın." },
-        "imageToImage": { "name": "Görsel dönüştürme", "body": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu." }
+        "voiceAgent": {
+          "name": "Sesli asistan",
+          "body": "Sesi, üslubu ve araçları ayarlanabilen gerçek zamanlı sesli ajan."
+        },
+        "commentAnalysis": {
+          "name": "Yorum analizi",
+          "body": "Yorumları belirlediğiniz ölçütlere göre analiz edin."
+        },
+        "commentSummary": {
+          "name": "Yorum özeti",
+          "body": "Yüzlerce yorumu ürün sayfasına uygun kısa bir özete dönüştürün."
+        },
+        "productSearch": {
+          "name": "Ürün arama",
+          "body": "Kataloğunuzda metinle, fotoğrafla ya da benzer ürünle arayın."
+        },
+        "imageToImage": {
+          "name": "Görsel dönüştürme",
+          "body": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu."
+        }
       },
       "footnote": "Şablon dar gelirse projeyi tek tıkla serbest akışa çevirirsiniz."
     },
@@ -162,9 +214,18 @@
     "custom": {
       "text": "Platform bizim. İhtiyacınıza özel şablonu, entegrasyonu ya da eklentiyi ekibimiz sizinle birlikte geliştirir. Karaca'nın çalışan memnuniyeti anketi de böyle doğdu: hazır Sesli Anket şablonu, insan kaynaklarının ihtiyacına göre uyarlandı.",
       "items": [
-        { "title": "Size özel şablon", "body": "kendi kurulum ekranı ve panosuyla" },
-        { "title": "Özel entegrasyon", "body": "kullandığınız sistemlere bağlantı" },
-        { "title": "Size özel kurulum", "body": "yalnızca size ait, izole ortam" }
+        {
+          "title": "Size özel şablon",
+          "body": "kendi kurulum ekranı ve panosuyla"
+        },
+        {
+          "title": "Özel entegrasyon",
+          "body": "kullandığınız sistemlere bağlantı"
+        },
+        {
+          "title": "Size özel kurulum",
+          "body": "yalnızca size ait, izole ortam"
+        }
       ],
       "cta": "Senaryonuzu anlatın"
     }
@@ -173,13 +234,34 @@
     "title": "Bir kez kurun, her kanalda çalışsın.",
     "body": "Aynı ajan sitenizde yazışır, mağazada konuşur, telefonu açar, arka planda binlerce kaydı işler. Bilgisi, araçları ve kuralları her yerde aynıdır.",
     "items": [
-      { "name": "Sohbet penceresi", "example": "Sitenize tek satır kodla" },
-      { "name": "API", "example": "Karaca mobil uygulaması" },
-      { "name": "Sesli görüşme", "example": "Mağaza kiosku" },
-      { "name": "Telefon", "example": "Umvion destek hattı" },
-      { "name": "Toplu iş", "example": "On binlerce yorum" },
-      { "name": "Pazar yeri", "example": "Trendyol, Hepsiburada" },
-      { "name": "E-posta", "example": "Gelen kutusundan yanıt" }
+      {
+        "name": "Sohbet penceresi",
+        "example": "Sitenize tek satır kodla"
+      },
+      {
+        "name": "API",
+        "example": "Karaca mobil uygulaması"
+      },
+      {
+        "name": "Sesli görüşme",
+        "example": "Mağaza kiosku"
+      },
+      {
+        "name": "Telefon",
+        "example": "Umvion destek hattı"
+      },
+      {
+        "name": "Toplu iş",
+        "example": "On binlerce yorum"
+      },
+      {
+        "name": "Pazar yeri",
+        "example": "Trendyol, Hepsiburada"
+      },
+      {
+        "name": "E-posta",
+        "example": "Gelen kutusundan yanıt"
+      }
     ]
   },
   "capabilities": {
@@ -188,32 +270,56 @@
       "voice": {
         "title": "Ses ve telefon",
         "body": "Gerçek zamanlı konuşur, sözü kesilince durur; konuşurken sistemlerinize bağlanıp işlem yapar.",
-        "points": ["Tarayıcıda ve telefon hattında", "Sesli anket kampanyaları", "Arayanın diline geçer"]
+        "points": [
+          "Tarayıcıda ve telefon hattında",
+          "Sesli anket kampanyaları",
+          "Arayanın diline geçer"
+        ]
       },
       "approval": {
         "title": "İnsan onayı",
         "body": "Müşteriye gidecek yanıt ya da sisteminize yazılacak kayıt, istediğiniz adımda bir kişinin onayını bekler. Onaylanan neyse o gider.",
-        "points": ["Onay kutusu", "Düzeltip onaylama", "Kararlar kayıt altında"]
+        "points": [
+          "Onay kutusu",
+          "Düzeltip onaylama",
+          "Kararlar kayıt altında"
+        ]
       },
       "security": {
         "title": "Güvenlik",
         "body": "Ajanın kullandığı dış araçlar kayıtlıdır; tanımı değişen araç kendiliğinden devre dışı kalır. Ajanı kandırmaya yönelik girişimler modele ulaşmadan durdurulur.",
-        "points": ["Araç tanımı sabitleme", "İzole kod çalıştırma", "AES-256 şifreleme"]
+        "points": [
+          "Araç tanımı sabitleme",
+          "İzole kod çalıştırma",
+          "AES-256 şifreleme"
+        ]
       },
       "knowledge": {
         "title": "Bilgi bankası",
         "body": "PDF, Excel, web sayfası, ürün kataloğu: ajan yanıtını sizin bilginize dayandırır.",
-        "points": ["Anlam ve kelime bazlı birleşik arama", "Tablo verisinde sorgu", "Fotoğrafla ürün arama"]
+        "points": [
+          "Anlam ve kelime bazlı birleşik arama",
+          "Tablo verisinde sorgu",
+          "Fotoğrafla ürün arama"
+        ]
       },
       "integrations": {
         "title": "Entegrasyon ve model",
         "body": "Trendyol, Hepsiburada, Gmail, Microsoft 365, Teams ve kendi servisleriniz. Modeli siz seçersiniz.",
-        "points": ["MCP ve OpenAPI araçları", "Gemini, OpenAI, Anthropic, Azure", "Kendi API anahtarınızla"]
+        "points": [
+          "MCP ve OpenAPI araçları",
+          "Gemini, OpenAI, Anthropic, Azure",
+          "Kendi API anahtarınızla"
+        ]
       },
       "governance": {
         "title": "Maliyet ve yetki",
         "body": "Her çağrının maliyetini, her projenin harcamasını görürsünüz. Kimin neyi yapabileceğine siz karar verirsiniz.",
-        "points": ["Çağrı bazında maliyet", "Roller ve yetkiler", "Denetim kaydı"]
+        "points": [
+          "Çağrı bazında maliyet",
+          "Roller ve yetkiler",
+          "Denetim kaydı"
+        ]
       }
     }
   },
@@ -236,12 +342,30 @@
     "title": "Veriniz sizin kontrolünüzde.",
     "body": "Paylaşımlı bulutta başlayın ya da yalnızca size ait, izole bir kurulumda çalışın. Verinizi kimin göreceğine ve ne kadar süre saklanacağına siz karar verirsiniz.",
     "items": [
-      { "title": "Size özel kurulum", "body": "Diğer müşterilerden ağ düzeyinde ayrılmış, yalnızca size ait ortam." },
-      { "title": "Roller ve yetkiler", "body": "Altı hazır rol, kendi tanımlayacağınız roller, role bağlı API anahtarları." },
-      { "title": "Şifreleme", "body": "Parolalar, konuşmalar ve oturum verisi AES-256 ile şifrelenir." },
-      { "title": "Saklama süresi", "body": "Konuşma kayıtlarının ne kadar tutulacağını proje bazında siz belirlersiniz." },
-      { "title": "Denetim kaydı", "body": "Yetki, anahtar ve onay değişiklikleri kayda geçer." },
-      { "title": "KVKK ve kurumsal giriş", "body": "KVKK metinleri hazır; Google ya da Microsoft hesabınızla giriş." }
+      {
+        "title": "Size özel kurulum",
+        "body": "Diğer müşterilerden ağ düzeyinde ayrılmış, yalnızca size ait ortam."
+      },
+      {
+        "title": "Roller ve yetkiler",
+        "body": "Altı hazır rol, kendi tanımlayacağınız roller, role bağlı API anahtarları."
+      },
+      {
+        "title": "Şifreleme",
+        "body": "Parolalar, konuşmalar ve oturum verisi AES-256 ile şifrelenir."
+      },
+      {
+        "title": "Saklama süresi",
+        "body": "Konuşma kayıtlarının ne kadar tutulacağını proje bazında siz belirlersiniz."
+      },
+      {
+        "title": "Denetim kaydı",
+        "body": "Yetki, anahtar ve onay değişiklikleri kayda geçer."
+      },
+      {
+        "title": "KVKK ve kurumsal giriş",
+        "body": "KVKK metinleri hazır; Google ya da Microsoft hesabınızla giriş."
+      }
     ]
   },
   "faq": {
@@ -303,7 +427,7 @@
     }
   },
   "footer": {
-    "tagline": "Mesajlaşma, sesli görüşme ve telefon için yapay zekâ ajan platformu.",
+    "tagline": "Kurumsal yapay zekâ ajan platformu.",
     "columns": {
       "product": "Ürün",
       "company": "Şirket",

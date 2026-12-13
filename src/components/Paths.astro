@@ -64,22 +64,24 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
 
     <div class="paths__panel" id="path-panel-template" role="tabpanel" aria-labelledby="path-tab-template" tabindex="0">
       <p class="paths__intro">{p.template.text}</p>
-      <MediaTabs locale={locale} prefix="tpl" label={p.template.listLabel} items={templateItems} />
-
-      <h3 class="paths__others-title small">{p.template.othersTitle}</h3>
-      <ul class="others" role="list">
-        {
-          others.map(([id, item]) => (
-            <li class="other">
-              <Image src={covers[id]} alt="" width={96} densities={[1, 2]} class="other__cover" />
-              <span class="other__text">
-                <span class="other__name">{item.name}</span>
-                <span class="other__body small muted">{item.body}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
+      <MediaTabs locale={locale} prefix="tpl" label={p.template.listLabel} items={templateItems}>
+        <div slot="below">
+          <h3 class="paths__others-title small">{p.template.othersTitle}</h3>
+          <ul class="others" role="list">
+            {
+              others.map(([id, item]) => (
+                <li class="other">
+                  <Image src={covers[id]} alt="" width={64} densities={[1, 2]} class="other__cover" />
+                  <span class="other__text">
+                    <span class="other__name">{item.name}</span>
+                    <span class="other__body small muted">{item.body}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </MediaTabs>
       <p class="paths__footnote small muted">{p.template.footnote}</p>
     </div>
 
@@ -208,40 +210,41 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
   }
 
   .paths__others-title {
-    margin-top: 40px;
     font-weight: 600;
     color: var(--ink-2);
   }
 
+  /* Diğer şablonlar: sol sütunda, alt sekme listesinin altında. Açıklama kısaltılmaz. */
   .others {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--gutter);
-    margin: 14px 0 0;
+    gap: 12px;
+    margin: 12px 0 0;
   }
 
   .other {
     display: grid;
-    gap: 10px;
-    align-content: start;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
   }
 
   .other :global(.other__cover) {
-    width: 96px;
+    width: 64px;
     height: auto;
   }
 
   .other__text {
     display: grid;
-    gap: 2px;
+    gap: 1px;
   }
 
   .other__name {
     font-weight: 600;
+    font-size: 0.9375rem;
   }
 
   .paths__footnote {
-    margin-top: 28px;
+    margin-top: 32px;
   }
 
   .custom {
@@ -272,12 +275,6 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
   .custom__list li {
     padding-top: 14px;
     border-top: 1px solid var(--line);
-  }
-
-  @media (max-width: 1023px) {
-    .others {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 899px) {
@@ -320,11 +317,6 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     }
   }
 
-  @media (max-width: 599px) {
-    .others {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
 </style>
 
 <script>

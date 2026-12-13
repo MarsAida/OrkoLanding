@@ -170,14 +170,6 @@ main:focus {
   line-height: 1.5;
 }
 
-.eyebrow {
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
 .prose {
   max-width: var(--measure);
   text-wrap: pretty;

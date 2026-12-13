@@ -11,8 +11,8 @@ const dict = t(locale);
 type BeyondId = keyof typeof dict.beyond.items;
 /** Logolar optik olarak eşitlensin diye yükseklikler ayrı. */
 const logos: Record<BeyondId, { id: CustomerId; height: number }> = {
-  umvion: { id: 'umvion', height: 36 },
-  alarko: { id: 'alarko', height: 22 },
+  umvion: { id: 'umvion', height: 32 },
+  alarko: { id: 'alarko', height: 26 },
 };
 const items = Object.entries(dict.beyond.items) as [BeyondId, (typeof dict.beyond.items)['umvion']][];
 ---

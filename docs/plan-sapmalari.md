@@ -3,9 +3,10 @@
 Bu liste, iki plandan bilerek ayrılınan yerleri ve nedenlerini toplar:
 
 - **v1:** `orko-landing-redesign.md` (ilk tasarım)
-- **v2:** `orko-landing-v2.md` (ikinci tur; çelişen yerde v2 geçerli)
+- **v2:** `orko-landing-v2.md` (ikinci tur)
+- **v3:** `orko-landing-v3.md` (üçüncü tur, küçük düzeltmeler; çelişen yerde en yeni plan geçerli)
 
-Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 ile ortadan kalkan v1 sapmaları (ürün turu, müşteri hikâyeleri, şablonlar bölümü, eski SSS) listeden çıkarıldı.
+Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. Sonraki turlarda ortadan kalkan sapmalar listeden çıkarıldı.
 
 ---
 
@@ -20,14 +21,12 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 
 ## B. Yükseklik ve ritim
 
-14" MacBook'ta görünür alan ~1512×860 (gezinme çubuğu düşülünce ~776). v2 ayrıca 1440px'de toplam yüksekliğin 8.000px altında olmasını istiyor.
+14" MacBook'ta görünür alan ~1512×860 (gezinme çubuğu düşülünce ~776). v2, 1440px'de toplam yüksekliğin 8.000px altında olmasını istiyor.
 
 | # | Plan | Yapılan | Dosya |
 |---|---|---|---|
 | B1 | v1: bölüm dikey boşluğu masaüstü 128px | Ekran yüksekliğiyle ölçeklenir: `clamp(64px, 8vh, 112px)`. Ürün turu yerine gelen "Nasıl başlanır" ve demo için `clamp(64px, 8vh, 104px)`. Kanallar ve "Karaca'nın dışında" için `clamp(56px, 7vh, 96px)` | `tokens.css`, ilgili bileşenler |
-| B2 | v1: hero çerçevesi 12 sütun. v2: aynı sol kenar, gerekirse sağdan kıs | Çerçeve metinle aynı sol kenarda. Yüksekliği `min(100svh − nav − 48px, %66 ekran)` ile sınırlı; 1440×900'de ~890px genişlik (sağda mint alan boş kalır) | `Hero.astro` |
-| B3 | Sayfa 1440px'de 8.000px altı | 1440×900'de TR 7.863px, EN ~7.850px. Boşluklar ekran yüksekliğine bağlı olduğu için daha uzun ekranlarda (1440×1000) bir miktar artar | — |
-| B4 | v1: hero metin bloğu 9 sütun, H1 ≤ 3 satır | H1 11 sütuna kadar uzayabilir. Yeni Türkçe H1 1440px'de 3 satır | `Hero.astro` |
+| B3 | Sayfa 1440px'de 8.000px altı | v3 sonrası 1440×900'de TR 6.797px, EN ~6.930px. Boşluklar ekran yüksekliğine bağlı | — |
 | B5 | v1: demo formu tek sütun | ≥1024px'de "Adınız soyadınız + İş e-postanız" ve "Şirketiniz + Konu" yan yana; mesaj 3 satır | `DemoCta.astro` |
 
 ## C. v2 bölümlerinde verilen kararlar (planda açık bırakılan yerler)
@@ -35,18 +34,13 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 | # | Konu | Karar | Dosya |
 |---|---|---|---|
 | C1 | Bölüm başlığı + giriş metni düzeni | "Karaca'da", "Nasıl başlanır" ve "Kanallar"da başlık solda (6 sütun), giriş sağda (5 sütun); dikeyde yer kazandırır | ilgili bileşenler |
-| C2 | Karaca kartları 3+2 ızgarası | Kartlar kendi yüksekliğinde (`align-items: start`). Görselsiz kart uzatılıp boş alanla doldurulmuyor; satırlardaki kartların alt kenarları eşit değil | `KaracaUses.astro` |
 | C3 | Kartlardaki "küçük etiket" | Mint-soft zeminli hap (999px yarıçap), 13px, 600 | `KaracaUses.astro` |
-| C4 | Öne çıkan Aida kartı | Sağda mint-soft zeminli görsel alanı (kartın yarısı, kenarsız); görsel en çok 340px yükseklik | `KaracaUses.astro` |
-| C5 | Connectly ve Luma: "tam telefon ya da yalnızca ekran" | **Yalnızca ekran.** Orijinal görsellerden ekran bölgesi kesildi (x=330, y=143, 500×1030) → `connectly-screen.png`, `luma-screen.png`. Kartta 16:10, üstten hizalı | `src/assets/stories/` |
-| C6 | Kiosk görseli | Kartta 16:10, kırpılarak (üstte ekranlar) | `KaracaUses.astro` |
 | C7 | "Hazır şablonla" sekmesindeki üç şablon | Planın izin verdiği "alt sekme" seçildi: solda dikey alt sekmeler (ad + tek cümle + seçiliyken 3 adım), sağda tek `VideoFrame` | `Paths.astro`, `MediaTabs.astro` |
 | C8 | "Kendi akışınızla" sekmesindeki üç adım | Adımlar da alt sekme: seçilen adım çerçevedeki ortamı değiştirir (`flowBuild/Debug/Live`) | `Paths.astro` |
 | C9 | Üst düzey sekmelerin mobil hâli | Yatay kaydırılan haplar; tek satırlık özet mobilde gizli (yer yok). Alt sekmelerin açıklaması mobilde çerçevenin altına taşınır | `Paths.astro`, `MediaTabs.astro` |
-| C10 | Şablon kapakları video çerçevesinde | `contain`, `--mist` zeminde ortalanmış, en çok 2× (290→580px). Kapakların kendi gri çerçevesi görünüyor; kayıt gelince kalkar | `media.ts`, `VideoFrame.astro` |
+| C10 | Şablon kapakları video çerçevesinde | `contain`, `--mist` zeminde ortalanmış, v3 ile en çok 1,5× (290→435px). Kapakların kendi gri çerçevesi görünüyor; kayıt gelince kalkar | `media.ts`, `VideoFrame.astro` |
 | C11 | Kanal ikonları (lucide) | Sohbet penceresi `message-square`, API `braces`, Sesli görüşme `mic`, Telefon `phone`, Toplu iş `layers`, Pazar yeri `store`, E-posta `mail`. ≥1180px 7 sütun, 600–1179px 4 sütun, mobil 2 sütun | `Channels.astro` |
 | C12 | Yetenek maddeleri | Kısa yatay çizgi işaretli liste (ikon yok) | `Capabilities.astro` |
-| C13 | "Karaca'nın dışında" logoları ~32px | Optik eşitlik için Umvion 36px, Alarko Carrier 22px yükseklik | `Beyond.astro` |
 | C14 | Umvion logosu "yalnızca işaret ve ad" | `umvion.png` üstten 112px kesildi (TECHNOLOGY ve slogan çıktı). PNG olduğu için tek renk ink, CSS maskesiyle verildi | `src/assets/customers/umvion.png`, `CustomerLogo.astro` |
 | C15 | Dil seçici menüsü | Açma/kapama düğmesi + bağlantı listesi (menü rolü değil). Klavye: Aşağı ok açar ve ilk dile odaklanır, oklar dolaşır, Esc kapatır ve odağı düğmeye verir; dışarı tıklayınca ya da odak çıkınca kapanır. Alt bilgide ve mobil menüde yan yana TR/EN kaldı | `LangMenu.astro` |
 | C16 | Gezinme çubuğu 84px | Alt 1px kenarlık dahil 84px. Menü düğmesi 1100px altında devreye giriyor (1100px'de bile öğeler arası en az 28px) | `Nav.astro` |
@@ -55,14 +49,29 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 | C19 | "Powered by" tek satırda kaldırılabilir | `src/data/links.ts` → `showPoweredBy = false` | `links.ts`, `Footer.astro` |
 | C20 | Yer tutucu yok | v1'deki "Ekran kaydı hazırlanıyor" yer tutucusu ve ilgili kod kaldırıldı | `VideoFrame.astro` |
 
+## C′. v3'te planın açık bıraktığı yerler
+
+| # | Konu | Karar | Dosya |
+|---|---|---|---|
+| V1 | Hero çerçevesi "~760px" | `clamp(540px, 53vw, 800px)`: 1440px'de 763px, 1512px'de 800px, 1180px'de 625px. Tamamı ilk ekranda (1440×900, 1512×860, 1180×800, 1366×768 ölçüldü) | `Hero.astro` |
+| V2 | Hero üst/alt boşluğu | ≥1100px'de hero yüksekliği `max(600px, min(100svh − 84px, 760px))`, içerik dikeyde ortalı. Altında `clamp(40px, 6vh, 72px)` üst, `clamp(48px, 7vh, 80px)` alt boşluk | `Hero.astro` |
+| V3 | H1 boyutu 768–1099px arası | Plan yalnızca ≥1100px ve mobil için ölçü verdi; arada v1 ölçüsü (`clamp(2.6rem, 6.2vw, 5.75rem)`) kaldı. Mobil ölçü 767px altında | `Hero.astro` |
+| V4 | Hero metin sütunu | 6 sütun, iç boşluk yok; 1512px'de Türkçe H1'in 3 satırda kalması için (iç boşlukla 4 satıra düşüyordu) | `Hero.astro` |
+| V5 | Kanıt şeridi rakamları | 900px altında 2×2 (v2'de 768px altındaydı); 768px'de "~30.000" içerik alanından taşıyordu | `ProofStrip.astro` |
+| V6 | Aida kartı görsel alanı | En az 300px, görsel en çok 300px yükseklik ve kendi genişliğinden (1289px) büyük değil; <1024px'de 280px | `KaracaUses.astro` |
+| V7 | Beş kullanım satırı | Satırlar sağ sütunda eşit paylı (`flex: 1`), böylece liste Aida kartıyla aynı yüksekliğe uzar ve satırlar eşit görünür | `KaracaUses.astro` |
+| V8 | "Diğer şablonlar" 2 sütun | **Tek sütun.** 1440px'de sol sütun ~476px; iki sütunda açıklamalar tek satıra sığmıyordu. Planın "sığmıyorsa tek sütun" kuralı uygulandı; açıklama kısaltılmadan, gerekirse iki satır | `Paths.astro`, `MediaTabs.astro` |
+| V9 | "Hazır şablonla" sekmesinde yükseklik | "Diğer şablonlar" sola taşınınca sol sütun artık çerçeveden uzun; çerçevenin altı boş kalıyor (sol ve sağ üstten hizalı) | `MediaTabs.astro` |
+| V10 | Mobilde Karaca logosu 28px | Logo bileşeninin ölçek değişkeniyle (36 → 28) | `ProofStrip.astro` |
+
 ## D. Metin
 
 | # | Konu | Not |
 |---|---|---|
-| D0 | v2'de "nihai" verilen iki metin, **kullanıcı isteğiyle** değişti | Kanıt cümlesi: "Karaca her gün Orko ile çalışıyor." → "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor." Hero girişi: "Orko; sohbette, sesli görüşmede ve telefonda çalışan … atlattılar." → "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi." Hero üst etiketi de "Sohbet, ses ve telefon için AI ajan platformu" → "Mesajlaşma, sesli görüşme ve telefon için AI ajan platformu" oldu ("sohbet" doğal durmuyordu); meta başlık, alt bilgi tanımı ve TR paylaşım görseli aynı ifadeye çekildi, İngilizce etiket aynı kaldı. Meta açıklama ve İngilizce karşılıkları buna göre güncellendi. Yeni iddia yok; "mobil uygulama ve mağaza" ayrıntısı hero'dan çıktı, Karaca bölümünde duruyor |
+| D0 | v2'de "nihai" verilen iki metin, **kullanıcı isteğiyle** değişti | Kanıt cümlesi: "Karaca her gün Orko ile çalışıyor." → "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor." Hero girişi: "Orko; sohbette, sesli görüşmede ve telefonda çalışan … atlattılar." → "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi." Meta açıklama ve İngilizce karşılıkları buna göre güncellendi. v3 ile hero girişinde "sesli konuşan" → "konuşan" oldu ve üst etiket "Kurumsal yapay zekâ ajan platformu" / *Enterprise AI agent platform* olarak plana bağlandı (artık sapma değil) Yeni iddia yok; "mobil uygulama ve mağaza" ayrıntısı hero'dan çıktı, Karaca bölümünde duruyor |
 | D1 | Planda verilmeyen yardımcı metinler | Meta başlık ve açıklama, erişilebilirlik etiketleri (ör. "Dil seçin"), form yer tutucusu ("Bir konu seçin"), hata/başarı metinleri, yedek e-posta cümlesi, görsel alt metinleri, sekme listesi etiketleri. v2 Türkçe kurallarına göre fiilli cümleyle yazıldı; yeni iddia, rakam ya da müşteri bilgisi yok |
 | D2 | İngilizce sayfa | Türkçeden yeniden yazıldı; verilen İngilizce başlıklar birebir. "Knowledge Base", "Approvals" İngilizce sayfada ürün adı olarak |
-| D3 | "AI" kullanımı (TR) | Yalnızca "AI ajan platformu" etiketinde, meta başlıkta (aynı ifade) ve marka adı "© 2026 ORKO AI Platform"da |
+| D3 | "AI" kullanımı (TR) | v3 sonrası yalnızca marka adı "© 2026 ORKO AI Platform"da; etiket, başlık ve alt bilgi "yapay zekâ" |
 | D4 | Bölüm bağlantıları | TR `#karaca`, `#baslangic`, `#yetenekler`, `#sss`, `#demo`; EN `#karaca`, `#getting-started`, `#capabilities`, `#faq`, `#demo` (`ids` anahtarı) |
 | D5 | Mars | Anlatıda yok; yalnızca alt bilgideki "Powered by" logosunun alt metni ("Mars Teknoloji") |
 
@@ -71,8 +80,9 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 | # | Konu | Not |
 |---|---|---|
 | E1 | Giriş animasyonu | `navigator.webdriver` açık olan otomasyon tarayıcılarında kapalı (ekran görüntüsü, Lighthouse). Gerçek ziyaretçi etkilenmez |
-| E2 | Lighthouse | Masaüstü: performans 100. Mobil: 93 (LCP = H1, simüle 3,2 sn; yeni H1 mobilde 5 satır, yazı tipi yüklenince yeniden çiziliyor). Erişilebilirlik, en iyi uygulamalar, SEO 100 |
+| E2 | Lighthouse | Masaüstü: performans 100. Mobil: 96 (LCP 2,8 sn, simüle). Erişilebilirlik, en iyi uygulamalar, SEO 100 |
 | E3 | Node sürümü | Astro 7, Node ≥ 22.23.4 istiyor (`package.json` → `engines`) |
 | E4 | Kök yönlendirme sayfası | Archivo yüklemiyor; sistem yazı tipiyle iki dil bağlantısı (sayfa anında yönlendiriyor) |
 | E5 | Ekran görüntüleri | `impeccable shot`, mint-soft zeminli düğmeleri koyu çiziyor (araç hatası; gerçek tarayıcıda doğru). `docs/screens/` görüntüleri bu yüzden doğrudan Chrome'dan (CDP, hareket azaltma açık, görseller hemen yüklenmiş) alındı |
-| E6 | Tasarım denetimi | `impeccable detect` iki uyarı veriyor, ikisi de planın açık kararı: dev H1 (`oversized-h1`) ve hero üst etiketi (`hero-eyebrow-chip`). Seçili sekmede solda 3px çizgi (v1) ve rakam şeridi de plan gereği |
+| E6 | Tasarım denetimi | v3 sonrası `impeccable detect` 1440 ve 390px'de, iki dilde uyarı vermiyor. Seçili alt sekmede solda 3px çizgi (v1) ve rakam şeridi plan gereği |
+| E7 | Kullanılmayan görseller | `kiosk.webp`, `connectly-screen.png`, `luma-screen.png` v3 ile sayfadan kalktı; plan gereği dosyalar silinmedi (`src/assets/stories/`) |
