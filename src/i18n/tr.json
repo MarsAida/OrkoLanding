@@ -4,7 +4,7 @@
     "ogLocale": "tr_TR",
     "langShort": "TR",
     "langName": "Türkçe",
-    "title": "Orko | Sohbet, ses ve telefon için AI ajan platformu",
+    "title": "Orko | Mesajlaşma, sesli görüşme ve telefon için AI ajan platformu",
     "description": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
     "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
   },
@@ -36,7 +36,7 @@
     "demo": "Demo isteyin"
   },
   "hero": {
-    "eyebrow": "Sohbet, ses ve telefon için AI ajan platformu",
+    "eyebrow": "Mesajlaşma, sesli görüşme ve telefon için AI ajan platformu",
     "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
     "lead": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
     "primaryCta": "Demo isteyin",
@@ -303,7 +303,7 @@
     }
   },
   "footer": {
-    "tagline": "Sohbet, ses ve telefon için yapay zekâ ajan platformu.",
+    "tagline": "Mesajlaşma, sesli görüşme ve telefon için yapay zekâ ajan platformu.",
     "columns": {
       "product": "Ürün",
       "company": "Şirket",
