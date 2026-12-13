@@ -24,6 +24,7 @@ const items = [
 ---
 
 <header class="nav" data-nav>
+  <div class="nav__shell">
   <div class="container nav__bar">
     <a class="nav__home" href={getRelativeLocaleUrl(locale)} aria-label={dict.a11y.homeLink}>
       <Image src={logo} alt="" height={64} loading="eager" class="nav__logo" />
@@ -78,15 +79,26 @@ const items = [
       </div>
     </div>
   </div>
+  </div>
 </header>
 
 <style>
+  /* Dış kutu akışta hep --nav-h yer kaplar; kaydırınca yalnızca içteki beyaz şerit 64px'e
+     küçülür (altında kalan saydam kısım tıklamayı geçirir). Böylece sayfa kaymaz. */
   .nav {
     position: sticky;
     top: 0;
     z-index: 50;
+    height: var(--nav-h);
+    pointer-events: none;
+  }
+
+  .nav__shell {
+    position: relative;
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid transparent;
+    pointer-events: auto;
+    transition: border-color var(--dur-1) var(--ease);
   }
 
   .nav__bar {
@@ -94,6 +106,16 @@ const items = [
     align-items: center;
     /* Alt kenarlık dahil toplam yükseklik --nav-h. */
     height: calc(var(--nav-h) - 1px);
+    transition: height var(--dur-1) var(--ease);
+  }
+
+  .nav.is-compact .nav__shell,
+  .nav:has([aria-expanded='true']) .nav__shell {
+    border-bottom-color: var(--line);
+  }
+
+  .nav.is-compact .nav__bar {
+    height: 63px;
   }
 
   .nav__home {

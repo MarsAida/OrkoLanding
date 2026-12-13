@@ -17,3 +17,12 @@ export const templateTryLinks = {
 
 /** Alt bilgideki "Powered by" + Mars logosu. Kaldırmak için false yapın. */
 export const showPoweredBy = true;
+
+/**
+ * Yetenekler bölümündeki "Verimiz nerede duruyor, kim görüyor? →" bağlantısı. Boşken SSS'deki aynı
+ * soruya gider ve onu açar. "Güvenlik ve veri" sayfası yayına girince adresini buraya yazın.
+ */
+export const dataSecurityPage: Record<'tr' | 'en', string> = {
+  tr: '',
+  en: '',
+};

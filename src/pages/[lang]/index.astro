@@ -2,14 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Hero from '../../components/Hero.astro';
-import ProofStrip from '../../components/ProofStrip.astro';
-import KaracaUses from '../../components/KaracaUses.astro';
+import Karaca from '../../components/Karaca.astro';
 import Paths from '../../components/Paths.astro';
-import TryIt from '../../components/TryIt.astro';
 import Channels from '../../components/Channels.astro';
 import Capabilities from '../../components/Capabilities.astro';
-import Beyond from '../../components/Beyond.astro';
-import Trust from '../../components/Trust.astro';
 import Faq from '../../components/Faq.astro';
 import DemoCta from '../../components/DemoCta.astro';
 import Footer from '../../components/Footer.astro';
@@ -25,14 +21,10 @@ const locale = Astro.params.lang as Locale;
 <Base locale={locale}>
   <Nav slot="header" locale={locale} />
   <Hero locale={locale} />
-  <ProofStrip locale={locale} />
-  <KaracaUses locale={locale} />
+  <Karaca locale={locale} />
   <Paths locale={locale} />
-  <TryIt locale={locale} />
   <Channels locale={locale} />
   <Capabilities locale={locale} />
-  <Beyond locale={locale} />
-  <Trust locale={locale} />
   <Faq locale={locale} />
   <DemoCta locale={locale} />
   <Footer slot="footer" locale={locale} />

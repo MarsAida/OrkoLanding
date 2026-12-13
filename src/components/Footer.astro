@@ -67,6 +67,9 @@ const columns = [
     <div class="footer__bottom small">
       <LangSwitch locale={locale} />
       <p class="muted">{footer.copyright}</p>
+      <address class="footer__address muted">
+        <span class="visually-hidden">{footer.addressLabel}: </span>{footer.address}
+      </address>
       {
         showPoweredBy && (
           <p class="footer__mars muted">
@@ -108,6 +111,10 @@ const columns = [
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px var(--gutter);
+  }
+
+  .footer__address {
+    font-style: normal;
   }
 
   .footer__heading {

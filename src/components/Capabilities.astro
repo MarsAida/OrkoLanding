@@ -1,4 +1,6 @@
 ---
+import Button from './Button.astro';
+import { dataSecurityPage } from '../data/links';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -8,62 +10,77 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const items = Object.values(dict.capabilities.items);
+const dataHref = (dataSecurityPage as Record<string, string>)[locale] || `#${dict.ids.faqData}`;
 ---
 
 <section class="caps surface-paper section" id={dict.ids.capabilities} aria-labelledby="caps-title">
   <div class="container">
     <h2 class="h2 caps__title" id="caps-title" data-reveal>{dict.capabilities.title}</h2>
-    <ul class="caps__grid" role="list" data-reveal>
+    <ul class="caps__grid" role="list" data-reveal-stagger>
       {
         items.map((item) => (
           <li class="caps__item">
-            <h3 class="h3">{item.title}</h3>
+            <h3 class="caps__name">{item.title}</h3>
             <p>{item.body}</p>
-            <ul class="caps__points small muted" role="list">
-              {item.points.map((point) => <li>{point}</li>)}
-            </ul>
           </li>
         ))
       }
     </ul>
+    <p class="caps__more" data-reveal>
+      <Button href={dataHref} variant="link">{dict.capabilities.dataLink}</Button>
+    </p>
   </div>
 </section>
 
 <style>
-  .caps__title {
-    max-width: 22ch;
-  }
-
   .caps__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px var(--gutter);
-    margin: 36px 0 0;
+    gap: 40px var(--gutter);
+    margin: 40px 0 0;
   }
 
   .caps__item {
+    position: relative;
     display: grid;
-    grid-template-rows: auto auto 1fr;
     gap: 10px;
-    padding-top: 20px;
+    align-content: start;
+    padding-top: 22px;
     border-top: 1px solid var(--line);
   }
 
-  .caps__points {
-    display: grid;
-    gap: 4px;
-    align-content: start;
-    margin: 4px 0 0;
+  /* Üzerine gelince üst çizgi 2px mint-strong olur (ayrı katman, yalnızca opaklık). */
+  .caps__item::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--mint-strong);
+    opacity: 0;
+    transition: opacity var(--dur-1) var(--ease);
   }
 
-  .caps__points li::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 1px;
-    margin-right: 10px;
-    vertical-align: middle;
-    background: currentColor;
+  .caps__item:hover::before {
+    opacity: 1;
+  }
+
+  .caps__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .caps__item p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .caps__more {
+    margin-top: 40px;
+    font-weight: 600;
   }
 
   @media (max-width: 1023px) {

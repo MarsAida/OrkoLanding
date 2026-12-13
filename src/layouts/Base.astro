@@ -55,14 +55,15 @@ const ogImage = new URL(withBase(`og/${locale}.png`), Astro.site).href;
     <meta name="twitter:image:alt" content={dict.meta.ogImageAlt} />
 
     <script is:inline>
-      // Otomasyon tarayıcıları (ekran görüntüsü, Lighthouse) animasyonsuz, son hâli görür.
-      if (
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-        'IntersectionObserver' in window &&
-        !navigator.webdriver
-      ) {
-        document.documentElement.classList.add('reveal-ready');
-      }
+      // .js: gizleme stilleri yalnızca betik çalışıyorsa geçerli. ?static ya da "hareketi azalt"
+      // açıksa .still: her şey son hâlinde (tam sayfa ekran görüntüsü için /tr/?static).
+      (function (d) {
+        var still =
+          /[?&]static(?:[=&]|$)/.test(location.search) ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          !('IntersectionObserver' in window);
+        d.classList.add('js', still ? 'still' : 'motion');
+      })(document.documentElement);
     </script>
   </head>
   <body>
@@ -74,19 +75,7 @@ const ogImage = new URL(withBase(`og/${locale}.png`), Astro.site).href;
     <slot name="footer" />
 
     <script>
-      if (document.documentElement.classList.contains('reveal-ready')) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              entry.target.classList.add('is-revealed');
-              observer.unobserve(entry.target);
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-      }
+      import '../scripts/motion';
     </script>
   </body>
 </html>

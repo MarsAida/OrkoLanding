@@ -54,9 +54,13 @@
   --control-h: 52px;
 
   /* Hareket */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur-reveal: 500ms;
-  --dur-swap: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: var(--ease);
+  --dur-1: 200ms;
+  --dur-2: 500ms;
+  --dur-3: 800ms;
+  --dur-reveal: var(--dur-2);
+  --dur-swap: var(--dur-1);
 }
 
 @media (max-width: 767px) {

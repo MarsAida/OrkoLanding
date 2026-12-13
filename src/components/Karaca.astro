@@ -1,0 +1,348 @@
+---
+/*
+ * Karaca bölümü (koyu): üstte logo, cümle ve sayan rakamlar; ortada Aida görseli ile altı
+ * kullanım; altta "Karaca'nın dışında da" şeridi.
+ */
+import { Image } from 'astro:assets';
+import CustomerLogo, { type CustomerId } from './CustomerLogo.astro';
+import { t, type Locale } from '../i18n';
+
+import aida from '../assets/stories/aida.webp';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const k = dict.karaca;
+
+/** "%7", "600+", "~30.000" → önek, sayı, sonek. Sayı sayarken önek/sonek sabit kalır. */
+function parseFigure(value: string) {
+  const match = value.match(/^(\D*)([\d.,]+)(\D*)$/);
+  if (!match) return null;
+  return { prefix: match[1], number: Number(match[2].replace(/[.,]/g, '')), suffix: match[3] };
+}
+
+type BeyondId = keyof typeof k.beyond.items;
+/** Logolar optik olarak eşitlensin diye yükseklikler ayrı. */
+const beyondLogos: Record<BeyondId, { id: CustomerId; height: number }> = {
+  umvion: { id: 'umvion', height: 28 },
+  alarko: { id: 'alarko', height: 24 },
+};
+const beyond = Object.entries(k.beyond.items) as [BeyondId, (typeof k.beyond.items)['umvion']][];
+---
+
+<section class="karaca surface-ink" id={dict.ids.karaca} aria-labelledby="karaca-title">
+  <div class="container">
+    <div class="karaca__proof" data-reveal>
+      <CustomerLogo id="karaca" label={k.logoAlt} height={32} onDark solid class="karaca__logo" />
+      <p class="karaca__statement">{k.statement}</p>
+    </div>
+
+    <dl class="stats" data-reveal-stagger>
+      {
+        k.stats.map((stat) => {
+          const figure = parseFigure(stat.value);
+          return (
+            <div class="stat">
+              <dt>{stat.label}</dt>
+              <dd class="stat__figure">
+                {figure ? (
+                  <span class="count" data-count={figure.number} data-prefix={figure.prefix} data-suffix={figure.suffix}>
+                    <span class="count__sizer" aria-hidden="true">
+                      {stat.value}
+                    </span>
+                    <span data-count-value aria-hidden="true">
+                      {stat.value}
+                    </span>
+                    <span class="visually-hidden">{stat.value}</span>
+                  </span>
+                ) : (
+                  stat.value
+                )}
+              </dd>
+            </div>
+          );
+        })
+      }
+    </dl>
+
+    <h2 class="h2 karaca__title" id="karaca-title" data-reveal>{k.title}</h2>
+
+    <div class="karaca__body">
+      <div class="karaca__media" data-reveal>
+        <Image
+          src={aida}
+          alt={k.imageAlt}
+          widths={[400, 600, 800]}
+          sizes="(min-width: 1024px) 360px, 90vw"
+          style={`max-width:min(100%, ${aida.width}px)`}
+        />
+      </div>
+
+      <ul class="uses" role="list" data-reveal-stagger>
+        {
+          k.uses.map((use) => (
+            <li class="use">
+              <h3 class="use__title">{use.title}</h3>
+              <p class="use__body">{use.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="beyond">
+      <p class="beyond__label" data-reveal>{k.beyond.label}</p>
+      <ul class="beyond__list" role="list" data-reveal-stagger>
+        {
+          beyond.map(([id, item]) => (
+            <li>
+              <div class="beyond__logo">
+                <CustomerLogo id={beyondLogos[id].id} label={item.logoAlt} height={beyondLogos[id].height} onDark solid />
+              </div>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .karaca {
+    padding-block: clamp(88px, 11vh, 144px);
+  }
+
+  .karaca :global(.logo) {
+    opacity: 1;
+  }
+
+  /* ---- Üst: logo, cümle, rakamlar ---- */
+
+  .karaca__proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .karaca__statement {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    margin-top: 40px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-inline: clamp(16px, 1.8vw, 24px);
+    border-left: 1px solid var(--line-on-ink);
+  }
+
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat:last-child {
+    padding-right: 0;
+  }
+
+  .stat dt {
+    max-width: 22ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--on-ink-2);
+  }
+
+  .stat__figure {
+    font-size: clamp(3.5rem, 5.6vw, 5.5rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    color: var(--mint);
+    white-space: nowrap;
+  }
+
+  /* ---- Orta: Aida görseli ve altı kullanım ---- */
+
+  .karaca__title {
+    margin-top: clamp(48px, 6vh, 88px);
+  }
+
+  .karaca__body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 32px;
+    align-items: start;
+    margin-top: 40px;
+  }
+
+  .karaca__media {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 104px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--mint-soft);
+    border-radius: 20px;
+  }
+
+  .karaca__media :global(img) {
+    width: auto;
+    max-height: 440px;
+    height: auto;
+  }
+
+  .uses {
+    grid-column: 5 / span 8;
+    margin: 0;
+    border-top: 1px solid var(--line-on-ink);
+  }
+
+  .use {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+    row-gap: 8px;
+    align-items: baseline;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line-on-ink);
+    cursor: default;
+  }
+
+  .use__title {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+    transition:
+      color var(--dur-1) var(--ease),
+      transform var(--dur-1) var(--ease);
+  }
+
+  .use:hover .use__title {
+    color: var(--mint);
+    transform: translateX(8px);
+  }
+
+  .use__body {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--on-ink-2);
+  }
+
+  /* ---- Alt: Karaca'nın dışında ---- */
+
+  .beyond {
+    margin-top: 56px;
+    padding-top: 56px;
+    border-top: 1px solid var(--line-on-ink);
+  }
+
+  .beyond__label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--mint);
+  }
+
+  .beyond__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(2 * var(--gutter));
+    row-gap: 32px;
+    margin: 24px 0 0;
+  }
+
+  .beyond__list li {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .beyond__logo {
+    display: flex;
+    align-items: center;
+    height: 32px;
+  }
+
+  .beyond__list p {
+    max-width: 52ch;
+    font-size: 1rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  @media (max-width: 1023px) {
+    .karaca__media,
+    .uses {
+      grid-column: 1 / -1;
+    }
+
+    .karaca__media {
+      position: static;
+      justify-self: start;
+      width: 100%;
+    }
+
+    .karaca__media :global(img) {
+      max-height: 312px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 36px;
+    }
+
+    .stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .stat:nth-child(even) {
+      padding-right: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .karaca {
+      padding-block: 72px;
+    }
+
+    .karaca__statement {
+      font-size: 1.125rem;
+    }
+
+    .stat__figure {
+      font-size: clamp(2rem, 8.4vw, 3.5rem);
+    }
+
+    .use {
+      grid-template-columns: 1fr;
+      padding-block: 22px;
+    }
+
+    .beyond__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

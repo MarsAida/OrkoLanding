@@ -1,5 +1,12 @@
 ---
+/*
+ * Kanallar: solda başlık ve metin, sağda "tek ajan, yedi kanal" şeması. Ajan dairesinden yedi
+ * eğri çizgi kanal haplarına açılır. Görünüme girince çizgiler çizilir; sonra sırayla bir nokta
+ * ajandan bir haba gider ve hap kısa süre koyulaşır. <900px'de dikey liste.
+ */
+import { Image } from 'astro:assets';
 import Icon, { type IconName } from './Icon.astro';
+import mark from '../assets/logos/orko-mark.png';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -8,92 +15,330 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
+const c = dict.channels;
 /** Sıra metin dosyasındaki `channels.items` sırasıyla aynıdır. */
 const icons: IconName[] = ['message-square', 'braces', 'mic', 'phone', 'layers', 'store', 'mail'];
+
+// Şema geometrisi (px): 7 hap × 44px, aralarında 14px.
+const PILL = 44;
+const GAP = 14;
+const H = c.items.length * PILL + (c.items.length - 1) * GAP;
+const W = 132;
+const mid = H / 2;
+const paths = c.items.map((_, i) => {
+  const y = i * (PILL + GAP) + PILL / 2;
+  return `M0 ${mid} C${W * 0.55} ${mid} ${W * 0.45} ${y} ${W} ${y}`;
+});
 ---
 
-<section class="channels surface-ink" aria-labelledby="channels-title">
-  <div class="container">
-    <div class="channels__head" data-reveal>
-      <h2 class="h2" id="channels-title">{dict.channels.title}</h2>
-      <p class="muted">{dict.channels.body}</p>
+<section class="channels surface-mint section" aria-labelledby="channels-title">
+  <div class="container channels__inner">
+    <div class="channels__text" data-reveal>
+      <h2 class="h2" id="channels-title">{c.title}</h2>
+      <p>{c.body}</p>
     </div>
-    <ul class="channels__list" role="list" data-reveal>
-      {
-        dict.channels.items.map((item, index) => (
-          <li>
-            <Icon name={icons[index]} size={24} class="channels__icon" />
-            <span class="channels__name">{item.name}</span>
-            <span class="channels__example small muted">{item.example}</span>
-          </li>
-        ))
-      }
+
+    <div class="diagram" role="img" aria-label={c.diagramLabel} data-channels style={`--h:${H}px;--w:${W}px`}>
+      <div class="diagram__agent">
+        <Image src={mark} alt="" height={88} densities={[1, 2]} class="diagram__mark" />
+      </div>
+      <svg class="diagram__lines" width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        {paths.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} data-line />)}
+        <circle r="4" class="diagram__dot" data-dot />
+      </svg>
+      <ul class="diagram__pills">
+        {
+          c.items.map((item, i) => (
+            <li class="pill" style={`--i:${i}`} data-pill>
+              <Icon name={icons[i]} size={18} class="pill__icon" />
+              <span class="pill__name">{item.name}</span>
+              <span class="pill__example">{item.example}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ul class="visually-hidden">
+      {c.items.map((item) => <li>{item.name}: {item.example}</li>)}
     </ul>
   </div>
 </section>
 
 <style>
-  .channels {
-    padding-block: clamp(56px, 7vh, 96px);
-  }
-
-  .channels__head {
+  .channels__inner {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
-    row-gap: 16px;
-    align-items: end;
+    row-gap: 48px;
+    align-items: center;
   }
 
-  .channels__head .h2 {
-    grid-column: span 6;
-  }
-
-  .channels__head p {
-    grid-column: 8 / span 5;
-    max-width: 52ch;
-  }
-
-  .channels__list {
+  .channels__text {
+    grid-column: 1 / span 5;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 32px var(--gutter);
-    margin: 48px 0 0;
-    padding-top: 32px;
-    border-top: 1px solid var(--line-on-ink);
+    gap: 20px;
   }
 
-  .channels__list li {
+  .channels__text p {
+    max-width: 46ch;
+  }
+
+  /* ---- Şema ---- */
+
+  .diagram {
+    grid-column: 6 / span 7;
     display: grid;
-    gap: 6px;
-    align-content: start;
+    grid-template-columns: 88px var(--w) minmax(0, 1fr);
+    align-items: center;
+    justify-self: end;
+    width: 100%;
+    max-width: 680px;
   }
 
-  .channels__list :global(.channels__icon) {
-    margin-bottom: 8px;
-    color: var(--mint);
+  .diagram__agent {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.35);
   }
 
-  .channels__name {
+  .diagram__agent :global(.diagram__mark) {
+    width: auto;
+    height: 40px;
+  }
+
+  .diagram__lines {
+    overflow: visible;
+  }
+
+  .diagram__lines path {
+    fill: none;
+    stroke: rgb(11 43 38 / 0.35);
+    stroke-width: 1.5;
+  }
+
+  .diagram__dot {
+    fill: var(--ink);
+    opacity: 0;
+  }
+
+  .diagram__pills {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding-inline: 16px 18px;
+    border-radius: 22px;
+    background: var(--paper);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* Koyu hâl ayrı bir katman: yalnızca opaklığı değişir. */
+  .pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    opacity: 0;
+    transition: opacity 300ms var(--ease);
+  }
+
+  .pill > :global(*) {
+    position: relative;
+    transition: color 300ms var(--ease);
+  }
+
+  .pill__name {
+    font-size: 0.9375rem;
     font-weight: 600;
   }
 
-  @media (max-width: 1179px) {
-    .channels__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  .pill__example {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+  }
+
+  .pill.is-on::before {
+    opacity: 1;
+  }
+
+  .pill.is-on > :global(*) {
+    color: var(--paper);
+  }
+
+  .pill.is-on .pill__example {
+    color: var(--on-ink-2);
+  }
+
+  /* ---- Hareket: çizgiler soldan sağa çizilir, haplar ardından belirir ---- */
+
+  :global(.motion) .diagram:not(.is-in) path {
+    stroke-dashoffset: 1;
+  }
+
+  :global(.motion) .diagram path {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 600ms var(--ease) calc(var(--i) * 70ms);
+  }
+
+  :global(.motion) .diagram:not(.is-in) .pill {
+    opacity: 0;
+  }
+
+  :global(.motion) .diagram.is-in .pill {
+    animation: pill-in var(--dur-2) var(--ease) backwards;
+    animation-delay: calc(400ms + var(--i) * 70ms);
+  }
+
+  @keyframes pill-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
     }
   }
 
-  @media (max-width: 899px) {
-    .channels__head .h2,
-    .channels__head p {
+  @media (max-width: 1179px) {
+    .channels__text,
+    .diagram {
       grid-column: 1 / -1;
     }
+
+    .diagram {
+      justify-self: start;
+    }
   }
 
-  @media (max-width: 599px) {
-    .channels__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* <900px: dikey liste; üstte ajan dairesi, haplar solda tek dikey çizgiyle bağlı. */
+  @media (max-width: 899px) {
+    .diagram {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
+
+    .diagram__lines {
+      display: none;
+    }
+
+    .diagram__agent {
+      width: 72px;
+      height: 72px;
+    }
+
+    .diagram__agent :global(.diagram__mark) {
+      height: 32px;
+    }
+
+    .diagram__pills {
+      position: relative;
+      margin-left: 35px;
+      padding: 20px 0 0 24px;
+      border-left: 1.5px solid rgb(11 43 38 / 0.35);
+      width: calc(100% - 35px);
+    }
+
+    .pill {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .pill {
+      height: auto;
+      min-height: 52px;
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-block: 8px;
+      white-space: normal;
+    }
+
+    .pill__example {
+      flex-basis: 100%;
+      padding-left: 28px;
     }
   }
 </style>
+
+<script>
+  import { motionOn } from '../scripts/motion';
+
+  document.querySelectorAll<HTMLElement>('[data-channels]').forEach((diagram) => {
+    if (!motionOn) return;
+    const lines = Array.from(diagram.querySelectorAll<SVGPathElement>('[data-line]'));
+    const pills = Array.from(diagram.querySelectorAll<HTMLElement>('[data-pill]'));
+    const dot = diagram.querySelector<SVGCircleElement>('[data-dot]')!;
+    const narrow = window.matchMedia('(max-width: 899px)');
+
+    let visible = false;
+    let started = false;
+    let index = 0;
+    let timer = 0;
+
+    // Bir nokta ajandan habe 600ms'de gider, hap 300ms koyulaşır; her 1,2 sn'de sıradaki kanal.
+    const travel = (path: SVGPathElement, pill: HTMLElement) => {
+      const total = path.getTotalLength();
+      const start = performance.now();
+      dot.style.opacity = '1';
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / 600);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const point = path.getPointAtLength(total * eased);
+        dot.setAttribute('transform', `translate(${point.x} ${point.y})`);
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          dot.style.opacity = '0';
+          pill.classList.add('is-on');
+          window.setTimeout(() => pill.classList.remove('is-on'), 300);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const tick = () => {
+      if (!visible || document.hidden) return;
+      if (narrow.matches) {
+        pills[index].classList.add('is-on');
+        const pill = pills[index];
+        window.setTimeout(() => pill.classList.remove('is-on'), 300);
+      } else {
+        travel(lines[index], pills[index]);
+      }
+      index = (index + 1) % lines.length;
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !started) {
+          started = true;
+          diagram.classList.add('is-in');
+          window.setTimeout(() => {
+            tick();
+            timer = window.setInterval(tick, 1200);
+          }, 1400);
+        }
+      },
+      { threshold: 0.15 },
+    ).observe(diagram);
+    void timer;
+  });
+</script>

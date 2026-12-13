@@ -1,0 +1,375 @@
+---
+/*
+ * Ürün vitrini: yatay seçici (beş öğe) ve altında tek video çerçevesi.
+ * Seçili öğenin çizgisi 7 sn'de dolar, dolunca sıradakine geçer. Bölüm görünmüyorken, fare
+ * çerçevenin üstündeyken ya da klavye odağı seçicideyken durur. Kullanıcı bir öğe seçerse otomatik
+ * geçiş kapanır; duraklat/oynat düğmesi (WCAG 2.2.2) yeniden başlatabilir. Hareket kapalıysa hiç başlamaz.
+ */
+import Icon from './Icon.astro';
+import VideoFrame from './VideoFrame.astro';
+import { getMedia, type MediaId } from '../data/media';
+import { templateTryLinks } from '../data/links';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const s = dict.paths.showcase;
+
+type ItemId = keyof typeof s.items & MediaId;
+const items = Object.entries(s.items) as [ItemId, (typeof s.items)['tplSurvey']][];
+const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
+---
+
+<div class="show" data-showcase data-reveal>
+  <div class="show__head">
+    <h3 class="show__title" id="show-title">{s.title}</h3>
+    <button
+      type="button"
+      class="show__toggle"
+      data-show-toggle
+      data-label-pause={s.pause}
+      data-label-play={s.play}
+    >
+      <span class="show__toggle-pause"><Icon name="pause" size={18} /></span>
+      <span class="show__toggle-play"><Icon name="play" size={18} /></span>
+      <span class="visually-hidden" data-show-toggle-label>{s.pause}</span>
+    </button>
+  </div>
+
+  <div class="show__tabs" role="tablist" aria-labelledby="show-title">
+    {
+      items.map(([id, item], index) => (
+        <button
+          type="button"
+          role="tab"
+          class="show__tab"
+          id={`show-tab-${id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls="show-panel"
+          tabindex={index === 0 ? 0 : -1}
+          data-item={id}
+        >
+          <span class="show__name">{item.name}</span>
+          <span class="show__bar" aria-hidden="true">
+            <span class="show__fill" />
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`}>
+    <div class="show__frame" data-show-frame>
+      <VideoFrame
+        media={items.map(([id]) => getMedia(id, locale))}
+        playLabel={dict.a11y.playVideo}
+        sizes="(min-width: 1240px) 1120px, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
+      />
+    </div>
+    {
+      items.map(([id, item], index) => (
+        <div class="show__caption" data-caption={id} hidden={index !== 0}>
+          <p>{item.sentence}</p>
+          {tryLinks[id] && (
+            <a class="show__link" href={tryLinks[id]} target="_blank" rel="noopener">
+              {s.tryLink}
+              <Icon name="arrow-right" size={16} />
+              <span class="visually-hidden"> ({dict.a11y.opensInNewTab})</span>
+            </a>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  /* Seçici, çerçeve ve cümle tek ekrana sığsın: en çok 1120px, kısa ekranlarda daha dar. */
+  .show {
+    max-width: min(1120px, max(640px, (100svh - 64px - 300px) * 1.6));
+    margin-top: 88px;
+  }
+
+  .show__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .show__title {
+    font-size: 1.75rem;
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .show__toggle {
+    display: none;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    transition: border-color var(--dur-1) var(--ease);
+  }
+
+  .show__toggle:hover {
+    border-color: var(--ink);
+  }
+
+  :global(.motion) .show__toggle {
+    display: grid;
+  }
+
+  .show__toggle-play,
+  .show.is-stopped .show__toggle-pause {
+    display: none;
+  }
+
+  .show.is-stopped .show__toggle-play {
+    display: block;
+  }
+
+  .show__toggle-play :global(svg) {
+    margin-left: 2px;
+  }
+
+  /* ---- Seçici ---- */
+
+  .show__tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .show__tab {
+    display: grid;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 0 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    transition: color var(--dur-1) var(--ease);
+  }
+
+  .show__tab:hover,
+  .show__tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+
+  .show__bar {
+    display: block;
+    height: 2px;
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .show__fill {
+    display: block;
+    height: 100%;
+    background: var(--mint-strong);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .show__tab[aria-selected='true'] .show__fill {
+    transform: none;
+    background: var(--ink);
+  }
+
+  /* Otomatik geçişte çizgi 7 sn'de dolar; dolunca betik sıradaki öğeye geçer. */
+  .show.is-auto .show__tab[aria-selected='true'] .show__fill {
+    background: var(--mint-strong);
+    animation: show-fill 7s linear forwards;
+  }
+
+  .show.is-auto.is-paused .show__tab[aria-selected='true'] .show__fill {
+    animation-play-state: paused;
+  }
+
+  @keyframes show-fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* ---- Panel ---- */
+
+  .show__panel {
+    margin-top: 24px;
+  }
+
+  /* Seçici, çerçeve ve cümle tek ekrana sığsın: çerçeve en çok 1120px, kısa ekranlarda daha dar. */
+
+  .show__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-top: 20px;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  .show__caption[hidden] {
+    display: none;
+  }
+
+  .show__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .show__link :global(svg) {
+    transition: transform var(--dur-1) var(--ease);
+  }
+
+  .show__link:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 899px) {
+    .show {
+      margin-top: 64px;
+    }
+
+    .show__title {
+      font-size: 1.5rem;
+    }
+
+    /* Mobilde seçici yatay kaydırılır ve kenar boşluğuna taşar. */
+    .show__tabs {
+      display: flex;
+      gap: 20px;
+      margin-inline: calc(-1 * var(--edge));
+      padding: 0 var(--edge) 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .show__tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .show__tab {
+      flex: none;
+      min-width: 132px;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<script>
+  import { motionOn } from '../scripts/motion';
+
+  document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panel = root.querySelector<HTMLElement>('[role="tabpanel"]')!;
+    const captions = Array.from(root.querySelectorAll<HTMLElement>('[data-caption]'));
+    const frame = root.querySelector<HTMLElement>('[data-videoframe]');
+    const frameBox = root.querySelector<HTMLElement>('[data-show-frame]')!;
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-show-toggle]')!;
+    const toggleLabel = root.querySelector<HTMLElement>('[data-show-toggle-label]')!;
+
+    let auto = motionOn;
+    let userPaused = false;
+    let inView = false;
+    let hover = false;
+    let focus = false;
+
+    const sync = () => {
+      root.classList.toggle('is-auto', auto);
+      root.classList.toggle('is-paused', userPaused || !inView || hover || focus);
+      const stopped = !auto || userPaused;
+      root.classList.toggle('is-stopped', stopped);
+      toggleLabel.textContent = (stopped ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '';
+    };
+
+    const select = (tab: HTMLButtonElement, moveFocus: boolean) => {
+      const id = tab.dataset.item!;
+      tabs.forEach((other) => {
+        const selected = other === tab;
+        other.setAttribute('aria-selected', String(selected));
+        other.tabIndex = selected ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', tab.id);
+      captions.forEach((caption) => (caption.hidden = caption.dataset.caption !== id));
+      frame?.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id } }));
+      if (moveFocus) tab.focus();
+      if (window.matchMedia('(max-width: 899px)').matches) {
+        tablist.scrollTo({ left: tab.offsetLeft - tablist.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' });
+      }
+    };
+
+    const userSelect = (tab: HTMLButtonElement, moveFocus: boolean) => {
+      auto = false;
+      sync();
+      select(tab, moveFocus);
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => userSelect(tab, false));
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        let next: number | null = null;
+        if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+        if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = last;
+        if (next === null) return;
+        event.preventDefault();
+        userSelect(tabs[next], true);
+      });
+      tab.querySelector('.show__fill')?.addEventListener('animationend', () => {
+        if (!auto) return;
+        select(tabs[index === tabs.length - 1 ? 0 : index + 1], false);
+      });
+    });
+
+    toggle.addEventListener('click', () => {
+      if (auto && !userPaused) {
+        userPaused = true;
+      } else {
+        auto = true;
+        userPaused = false;
+      }
+      sync();
+    });
+
+    frameBox.addEventListener('pointerenter', () => ((hover = true), sync()));
+    frameBox.addEventListener('pointerleave', () => ((hover = false), sync()));
+    tablist.addEventListener('focusin', () => ((focus = true), sync()));
+    tablist.addEventListener('focusout', () => ((focus = false), sync()));
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(root);
+
+    sync();
+  });
+</script>

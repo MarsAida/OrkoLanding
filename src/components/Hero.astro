@@ -16,24 +16,32 @@ const dict = t(locale);
 <section class="hero surface-mint on-mint" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__text">
-      <p class="hero__eyebrow">{dict.hero.eyebrow}</p>
-      <h1 class="h1 hero__title" id="hero-title">{dict.hero.title}</h1>
-      <p class="lead hero__lead">{dict.hero.lead}</p>
-      <div class="hero__actions">
+      <p class="hero__eyebrow" style="--i:0">{dict.hero.eyebrow}</p>
+      <h1 class="h1 hero__title" id="hero-title" style="--i:1">{dict.hero.title}</h1>
+      <p class="lead hero__lead" style="--i:2">{dict.hero.lead}</p>
+      <div class="hero__actions" style="--i:3">
         <Button href={`#${dict.ids.demo}`} block>{dict.hero.primaryCta}</Button>
         <Button href={links.app} variant="secondary" external newTabLabel={dict.a11y.opensInNewTab} block>
           {dict.hero.secondaryCta}
         </Button>
       </div>
-      <p class="hero__note">{dict.hero.trialNote}</p>
+      <p class="hero__note" style="--i:4">{dict.hero.trialNote}</p>
     </div>
     <div class="hero__frame">
       <VideoFrame
         media={getMedia('hero', locale)}
         playLabel={dict.a11y.playVideo}
-        sizes="(min-width: 1100px) 800px, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
+        sizes="(min-width: 1100px) 990px, 124vw"
         eager
       />
+      {/* Dekoratif konuşma: müşteri yazar, ajan "yazıyor", ajan yanıtlar; döngüyle tekrar eder. */}
+      <div class="chat" aria-hidden="true">
+        <p class="chat__bubble chat__bubble--customer">{dict.hero.chat.customer}</p>
+        <div class="chat__reply">
+          <span class="chat__typing"><span></span><span></span><span></span></span>
+          <p class="chat__bubble chat__bubble--agent">{dict.hero.chat.agent}</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -73,7 +81,69 @@ const dict = t(locale);
   }
 
   .hero__frame {
+    position: relative;
     margin-top: clamp(32px, 5vw, 48px);
+  }
+
+  /* ---- Konuşma kartı ---- */
+
+  .chat {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 10px;
+    width: 300px;
+    margin-top: -24px;
+    padding: 16px;
+    background: var(--paper);
+    border-radius: var(--radius-media);
+    box-shadow: 0 12px 40px rgb(11 43 38 / 0.18);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .chat__bubble {
+    max-width: 88%;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+
+  .chat__bubble--customer {
+    justify-self: end;
+    background: var(--mist);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Yazıyor göstergesi ve ajan balonu aynı hücrede: kartın yüksekliği hiç değişmez. */
+  .chat__reply {
+    display: grid;
+    justify-items: start;
+  }
+
+  .chat__reply > * {
+    grid-area: 1 / 1;
+  }
+
+  .chat__bubble--agent {
+    background: var(--mint-soft);
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat__typing {
+    display: inline-flex;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+    background: var(--mint-soft);
+    opacity: 0;
+  }
+
+  .chat__typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-2);
   }
 
   /* ≥1100px: iki sütun, dikeyde ortalı. Çerçeve sağ sütunun solundan başlar ve ızgaranın
@@ -82,7 +152,7 @@ const dict = t(locale);
     .hero {
       display: flex;
       align-items: center;
-      height: max(600px, min(100svh - var(--nav-h), 760px));
+      height: max(600px, min(100svh - var(--nav-h), 680px));
       padding-block: 40px;
     }
 
@@ -106,6 +176,13 @@ const dict = t(locale);
       width: clamp(540px, 53vw, 800px);
       margin-top: 0;
     }
+
+    .chat {
+      position: absolute;
+      left: -32px;
+      bottom: -32px;
+      margin: 0;
+    }
   }
 
   @media (max-width: 767px) {
@@ -115,6 +192,112 @@ const dict = t(locale);
 
     .hero__actions {
       flex-direction: column;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .chat {
+      width: 86%;
+    }
+  }
+
+  /* ---- Hareket (yalnızca html.motion) ---- */
+
+  :global(.motion) .hero__text > * {
+    animation: reveal var(--dur-2) var(--ease) backwards;
+    animation-delay: calc(100ms + var(--i) * 70ms);
+  }
+
+  :global(.motion) .hero__frame {
+    animation: intro-right var(--dur-3) var(--ease) 150ms backwards;
+  }
+
+  /* Döngü 8,5 sn: müşteri 0,3 sn'de, "yazıyor" 2,2–3,1 sn, ajan 3,1 sn'de; 3 sn bekler, silinir. */
+  :global(.motion) .chat__bubble--customer {
+    animation: chat-customer 8.5s var(--ease) 0.9s infinite both;
+  }
+
+  :global(.motion) .chat__typing {
+    animation: chat-typing 8.5s linear 0.9s infinite both;
+  }
+
+  :global(.motion) .chat__typing span {
+    animation: chat-dot 0.9s ease-in-out infinite;
+  }
+
+  :global(.motion) .chat__typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  :global(.motion) .chat__typing span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  :global(.motion) .chat__bubble--agent {
+    animation: chat-agent 8.5s var(--ease) 0.9s infinite both;
+  }
+
+  @keyframes chat-customer {
+    0%,
+    3.5% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    8.2%,
+    76.5% {
+      opacity: 1;
+      transform: none;
+    }
+    83.5%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  @keyframes chat-typing {
+    0%,
+    25.9% {
+      opacity: 0;
+    }
+    27.5%,
+    35% {
+      opacity: 1;
+    }
+    36.5%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes chat-agent {
+    0%,
+    36.5% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    41.2%,
+    76.5% {
+      opacity: 1;
+      transform: none;
+    }
+    83.5%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  @keyframes chat-dot {
+    0%,
+    60%,
+    100% {
+      transform: none;
+      opacity: 0.45;
+    }
+    30% {
+      transform: translateY(-3px);
+      opacity: 1;
     }
   }
 </style>

@@ -26,10 +26,15 @@ export interface MediaSource {
   /** İsteğe bağlı video; yollar public/ köküne göredir. */
   video?: { mp4: string; webm?: string };
   /**
-   * Varsayılan `cover` (16:10 çerçeveyi doldurur, üstten hizalı). `contain`: görsel kırpılmadan,
-   * `--mist` zeminde ortalanır ve kendi piksel boyutunun en çok 1,5 katına kadar büyütülür.
+   * Varsayılan `cover` (16:10 çerçeveyi doldurur, sol üstten hizalı). `contain`: görsel kırpılmadan,
+   * `--mist` zeminde ortalanır, kendi piksel boyutunda (büyütülmez).
    */
   fit?: 'cover' | 'contain';
+  /**
+   * Yalnızca geçici kapak görselleri için: `cover` görseli çerçeve genişliğinin bu katı kadar
+   * büyütüp sol üstten kırpar (ör. düğümler yarım kesilmesin diye). Kayıtlar 16:10 geldiğinde kaldırın.
+   */
+  zoom?: number;
 }
 
 export interface Media extends MediaSource {
@@ -57,7 +62,8 @@ function recorded(id: MediaId): Record<Locale, MediaSource> {
 void recorded;
 
 const sources: Record<MediaId, Record<Locale, MediaSource>> = {
-  hero: same({ poster: flow, fit: 'contain' }),
+  // 1384px genişliğin ilk 1120px'i: 16:10 çerçevede Router düğümünün altında biter.
+  hero: same({ poster: flow, zoom: 1384 / 1120 }),
   tplSurvey: same({ poster: voiceSurvey, fit: 'contain' }),
   tplQa: same({ poster: ecommerceQa, fit: 'contain' }),
   tplAgent: same({ poster: agent, fit: 'contain' }),

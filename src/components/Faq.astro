@@ -16,7 +16,7 @@ const dict = t(locale);
     <div class="faq__list" data-reveal>
       {
         dict.faq.items.map((item) => (
-          <details class="faq__item">
+          <details class="faq__item" id={item.anchor === 'data' ? dict.ids.faqData : undefined}>
             <summary>
               <span>{item.question}</span>
               <Icon name="chevron-down" size={22} class="faq__chevron" />
@@ -96,3 +96,19 @@ const dict = t(locale);
     }
   }
 </style>
+
+<script>
+  // Bağlantı bir SSS sorusunu hedefliyorsa (ör. Yetenekler → "Verimiz nerede duruyor?") soruyu aç.
+  const openTarget = (hash: string) => {
+    const id = decodeURIComponent(hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+
+  openTarget(location.hash);
+  window.addEventListener('hashchange', () => openTarget(location.hash));
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest?.('a[href^="#"]');
+    if (link) openTarget(link.getAttribute('href')!);
+  });
+</script>

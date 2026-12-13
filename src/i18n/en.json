@@ -23,10 +23,10 @@
   "ids": {
     "karaca": "karaca",
     "start": "getting-started",
-    "try": "try",
     "capabilities": "capabilities",
     "faq": "faq",
-    "demo": "demo"
+    "demo": "demo",
+    "faqData": "faq-data"
   },
   "nav": {
     "karaca": "Orko at Karaca",
@@ -43,9 +43,13 @@
     "lead": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free",
-    "trialNote": "Free account, no credit card. Try your first assistant in minutes."
+    "trialNote": "Free account, no credit card. Try your first assistant in minutes.",
+    "chat": {
+      "customer": "Looking for a gift for my mom, around $60.",
+      "agent": "I found three tea sets in your budget. Want to see the ones in stock?"
+    }
   },
-  "proof": {
+  "karaca": {
     "logoAlt": "Karaca",
     "statement": "Karaca's AI assistants run on Orko every day.",
     "stats": [
@@ -65,199 +69,118 @@
         "value": "~30,000",
         "label": "AI calls a day"
       }
-    ]
-  },
-  "karaca": {
+    ],
     "title": "What Karaca does with Orko today",
-    "lead": "From the mobile app to the shop floor, from marketplaces to HR: six separate jobs, one platform.",
-    "featured": {
-      "tag": "Mobile app",
-      "title": "Shopping assistant — Aida",
-      "body": "Aida chats with shoppers in Karaca's mobile app: it works out what they're after, finds the product, suggests gifts and explains the current campaigns. It held up the same way on the busiest days of the year.",
-      "imageAlt": "The Aida shopping assistant in the Karaca mobile app",
-      "stats": [
-        {
-          "value": "2",
-          "label": "Black Fridays without incident"
-        },
-        {
-          "value": "24/7",
-          "label": "there for the customer"
-        }
-      ]
-    },
-    "items": {
-      "kiosk": {
-        "tag": "In store",
+    "imageAlt": "The Aida shopping assistant in the Karaca mobile app",
+    "uses": [
+      {
+        "title": "Shopping assistant — Aida",
+        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
+      },
+      {
         "title": "In-store voice assistant",
-        "body": "It talks with shoppers at the in-store kiosk. It compares products and gives stock and product details in seconds, answering in whichever language the shopper speaks.",
-        "highlight": ""
+        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
       },
-      "connectly": {
-        "tag": "Store staff",
+      {
         "title": "A helper for store teams",
-        "body": "Sales staff ask about stock, similar products or technical details on their phone, and get the answer without keeping the customer waiting.",
-        "highlight": "Used by more than 600 store staff."
+        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting."
       },
-      "reviews": {
-        "tag": "Marketplaces",
+      {
         "title": "Review analysis and summaries",
-        "body": "It reads tens of thousands of reviews of Karaca products on marketplaces, picks out what people like and what they complain about, and writes a short summary for the product page.",
-        "highlight": ""
+        "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page."
       },
-      "survey": {
-        "tag": "Phone",
+      {
         "title": "Employee satisfaction survey",
-        "body": "On behalf of HR, it calls employees, runs the survey by voice and gathers the results in one dashboard. It was built from Orko's Voice Survey template.",
-        "highlight": ""
+        "body": "Calls employees on behalf of HR and runs the survey by voice."
       },
-      "luma": {
-        "tag": "Data",
+      {
         "title": "Sales analysis — Luma",
-        "body": "It examines sales data, spots trends and answers a manager's question with a report.",
-        "highlight": ""
+        "body": "Examines sales data and answers a manager's question with a report."
+      }
+    ],
+    "beyond": {
+      "label": "Beyond Karaca",
+      "items": {
+        "umvion": {
+          "logoAlt": "Umvion",
+          "name": "Umvion",
+          "body": "Orko's voice agent answers callers to its support line and passes the ticket to the team by email or Teams."
+        },
+        "alarko": {
+          "logoAlt": "Alarko Carrier",
+          "name": "Alarko Carrier",
+          "body": "Is building the digital advisor for its web and mobile channels on Orko."
+        }
       }
     }
   },
   "paths": {
     "title": "Start the way that suits you.",
     "lead": "Three separate paths. Pick one; you can always switch later.",
-    "tablistLabel": "Ways to get started",
-    "tabs": {
+    "columns": {
       "template": {
-        "name": "With a ready-made template",
-        "tag": "Fastest",
-        "audience": "For those who want to try today.",
-        "summary": "Fill in a form, and it runs."
+        "name": "With a template",
+        "audience": "For those who want to try it today.",
+        "points": [
+          "Fill in a form and it runs; no flows to draw, no code to write.",
+          "Voice survey, e-commerce Q&A, assistant and five more templates.",
+          "If it feels too narrow, turn it into a free-form flow in one click."
+        ],
+        "cta": "Try it free",
+        "note": "No credit card needed."
       },
       "flow": {
         "name": "With your own flow",
-        "tag": "Full control",
-        "audience": "For teams that want to set the rules.",
-        "summary": "You set the rules."
+        "audience": "For teams that want to set the rules themselves.",
+        "points": [
+          "Build it in the drag-and-drop editor, or describe it to Copilot.",
+          "Test it step by step; the live version stays untouched.",
+          "Publish in one click, then keep an eye on cost and errors."
+        ],
+        "cta": "Try it free",
+        "note": "No credit card needed."
       },
       "custom": {
-        "name": "Built together with us",
-        "tag": "Made for you",
+        "name": "Built together",
         "audience": "For needs that don't fit a template.",
-        "summary": "When the templates don't cover it."
+        "points": [
+          "A template of your own, with its own setup screen and dashboard.",
+          "Integrations built for the systems you use.",
+          "An isolated installation that's yours alone."
+        ],
+        "cta": "Book a demo",
+        "note": "That's how Karaca's employee survey came about."
       }
     },
-    "template": {
-      "text": "No flows to draw, no code to write. Every template comes with its own setup screen and its own results dashboard.",
-      "listLabel": "Featured templates",
+    "footnote": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us.",
+    "showcase": {
+      "title": "See Orko at work.",
+      "pause": "Pause autoplay",
+      "play": "Resume autoplay",
+      "tryLink": "Try this template",
       "items": {
         "tplSurvey": {
           "name": "Voice Survey",
-          "sentence": "Orko calls, asks and collects the answers.",
-          "steps": [
-            "Write your questions",
-            "Upload the contact list and pick calling hours",
-            "Follow the results on the dashboard"
-          ]
+          "sentence": "Orko calls, asks and collects the answers."
         },
         "tplQa": {
           "name": "E-commerce Q&A",
-          "sentence": "Answers marketplace questions with your store's knowledge.",
-          "steps": [
-            "Connect your store",
-            "Add your product information",
-            "Approve the drafts, or let it send the ones it's sure of"
-          ]
+          "sentence": "Answers marketplace questions with your store's knowledge."
         },
         "tplAgent": {
           "name": "Agent",
-          "sentence": "An assistant on your site that speaks from your own knowledge.",
-          "steps": [
-            "Write its instructions",
-            "Add your knowledge and its tools",
-            "Style it and drop it on your site"
-          ]
-        }
-      },
-      "othersTitle": "Other templates",
-      "others": {
-        "voiceAgent": {
-          "name": "Voice Agent",
-          "body": "A real-time voice agent with adjustable voice, tone and tools."
+          "sentence": "An assistant on your site that speaks from your own knowledge."
         },
-        "commentAnalysis": {
-          "name": "Comment Analysis",
-          "body": "Analyse reviews against criteria you define."
-        },
-        "commentSummary": {
-          "name": "Comment Summary",
-          "body": "Turn hundreds of reviews into a short summary fit for a product page."
-        },
-        "productSearch": {
-          "name": "Product Search",
-          "body": "Search your catalogue by text, by photo or by similar product."
-        },
-        "imageToImage": {
-          "name": "Image to image",
-          "body": "Restage photos with a written instruction, one at a time or in bulk."
-        }
-      },
-      "footnote": "If a template feels too narrow, turn the project into a free-form flow in one click.",
-      "tryLink": "Try this template"
-    },
-    "flow": {
-      "listLabel": "Steps to build your own flow",
-      "steps": {
         "flowBuild": {
-          "title": "Build",
-          "body": "Lay out your business rules in the drag-and-drop editor, or describe what you want and let Copilot draft it."
+          "name": "Flow editor",
+          "sentence": "Lay out your business rules by drag and drop, or describe them to Copilot."
         },
         "flowDebug": {
-          "title": "Test",
-          "body": "Run the flow step by step and see what went in, what came out and which decision was made at each step. The live version stays untouched."
-        },
-        "flowLive": {
-          "title": "Publish",
-          "body": "Go live in one click, then follow conversations, cost and errors in one place."
+          "name": "Step-by-step testing",
+          "sentence": "See what went in, what came out and which decision was made at every step."
         }
       }
-    },
-    "custom": {
-      "text": "The platform is ours. Our team builds the template, integration or plug-in you need, together with you. That's how Karaca's employee satisfaction survey came about: the ready-made Voice Survey template, adapted to what HR needed.",
-      "items": [
-        {
-          "title": "A template of your own",
-          "body": "with its own setup screen and dashboard"
-        },
-        {
-          "title": "Custom integration",
-          "body": "connections to the systems you use"
-        },
-        {
-          "title": "Dedicated installation",
-          "body": "an isolated environment that's yours alone"
-        }
-      ],
-      "cta": "Tell us your use case"
-    },
-    "orWord": "or"
-  },
-  "try": {
-    "title": "Try it yourself, no call needed.",
-    "body": "Opening an account is free, and we don't ask for a credit card. Trial credit is ready in your account; if it runs out, ask for more from inside the app.",
-    "cta": "Open a free account",
-    "stepsLabel": "Steps to start trying",
-    "steps": [
-      {
-        "title": "Open your account",
-        "body": "With your email, or your Google or Microsoft account."
-      },
-      {
-        "title": "Pick a template",
-        "body": "Write its instructions and add your own knowledge."
-      },
-      {
-        "title": "Talk to it",
-        "body": "Try it in the Playground, and put it on your site if you like it."
-      }
-    ],
-    "note": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us."
+    }
   },
   "channels": {
     "title": "Build once, run on every channel.",
@@ -291,142 +214,76 @@
         "name": "Email",
         "example": "Replies from the inbox"
       }
-    ]
+    ],
+    "diagramLabel": "One Orko agent connected to seven channels: chat widget, API, voice, phone, batch jobs, marketplaces and email."
   },
   "capabilities": {
-    "title": "The serious parts are taken care of.",
+    "title": "The serious side is covered too.",
     "items": {
       "voice": {
         "title": "Voice and phone",
-        "body": "It talks in real time, stops when interrupted, and connects to your systems to get things done mid-conversation.",
-        "points": [
-          "In the browser and on phone lines",
-          "Voice survey campaigns",
-          "Switches to the caller's language"
-        ]
+        "body": "It talks in real time, stops when interrupted and switches to the caller's language. Mid-conversation, it connects to your systems and gets things done."
       },
       "approval": {
         "title": "Human approval",
-        "body": "A reply to a customer, or a record written to your system, can wait for a person's approval at any step you choose. What gets approved is exactly what goes out.",
-        "points": [
-          "Approvals inbox",
-          "Edit, then approve",
-          "Decisions on record"
-        ]
-      },
-      "security": {
-        "title": "Security",
-        "body": "The external tools an agent uses are registered; a tool whose definition changes is switched off automatically. Attempts to trick the agent are stopped before they reach the model.",
-        "points": [
-          "Pinned tool definitions",
-          "Isolated code execution",
-          "AES-256 encryption"
-        ]
+        "body": "A reply to a customer, or a record written to your system, waits for a person's approval at any step you choose."
       },
       "knowledge": {
         "title": "Knowledge Base",
-        "body": "PDFs, spreadsheets, web pages, product catalogues: the agent grounds its answers in your own knowledge.",
-        "points": [
-          "Combined meaning and keyword search",
-          "Queries over tabular data",
-          "Product search by photo"
-        ]
+        "body": "PDFs, spreadsheets, web pages, product catalogues: the agent grounds its answers in your own knowledge."
       },
       "integrations": {
         "title": "Integrations and models",
-        "body": "Trendyol, Hepsiburada, Gmail, Microsoft 365, Teams and your own services. You choose the model.",
-        "points": [
-          "MCP and OpenAPI tools",
-          "Gemini, OpenAI, Anthropic, Azure",
-          "Bring your own API key"
-        ]
+        "body": "Trendyol, Hepsiburada, Gmail, Microsoft 365, Teams and your own services. Gemini, OpenAI, Anthropic or Azure; you choose the model."
       },
-      "governance": {
-        "title": "Cost and access",
-        "body": "See the cost of every call and the spend of every project. You decide who can do what.",
-        "points": [
-          "Per-call cost",
-          "Roles and permissions",
-          "Audit log"
-        ]
+      "security": {
+        "title": "Security",
+        "body": "Passwords and conversations are encrypted with AES-256. The tools an agent uses are registered; a tool whose definition changes is switched off automatically."
+      },
+      "data": {
+        "title": "Data and access",
+        "body": "On the shared cloud, or in an isolated installation that's yours alone. You decide who sees what and how long records are kept, and the cost of every call is visible."
       }
-    }
-  },
-  "beyond": {
-    "title": "Beyond Karaca.",
-    "items": {
-      "umvion": {
-        "logoAlt": "Umvion",
-        "title": "Umvion — a support assistant on the phone.",
-        "body": "Orko's voice agent answers callers to Umvion's support line. It listens to the problem, gathers what's needed for a support ticket and passes it to the team by email or Teams."
-      },
-      "alarko": {
-        "logoAlt": "Alarko Carrier",
-        "title": "Alarko Carrier — a digital advisor.",
-        "body": "Alarko Carrier is building the digital advisor for its web and mobile channels on Orko."
-      }
-    }
-  },
-  "trust": {
-    "title": "Your data stays under your control.",
-    "body": "Start on the shared cloud, or run in an isolated installation that's yours alone. You decide who sees your data and how long it's kept.",
-    "items": [
-      {
-        "title": "Dedicated installation",
-        "body": "An environment of your own, separated from other customers at the network level."
-      },
-      {
-        "title": "Roles and permissions",
-        "body": "Six built-in roles, roles you define yourself, and role-bound API keys."
-      },
-      {
-        "title": "Encryption",
-        "body": "Passwords, conversations and session data are encrypted with AES-256."
-      },
-      {
-        "title": "Retention period",
-        "body": "You decide, per project, how long conversation records are kept."
-      },
-      {
-        "title": "Audit log",
-        "body": "Changes to permissions, keys and approvals are recorded."
-      },
-      {
-        "title": "KVKK and enterprise sign-in",
-        "body": "KVKK notices ready to use; sign in with Google or Microsoft."
-      }
-    ]
+    },
+    "dataLink": "Where does our data live, and who can see it?"
   },
   "faq": {
     "title": "Common questions",
     "items": [
       {
         "question": "How is this different from an off-the-shelf chatbot?",
-        "answer": "Orko isn't a single chat window. It's a platform that runs the same agent on your site, in your app, in your stores, on the phone and in your background jobs. The agent doesn't just answer; it connects to your systems, takes action, and waits for a person's approval when needed."
+        "answer": "Orko isn't a single chat window. It's a platform that runs the same agent on your site, in your app, in your stores, on the phone and in your background jobs. The agent doesn't just answer; it connects to your systems, takes action, and waits for a person's approval when needed.",
+        "anchor": ""
       },
       {
         "question": "Do we need a technical team?",
-        "answer": "Not for templates; filling in the form is enough. When you build your own flow, the drag-and-drop editor and Copilot make the work easier. If you prefer, our team handles the setup from start to finish."
+        "answer": "Not for templates; filling in the form is enough. When you build your own flow, the drag-and-drop editor and Copilot make the work easier. If you prefer, our team handles the setup from start to finish.",
+        "anchor": ""
       },
       {
         "question": "What's included in a free account?",
-        "answer": "Templates, the flow editor, Copilot, the Playground, the Knowledge Base and the chat widget for your site are all available. We don't ask for a credit card; trial credit is ready in your account, and if it runs out you ask for more from inside the app. Advanced features such as custom code, background jobs and phone lines are switched on after a call with us."
+        "answer": "Templates, the flow editor, Copilot, the Playground, the Knowledge Base and the chat widget for your site are all available. We don't ask for a credit card; trial credit is ready in your account, and if it runs out you ask for more from inside the app. Advanced features such as custom code, background jobs and phone lines are switched on after a call with us.",
+        "anchor": ""
       },
       {
         "question": "How soon can we go live?",
-        "answer": "With a ready-made template you can start trying it the same day. For custom work, the scope sets the timeline; we plan it together in the first call."
+        "answer": "With a ready-made template you can start trying it the same day. For custom work, the scope sets the timeline; we plan it together in the first call.",
+        "anchor": ""
       },
       {
         "question": "Does it connect to our existing systems?",
-        "answer": "Yes. Connections to Trendyol, Hepsiburada, Gmail, Microsoft 365 and Teams are ready. You connect your own services through an API definition or over MCP, and we build any connection that isn't available yet."
+        "answer": "Yes. Connections to Trendyol, Hepsiburada, Gmail, Microsoft 365 and Teams are ready. You connect your own services through an API definition or over MCP, and we build any connection that isn't available yet.",
+        "anchor": ""
       },
       {
         "question": "What if the templates don't cover what we need?",
-        "answer": "Tell us. Our team builds the template, integration or plug-in you need, together with you."
+        "answer": "Tell us. Our team builds the template, integration or plug-in you need, together with you.",
+        "anchor": ""
       },
       {
         "question": "Where does our data live, and who can see it?",
-        "answer": "On the shared cloud, or in an isolated installation that's yours alone. Passwords and conversations are stored encrypted, and you decide who can access what and how long records are kept."
+        "answer": "On the shared cloud, or in an isolated installation that's yours alone. Passwords and conversations are stored encrypted, and you decide who can access what and how long records are kept.",
+        "anchor": "data"
       }
     ]
   },
@@ -434,8 +291,6 @@
     "title": "Tell us your use case. We'll show you how we'd build it.",
     "body": "In a half-hour call, we'll hear what you need and talk through how Orko would work with your systems.",
     "emailLabel": "Email",
-    "addressLabel": "Address",
-    "address": "Istanbul University-Cerrahpaşa Avcılar Campus, Technopark Building, Avcılar / Istanbul",
     "form": {
       "label": "Demo request form",
       "name": "Your name",
@@ -481,7 +336,9 @@
     "copyright": "© 2026 ORKO AI Platform",
     "poweredBy": "Powered by",
     "logoAlt": "Orko",
-    "marsLogoAlt": "Mars Teknoloji"
+    "marsLogoAlt": "Mars Teknoloji",
+    "addressLabel": "Address",
+    "address": "Istanbul University-Cerrahpaşa Avcılar Campus, Technopark Building, Avcılar / Istanbul"
   },
   "media": {
     "hero": "An agent flow in the Orko flow editor",

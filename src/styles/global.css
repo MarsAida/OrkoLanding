@@ -262,19 +262,49 @@ main:focus {
   transform: none;
 }
 
-/* ---- Görünüme girme ----
- * İçerik varsayılan olarak görünür. Base düzenindeki betik yalnızca hareket
- * tercihi izin veriyorsa <html> öğesine .reveal-ready ekler. */
+/* ---- Hareket ----
+ * İçerik varsayılan olarak görünür. Gizleme yalnızca <html class="motion"> altında geçerli;
+ * sınıfı Base düzenindeki satır içi betik koyar (JS yoksa, "hareketi azalt" ya da ?static varsa konmaz).
+ * Yalnızca transform ve opacity canlandırılır. Animasyonlar `backwards` dolgulu: bitince öğenin
+ * kendi stilleri (ör. üzerine gelince kayma) geçerli olur. */
 
-.reveal-ready [data-reveal]:not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(16px);
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 }
 
-.reveal-ready [data-reveal] {
-  transition:
-    opacity var(--dur-reveal) var(--ease-out),
-    transform var(--dur-reveal) var(--ease-out);
+@keyframes intro-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+.motion [data-reveal]:not(.is-in),
+.motion [data-reveal-stagger]:not(.is-in) > * {
+  opacity: 0;
+}
+
+.motion [data-reveal].is-in,
+.motion [data-reveal-stagger].is-in > * {
+  animation: reveal var(--dur-2) var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Sayan rakam: son değer görünmez bir kopya olarak genişliği sabitler, böylece sayarken zıplamaz. */
+.count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.count > * {
+  grid-area: 1 / 1;
+}
+
+.count__sizer {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

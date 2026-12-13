@@ -42,11 +42,13 @@ const layers = await Promise.all(
     const posterUrl = asset
       ? (await getImage({ src: asset, width: Math.min(1600, asset.width), format: 'webp' })).src
       : withBase(item.poster as string);
-    // contain: kırpmadan ortala, kendi boyutunun en çok 1,5 katına büyüt.
+    // contain: kırpmadan ortala, kendi boyutundan büyük gösterme.
     const containStyle =
       item.fit === 'contain' && asset
-        ? `max-width:min(100%, ${Math.round(asset.width * 1.5)}px);max-height:min(100%, ${Math.round(asset.height * 1.5)}px)`
-        : undefined;
+        ? `max-width:min(100%, ${asset.width}px);max-height:min(100%, ${asset.height}px)`
+        : item.zoom
+          ? `width:${(item.zoom * 100).toFixed(2)}%;max-width:none;height:auto`
+          : undefined;
     return { item, index, asset, posterUrl, containStyle };
   }),
 );
@@ -93,7 +95,7 @@ const layers = await Promise.all(
                 class="frame__media"
                 src={asset}
                 alt={item.alt}
-                widths={containStyle ? [asset.width, Math.min(Math.round(asset.width * 1.5), 2000)] : widths}
+                widths={item.fit === 'contain' ? [asset.width, Math.min(asset.width * 2, 2000)] : widths}
                 sizes={sizes}
                 style={containStyle}
                 format="webp"
@@ -163,7 +165,11 @@ const layers = await Promise.all(
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: top left;
+  }
+
+  .frame__viewport {
+    overflow: hidden;
   }
 
   .frame__layer--contain {
