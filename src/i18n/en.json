@@ -5,7 +5,7 @@
     "langShort": "EN",
     "langName": "English",
     "title": "Orko | Enterprise AI agent platform",
-    "description": "Build, test and run AI agents that chat, talk and handle phone calls, all from one place. Karaca's assistants run on Orko every day.",
+    "description": "AI agents that connect to your systems. Build, test and run agents that chat, talk and handle phone calls, all from one place. Karaca's assistants run on Orko every day.",
     "ogImageAlt": "Orko: AI agents, proven in production."
   },
   "a11y": {
@@ -40,8 +40,8 @@
   },
   "hero": {
     "eyebrow": "Enterprise AI agent platform",
-    "title": "AI agents, proven in production.",
-    "lead": "Build, test and run AI agents that chat, talk and handle phone calls, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
+    "title": "AI agents that connect to your systems.",
+    "lead": "Build, test and run agents that chat, talk and handle phone calls, all from one place.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free",
     "trialNote": "Free account, no credit card. Try your first assistant in minutes.",
@@ -67,7 +67,7 @@
   },
   "karaca": {
     "logoAlt": "Karaca",
-    "statement": "Karaca's AI assistants run on Orko every day.",
+    "statement": "Karaca's AI assistants run on Orko every day, and came through two Black Fridays without a hitch.",
     "stats": [
       {
         "value": "7%",
@@ -89,12 +89,12 @@
     "title": "What Karaca does with Orko today",
     "uses": [
       {
-        "title": "Shopping assistant — Aida",
-        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
-      },
-      {
         "title": "In-store voice assistant",
         "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
+      },
+      {
+        "title": "Shopping assistant — Aida",
+        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
       },
       {
         "title": "A helper for store teams",
@@ -202,7 +202,9 @@
         ],
         "summary": "Kitchen comes first, followed by tableware."
       }
-    }
+    },
+    "alsoLabel": "Also",
+    "statsNote": "Figures cover the period since the assistants went live."
   },
   "paths": {
     "title": "Start the way that suits you.",

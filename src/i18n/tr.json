@@ -5,7 +5,7 @@
     "langShort": "TR",
     "langName": "Türkçe",
     "title": "Orko | Kurumsal yapay zekâ ajan platformu",
-    "description": "Müşterilerinizle yazışan, konuşan, telefonda görüşen yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
+    "description": "Sistemlerinize bağlanan yapay zekâ ajanları. Yazışan, konuşan, telefonda görüşen ajanları Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
     "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
   },
   "a11y": {
@@ -40,8 +40,8 @@
   },
   "hero": {
     "eyebrow": "Kurumsal yapay zekâ ajan platformu",
-    "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
-    "lead": "Müşterilerinizle yazışan, konuşan, telefonda görüşen yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
+    "title": "Sistemlerinize bağlanan yapay zekâ ajanları.",
+    "lead": "Yazışan, konuşan, telefonda görüşen ajanları Orko'da kurun, deneyin ve tek yerden yönetin.",
     "primaryCta": "Demo isteyin",
     "secondaryCta": "Ücretsiz deneyin",
     "trialNote": "Ücretsiz hesap, kredi kartı yok. İlk asistanınızı dakikalar içinde deneyin.",
@@ -67,7 +67,7 @@
   },
   "karaca": {
     "logoAlt": "Karaca",
-    "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor.",
+    "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor; iki Black Friday'i de sorunsuz geçirdi.",
     "stats": [
       {
         "value": "%7",
@@ -89,12 +89,12 @@
     "title": "Karaca bugün Orko ile neler yapıyor?",
     "uses": [
       {
-        "title": "Alışveriş asistanı — Aida",
-        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
-      },
-      {
         "title": "Mağazada sesli asistan",
         "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
+      },
+      {
+        "title": "Alışveriş asistanı — Aida",
+        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
       },
       {
         "title": "Mağaza ekibinin yardımcısı",
@@ -202,7 +202,9 @@
         ],
         "summary": "Mutfak grubu ilk sırada; sofra ürünleri onu izliyor."
       }
-    }
+    },
+    "alsoLabel": "Ayrıca",
+    "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar."
   },
   "paths": {
     "title": "Size uyan yoldan başlayın.",
