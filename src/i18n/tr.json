@@ -5,13 +5,37 @@
     "langShort": "TR",
     "langName": "Türkçe",
     "title": "Orko | Sahada kanıtlanmış kurumsal AI ajan platformu",
-    "description": "Orko ile sohbet, ses ve telefon üzerinde çalışan AI ajanlarını tasarlayın, test edin ve tek yerden yönetin. Karaca'nın asistanı Aida, iki Black Friday'i Orko üzerinde sorunsuz geçirdi."
+    "description": "Orko ile sohbet, ses ve telefon üzerinde çalışan AI ajanlarını tasarlayın, test edin ve tek yerden yönetin. Karaca'nın asistanı Aida, iki Black Friday'i Orko üzerinde sorunsuz geçirdi.",
+    "ogImageAlt": "Orko: Sahada kanıtlanmış yapay zekâ ajanları."
   },
   "a11y": {
     "skipToContent": "İçeriğe geç",
     "switchLanguage": "Sayfayı Türkçe görüntüle",
+    "languageNav": "Dil",
     "playVideo": "Videoyu oynat",
-    "opensInNewTab": "yeni sekmede açılır"
+    "opensInNewTab": "yeni sekmede açılır",
+    "homeLink": "Orko ana sayfa",
+    "mainNav": "Ana menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "footerNav": "Alt bilgi bağlantıları",
+    "customerLogos": "Müşteri logoları"
+  },
+  "ids": {
+    "tour": "tur",
+    "capabilities": "yetenekler",
+    "templates": "sablonlar",
+    "customers": "musteriler",
+    "faq": "sss",
+    "demo": "demo"
+  },
+  "nav": {
+    "tour": "Ürün turu",
+    "capabilities": "Yetenekler",
+    "customers": "Müşteriler",
+    "faq": "SSS",
+    "login": "Giriş yap",
+    "demo": "Demo planlayın"
   },
   "hero": {
     "eyebrow": "Kurumsal AI ajan platformu",
@@ -20,12 +44,270 @@
     "primaryCta": "Demo planlayın",
     "secondaryCta": "Ücretsiz deneyin"
   },
+  "proof": {
+    "heading": "Orko ile çalışan ekipler",
+    "logos": {
+      "karaca": "Karaca",
+      "alarko": "Alarko Carrier",
+      "umvion": "Umvion"
+    },
+    "stats": [
+      { "value": "2", "label": "Black Friday, sorunsuz", "source": "Karaca Aida" },
+      { "value": "~30.000", "label": "günlük LLM çağrısı", "source": "Karaca" },
+      { "value": "%7", "label": "satış dönüşüm oranında artış", "source": "Karaca AIDA" },
+      { "value": "600+", "label": "mağaza çalışanı her gün kullanıyor", "source": "Connectly AIDA" }
+    ]
+  },
+  "tour": {
+    "title": "Fikirden canlıya, tek üründe.",
+    "lead": "Kısa kayıtlarla Orko'da bir ajanın nasıl kurulduğunu, test edildiğini ve yönetildiğini görün.",
+    "tablistLabel": "Ürün turu adımları",
+    "steps": {
+      "tour1": {
+        "number": "01",
+        "title": "Şablonla başlayın",
+        "body": "Sekiz hazır şablondan birini seçin, kendi bilginizi ekleyin; ilk asistanınız dakikalar içinde yanıt versin."
+      },
+      "tour2": {
+        "number": "02",
+        "title": "Akışı tasarlayın",
+        "body": "İş kurallarınızı sürükle-bırak editörde kurun ya da ne istediğinizi yazın; Copilot akışı sizin için planlasın."
+      },
+      "tour3": {
+        "number": "03",
+        "title": "Canlıya almadan test edin",
+        "body": "Akışı adım adım çalıştırın; her adımın girdisini, çıktısını ve verdiği kararı görün. Canlı sürüme dokunmaz."
+      },
+      "tour4": {
+        "number": "04",
+        "title": "Kritik adımda insan onayı",
+        "body": "Ajan taslağı hazırlar, ekibiniz inceleyip düzenler ve onaylar. Yalnızca onaylanan gönderilir."
+      },
+      "tour5": {
+        "number": "05",
+        "title": "Sesle ve telefonla konuşun",
+        "body": "Aynı ajan, tarayıcıda ve telefon hattında gerçek zamanlı sesle konuşur."
+      }
+    }
+  },
+  "channels": {
+    "title": "Tek akış, her kanal.",
+    "body": "Bir kez kurduğunuz ajan; web sitenizde, uygulamanızda, çağrı hattınızda ve arka plan işlerinizde aynı bilgi, aynı araçlar ve aynı kurallarla çalışır.",
+    "items": [
+      "Sohbet widget'ı",
+      "API",
+      "Sesli görüşme",
+      "Telefon",
+      "Toplu iş",
+      "Pazar yeri soruları",
+      "E-posta"
+    ]
+  },
+  "capabilities": {
+    "title": "Üretimde ihtiyacınız olan her şey.",
+    "items": {
+      "voice": {
+        "title": "Ses ve telefon",
+        "body": "Ajanınız gerçek zamanlı sesle konuşur; araya girilmesini anlar, kendi araçlarını kullanır. Tarayıcıda da çalışır, şirket hattınızda da.",
+        "points": ["Gerçek zamanlı sesli ajan", "Telefon hattı (SIP)", "Sesli anket kampanyaları", "Çok dilli konuşma"]
+      },
+      "approval": {
+        "title": "İnsan onayı",
+        "body": "Müşteriye giden yanıt ya da dış sisteme yazan işlem, bir kişinin onayını bekleyebilir. Onay atlatılamaz; gönderilen, tam olarak incelenen içeriktir.",
+        "points": ["Onay kutusu", "Düzenle ve onayla", "Otomatik gönderim veya onaylı mod", "Kayıt altında kararlar"]
+      },
+      "security": {
+        "title": "Araç ve veri güvenliği",
+        "body": "Ajanın kullandığı dış araçların sözleşmesi sabitlenir; değişen araç kendiliğinden devre dışı kalır. Zararlı yönlendirme girişimleri ek maliyet olmadan engellenir.",
+        "points": ["Araç sözleşmesi sabitleme", "Prompt-injection kontrolleri", "İzole kod çalıştırma", "AES-256 şifreleme"]
+      },
+      "knowledge": {
+        "title": "Bilgi bankası",
+        "body": "Dokümanlarınızı, tablolarınızı ve web sayfalarınızı bağlayın; ajan yanıtını kendi bilginize dayandırsın.",
+        "points": ["PDF, Excel, web", "Hibrit arama", "Tablo verisi sorgulama", "Fotoğrafla ürün arama"]
+      },
+      "integrations": {
+        "title": "Entegrasyonlar ve modeller",
+        "body": "Mevcut sistemlerinize bağlanın, model sağlayıcısını siz seçin.",
+        "points": ["Trendyol, Hepsiburada", "Gmail, Microsoft 365, Teams", "MCP ve OpenAPI araçları", "Gemini, OpenAI, Anthropic, Azure"]
+      },
+      "governance": {
+        "title": "Maliyet ve erişim kontrolü",
+        "body": "Her çağrının maliyetini, her projenin harcamasını görün; kimin neyi yapabileceğini siz belirleyin.",
+        "points": ["Çağrı bazında maliyet", "Proje bazında harcama", "Roller ve yetkiler", "Denetim kaydı"]
+      }
+    }
+  },
+  "templates": {
+    "title": "Sıfırdan başlamanız gerekmez.",
+    "lead": "Sekiz hazır şablonu kendi verinizle çalıştırın; ihtiyaç büyüdüğünde serbest akışa dönüştürün.",
+    "items": {
+      "agent": {
+        "name": "Asistan",
+        "body": "Sistem talimatını yazın, bilgi bankası ve araç ekleyin."
+      },
+      "voiceAgent": {
+        "name": "Sesli asistan",
+        "body": "Sesi, üslubu ve araçları ayarlanabilen gerçek zamanlı sesli ajan."
+      },
+      "voiceSurvey": {
+        "name": "Sesli anket",
+        "body": "Bir kişi listesini arayıp memnuniyet anketini sesle yapın."
+      },
+      "ecommerceQa": {
+        "name": "E-ticaret soru-cevap",
+        "body": "Pazar yeri sorularını mağaza bilginizle yanıtlayın; göndermeden önce inceleyin."
+      },
+      "commentAnalysis": {
+        "name": "Yorum analizi",
+        "body": "Yorumları belirlediğiniz ölçütlere göre analiz edin."
+      },
+      "commentSummary": {
+        "name": "Yorum özeti",
+        "body": "Yüzlerce yorumu ürün sayfasına uygun kısa bir özete dönüştürün."
+      },
+      "productSearch": {
+        "name": "Ürün arama",
+        "body": "Kataloğunuzda metinle, fotoğrafla ya da benzer ürünle arayın."
+      },
+      "imageToImage": {
+        "name": "Görsel dönüştürme",
+        "body": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu."
+      }
+    }
+  },
+  "stories": {
+    "eyebrow": "Sahadan",
+    "title": "Demo ortamında değil, yoğun günde çalışıyor.",
+    "featured": {
+      "title": "Karaca Aida: iki Black Friday, sorunsuz.",
+      "body": "Karaca'nın web ve mobil uygulamalarında çalışan Aida; müşterilere doğal dille ürün buluyor, kişiye özel hediye öneriyor ve kampanyalar hakkında yanıt veriyor. Yılın en yoğun alışveriş günlerini iki kez Orko üzerinde sorunsuz geçirdi.",
+      "imageAlt": "Karaca uygulamasında Aida asistanı",
+      "stats": [
+        { "value": "%7", "label": "satış dönüşümünde artış" },
+        { "value": "%40", "label": "müşteri hizmetleri yükünde azalma" },
+        { "value": "7/24", "label": "destek" }
+      ]
+    },
+    "items": {
+      "umvion": {
+        "title": "Umvion UMİ — telefondaki helpdesk asistanı.",
+        "body": "Umvion'un helpdesk hattına gelen çağrıları Orko'nun sesli ajanı karşılıyor; sık görülen sorunları adım adım çözdürüyor, çözemediğini özetiyle ekibe aktarıyor.",
+        "points": ["Gerçek telefon hattında", "Arayanın diline geçer", "Özetle ekibe devir"],
+        "imageAlt": "Umvion"
+      },
+      "kiosk": {
+        "title": "Kiosk Live Aida — mağazada canlı sesli görüşme.",
+        "body": "Karaca mağazalarındaki kiosk, müşteriyle birebir konuşup saniyeler içinde yönlendiriyor.",
+        "points": ["Çok dilli destek", "Hızlı ürün karşılaştırma", "Mağaza stok ve ürün bilgisi"],
+        "imageAlt": "Karaca mağazasında Kiosk Live Aida"
+      },
+      "connectly": {
+        "title": "Connectly Aida — mağaza ekibinin yardımcısı.",
+        "body": "Satış danışmanları stok, benzer ürün ve teknik bilgiye saniyeler içinde ulaşıyor.",
+        "points": ["600+ mağaza çalışanı", "Ürün bilgisine anında erişim", "Eğitim kaynaklarına hızlı erişim"],
+        "imageAlt": "Connectly Aida mağaza uygulaması"
+      },
+      "luma": {
+        "title": "Luma — satış verisinden içgörü.",
+        "body": "Orko üzerinde geliştirilen analitik asistan; satış verisini inceliyor, eğilimleri çıkarıyor ve raporluyor.",
+        "points": ["Saniyeler içinde trend analizi", "Veriye dayalı raporlama"],
+        "imageAlt": "Luma"
+      }
+    },
+    "alarko": {
+      "text": "Alarko Carrier, Orko'yu seçti.",
+      "logoAlt": "Alarko Carrier"
+    }
+  },
+  "trust": {
+    "title": "Kurumsal ortam için hazır.",
+    "body": "İster paylaşımlı bulutta başlayın, ister size özel, izole bir kurulumda çalışın. Verinizin kimde, nerede ve ne kadar süre kalacağı sizin kontrolünüzde.",
+    "items": [
+      { "title": "Size özel kurulum", "body": "Diğer müşterilerden ağ düzeyinde ayrılmış, yalnızca size ait ortam." },
+      { "title": "Roller ve yetkiler", "body": "Altı hazır rol, özel roller ve role bağlı API anahtarları." },
+      { "title": "Şifreleme", "body": "Sırlar, konuşmalar ve oturum verisi AES-256 ile şifrelenir." },
+      { "title": "Saklama süresi", "body": "Konuşma kayıtlarının ne kadar tutulacağını proje bazında siz belirlersiniz." },
+      { "title": "Denetim kaydı", "body": "Yetki, anahtar ve onay değişiklikleri kayıt altında." },
+      { "title": "KVKK ve kurumsal giriş", "body": "KVKK metinleri; Google ve Microsoft hesabıyla oturum açma." }
+    ]
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "items": [
+      {
+        "question": "Orko hangi ihtiyaçları karşılar?",
+        "answer": "Orko, işletmelerin ihtiyaç duydukları yapay zekâ projelerini hızla hayata geçirmesini sağlayan modüler bir platformdur. Hazır yapay zekâ modellerini (LLM) iş akışlarınıza entegre ederek veri analizi, otomasyon ve akıllı operasyon yönetimi gibi farklı senaryoları esnek ve ölçeklenebilir biçimde kurgulamanıza olanak tanır."
+      },
+      {
+        "question": "Kullanmak için teknik bilgi gerekir mi?",
+        "answer": "Orko hem hızlı başlamak isteyenler hem de derinlemesine özelleştirme arayanlar için tasarlandı. Hazır şablonlarla ihtiyacınıza uygun bir AI asistanını dakikalar içinde yayına alabilirsiniz; ileri düzey kullanıcılar en karmaşık iş senaryolarını bile sürükle-bırak editörle kolayca kurabilir."
+      },
+      {
+        "question": "Mevcut verimi Orko'ya aktarabilir miyim?",
+        "answer": "Evet, mevcut verilerinizi ve dış servislerinizi platforma kolayca entegre edebilirsiniz. Orko yalnızca statik verileri değil, kendi sistemlerinizle kurduğunuz canlı bağlantıları da destekler. Böylece kullandığınız yapay zekâ modelleri kurumunuza özgü veriler ve tanımladığınız servisler üzerinden çalışır, size en doğru ve size özel çıktıları üretir."
+      },
+      {
+        "question": "Orko veri güvenliğini ve kiracı izolasyonunu nasıl sağlar?",
+        "answer": "Veri güvenliğiniz Orko'nun mimari temelidir. Profesyonel abonelik planlarımızda işletmenize özel bir alt alan adı (örneğin: sirketiniz.orko.cloud) tanımlanır ve tüm işlemleriniz tamamen izole edilir. Bu özel alan adı yapısı sayesinde verileriniz ve projeleriniz diğer kullanıcılardan bağımsız olarak, yalnızca size ait bir dijital çalışma alanında en yüksek gizlilik standartlarıyla barındırılır."
+      }
+    ]
+  },
+  "demo": {
+    "title": "Kendi senaryonuzda görelim.",
+    "body": "Teknik ekibimizle 30 dakikalık bir görüşme planlayın; Orko'nun sizin sistemlerinizle nasıl çalışacağını birlikte konuşalım.",
+    "emailLabel": "E-posta",
+    "addressLabel": "Adres",
+    "address": "İstanbul Üniversitesi-Cerrahpaşa Avcılar Yerleşkesi, Teknokent Binası, Avcılar / İstanbul",
+    "form": {
+      "label": "Demo talep formu",
+      "name": "Ad Soyad",
+      "email": "Şirket e-postası",
+      "organization": "Kurum adı",
+      "topic": "Nasıl yardımcı olabiliriz?",
+      "topicPlaceholder": "Bir seçenek belirleyin",
+      "topics": {
+        "info": "Genel bilgi almak istiyorum",
+        "pricing": "Fiyat teklifi istiyorum",
+        "demo": "Teknik demo planlamak istiyorum"
+      },
+      "message": "Mesajınız",
+      "required": "zorunlu",
+      "submit": "Demo talebi gönder",
+      "errorRequired": "Şirket e-postanızı yazın.",
+      "errorEmail": "Geçerli bir e-posta adresi yazın, örneğin ad@sirketiniz.com.",
+      "successTitle": "Talebiniz alındı.",
+      "successBody": "Teşekkürler. Ekibimiz yazdığınız e-posta adresinden size dönecek.",
+      "mailtoPrefix": "Formu kullanmak istemezseniz doğrudan yazın:",
+      "tryFree": "Beklemek istemiyor musunuz? Hemen ücretsiz deneyin"
+    }
+  },
+  "footer": {
+    "tagline": "Kurumsal AI ajan platformu.",
+    "columns": {
+      "product": "Ürün",
+      "company": "Kurumsal",
+      "legal": "Yasal"
+    },
+    "links": {
+      "tour": "Ürün turu",
+      "capabilities": "Yetenekler",
+      "templates": "Şablonlar",
+      "customers": "Müşteriler",
+      "contact": "İletişim",
+      "terms": "Kullanım Koşulları",
+      "privacy": "Aydınlatma Metni"
+    },
+    "copyright": "© 2026 ORKO AI Platform",
+    "poweredBy": "Powered by",
+    "marsLogoAlt": "Mars Teknoloji"
+  },
   "media": {
     "hero": "Orko akış editöründe bir ajan akışı",
-    "tour1": "Orko'da hazır şablon seçimi",
+    "tour1": "Orko'daki şablon listesi",
     "tour2": "Orko akış editöründe bir ajan akışı",
     "tour3": "Orko akış editöründe bir ajan akışı",
-    "tour4": "E-ticaret soru-cevap şablonunda onay bekleyen yanıt",
-    "tour5": "Sesli asistan şablonu"
+    "tour4": "Bir müşteri sorusunu ve onaylanan yanıtı gösteren çizim",
+    "tour5": "Sesli asistan şablonunun ses dalgası görseli"
   }
 }
