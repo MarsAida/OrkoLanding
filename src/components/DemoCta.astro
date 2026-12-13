@@ -18,6 +18,14 @@ const form = dict.demo.form;
     <div class="demo__text" data-reveal>
       <h2 class="h2" id="demo-title">{dict.demo.title}</h2>
       <p class="lead">{dict.demo.body}</p>
+      <ul class="demo__steps" role="list">
+        {dict.demo.steps.map((step) => (
+          <li>
+            <Icon name="check" size={18} />
+            <span>{step}</span>
+          </li>
+        ))}
+      </ul>
       <dl class="demo__contact">
         <div>
           <dt class="small">{dict.demo.emailLabel}</dt>
@@ -119,6 +127,26 @@ const form = dict.demo.form;
     grid-column: span 5;
     display: grid;
     gap: 24px;
+  }
+
+  .demo__steps {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .demo__steps li {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .demo__steps :global(svg) {
+    margin-top: 4px;
   }
 
   .demo__contact {

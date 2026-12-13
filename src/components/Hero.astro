@@ -1,8 +1,8 @@
 ---
 import Button from './Button.astro';
 import Icon, { type IconName } from './Icon.astro';
-import VideoFrame from './VideoFrame.astro';
-import { getMedia } from '../data/media';
+import { Image } from 'astro:assets';
+import mark from '../assets/logos/orko-mark.png';
 import { links } from '../data/links';
 import { t, type Locale } from '../i18n';
 
@@ -13,6 +13,19 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
+
+// İllüstrasyon: solda yedi kanal, ortada Orko, sağda yanıt (dönen konuşma kartı).
+const channels = dict.channels.items;
+const channelIcons: IconName[] = ['message-square', 'braces', 'mic', 'phone', 'layers', 'store', 'mail'];
+const PILL = 40;
+const GAP = 12;
+const H = channels.length * PILL + (channels.length - 1) * GAP;
+const W = 96;
+const mid = H / 2;
+const paths = channels.map((_, i) => {
+  const y = i * (PILL + GAP) + PILL / 2;
+  return `M0 ${y} C${W * 0.55} ${y} ${W * 0.45} ${mid} ${W} ${mid}`;
+});
 ---
 
 <section class="hero surface-mint on-mint" aria-labelledby="hero-title">
@@ -30,13 +43,26 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
       <p class="hero__note" style="--i:4">{dict.hero.trialNote}</p>
     </div>
     <div class="hero__frame">
-      <VideoFrame
-        media={getMedia('hero', locale)}
-        playLabel={dict.a11y.playVideo}
-        sizes="(min-width: 1368px) 610px, (min-width: 1100px) 46vw, 100vw"
-        eager
-      />
-      {/* Dekoratif: üç sahne (mobil uygulama, kiosk, telefon) sırayla oynar. Kart yüksekliği en uzun sahneye göre sabit. */}
+      {/* Kodla çizilmiş illüstrasyon: yedi kanaldan gelen istek tek ajanda toplanır, yanıt sağdaki kartta. */}
+      <div class="illo" role="img" aria-label={dict.channels.diagramLabel} data-illo style={`--h:${H}px;--w:${W}px`}>
+        <ul class="illo__pills" role="list">
+          {
+            channels.map((item, i) => (
+              <li class="pill" style={`--i:${i}`} data-pill>
+                <Icon name={channelIcons[i]} size={16} />
+                <span>{item.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <svg class="illo__lines" width={W} height={H} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+          {paths.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} data-line />)}
+          <circle r="4" class="illo__dot" data-dot />
+        </svg>
+        <div class="illo__hub" data-hub>
+          <Image src={mark} alt="" height={72} densities={[1, 2]} loading="eager" class="illo__mark" />
+        </div>
+        <span class="illo__link" />
       <div class="chat" aria-hidden="true">
         <div class="chat__scenes">
           {
@@ -73,8 +99,9 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
             ))
           }
         </div>
-        <div class="chat__dots">
-          {dict.hero.chat.scenes.map((_, i) => <span style={`--s:${i}`} />)}
+          <div class="chat__dots">
+            {dict.hero.chat.scenes.map((_, i) => <span style={`--s:${i}`} />)}
+          </div>
         </div>
       </div>
     </div>
@@ -120,13 +147,136 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
     margin-top: clamp(32px, 5vw, 48px);
   }
 
+  /* ---- İllüstrasyon (dar ekran varsayılanı: kanallar sarılı, altında Orko, altında kart) ---- */
+
+  .illo {
+    display: grid;
+    justify-items: center;
+    row-gap: 0;
+  }
+
+  .illo__pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 14px 16px;
+    border-radius: 20px;
+    background: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* Koyu hâl ayrı bir katman: yalnızca opaklığı değişir. */
+  .pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    opacity: 0;
+    transition: opacity 300ms var(--ease);
+  }
+
+  .pill > :global(*) {
+    position: relative;
+    transition: color 300ms var(--ease);
+  }
+
+  .pill.is-on::before {
+    opacity: 1;
+  }
+
+  .pill.is-on > :global(*) {
+    color: var(--paper);
+  }
+
+  .illo__lines {
+    display: none;
+    overflow: visible;
+  }
+
+  .illo__lines path {
+    fill: none;
+    stroke: rgb(11 43 38 / 0.35);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .illo__dot {
+    fill: var(--ink);
+    opacity: 0;
+  }
+
+  .illo__hub {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-top: 28px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.35);
+    transition: box-shadow 300ms var(--ease);
+  }
+
+  .illo__hub.is-on {
+    box-shadow: 0 0 0 10px rgb(255 255 255 / 0.5);
+  }
+
+  /* Dar ekranda kanallarla Orko arasındaki dikey bağlantı. */
+  .illo__hub::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 1.5px;
+    height: 28px;
+    background: rgb(11 43 38 / 0.35);
+  }
+
+  .illo__hub :global(.illo__mark) {
+    width: auto;
+    height: 34px;
+  }
+
+  .illo__link {
+    display: block;
+    width: 1.5px;
+    height: 24px;
+    background: rgb(11 43 38 / 0.35);
+  }
+
+  :global(.motion) .illo:not(.is-in) path {
+    stroke-dashoffset: 1;
+  }
+
+  :global(.motion) .illo path {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 600ms var(--ease) calc(300ms + var(--i) * 70ms);
+  }
+
   /* ---- Konuşma kartı ---- */
 
   .chat {
     position: relative;
     z-index: 1;
-    width: 300px;
-    margin-top: -24px;
+    width: min(100%, 340px);
+    margin-top: 0;
     padding: 14px 16px 12px;
     background: var(--paper);
     border-radius: var(--radius-media);
@@ -259,8 +409,7 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
     opacity: 1;
   }
 
-  /* ≥1100px: iki sütun, dikeyde ortalı. Çerçeve sağ sütunun solundan başlar ve ızgaranın
-     sağına taşar; bölüm overflow: hidden. Hero tek ekranda biter, alt bölüme binmez. */
+  /* ≥1100px: iki sütun, dikeyde ortalı; solda metin, sağda illüstrasyon. Hero tek ekranda biter. */
   @media (min-width: 1100px) {
     .hero {
       display: flex;
@@ -290,14 +439,76 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
       margin-top: 0;
     }
 
-    /* Kart çerçevenin sağ alt köşesine biner, alttan ve sağdan hafif taşar; akış kartın solunda ve üstünde kalır. */
+    /* İllüstrasyon tek satır: kanallar · çizgiler · Orko · bağlantı · yanıt kartı. */
+    .illo {
+      grid-template-columns: max-content var(--w) 76px 24px minmax(0, 1fr);
+      align-items: center;
+      justify-items: stretch;
+      row-gap: 0;
+    }
+
+    .illo__pills {
+      display: grid;
+      gap: 12px;
+      justify-content: stretch;
+    }
+
+    .pill {
+      justify-content: flex-start;
+    }
+
+    .illo__lines {
+      display: block;
+    }
+
+    .illo__hub {
+      margin: 0;
+    }
+
+    .illo__hub::before {
+      display: none;
+    }
+
+    .illo__link {
+      width: 100%;
+      height: 1.5px;
+    }
+
     .chat {
-      position: absolute;
-      right: -28px;
-      bottom: -28px;
-      width: 264px;
+      width: auto;
       margin: 0;
       font-size: 0.875rem;
+    }
+  }
+
+  /* 1100–1279px: sütun dar; ölçüler sıkışır ki kart okunur kalsın. */
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .illo {
+      grid-template-columns: max-content 56px 60px 12px minmax(0, 1fr);
+    }
+
+    .illo__lines {
+      width: 56px;
+      height: var(--h);
+    }
+
+    .illo__hub {
+      width: 60px;
+      height: 60px;
+    }
+
+    .illo__hub :global(.illo__mark) {
+      height: 28px;
+    }
+
+    .pill {
+      padding-inline: 10px 12px;
+      font-size: 0.8125rem;
+    }
+
+    .chat {
+      padding: 12px;
+      font-size: 0.8125rem;
     }
   }
 
@@ -308,12 +519,6 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
 
     .hero__actions {
       flex-direction: column;
-    }
-  }
-
-  @media (max-width: 599px) {
-    .chat {
-      width: 86%;
     }
   }
 
@@ -506,3 +711,58 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
     }
   }
 </style>
+
+<script>
+  import { motionOn } from '../scripts/motion';
+
+  // Sırayla bir kanal koyulaşır, bir nokta o kanaldan Orko'ya gider, Orko kısa süre parlar.
+  document.querySelectorAll<HTMLElement>('[data-illo]').forEach((illo) => {
+    if (!motionOn) return;
+    const lines = Array.from(illo.querySelectorAll<SVGPathElement>('[data-line]'));
+    const pills = Array.from(illo.querySelectorAll<HTMLElement>('[data-pill]'));
+    const dot = illo.querySelector<SVGCircleElement>('[data-dot]')!;
+    const hub = illo.querySelector<HTMLElement>('[data-hub]')!;
+    const wide = window.matchMedia('(min-width: 1100px)');
+    let index = 0;
+    let visible = true;
+
+    const pulse = (el: HTMLElement, ms: number) => {
+      el.classList.add('is-on');
+      window.setTimeout(() => el.classList.remove('is-on'), ms);
+    };
+
+    const travel = (path: SVGPathElement) => {
+      const total = path.getTotalLength();
+      const start = performance.now();
+      dot.style.opacity = '1';
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / 600);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const point = path.getPointAtLength(total * eased);
+        dot.setAttribute('transform', `translate(${point.x} ${point.y})`);
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          dot.style.opacity = '0';
+          pulse(hub, 400);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const tick = () => {
+      if (!visible || document.hidden) return;
+      pulse(pills[index], 900);
+      if (wide.matches) travel(lines[index]);
+      else window.setTimeout(() => pulse(hub, 400), 500);
+      index = (index + 1) % pills.length;
+    };
+
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting), { threshold: 0.15 }).observe(illo);
+    requestAnimationFrame(() => illo.classList.add('is-in'));
+    window.setTimeout(() => {
+      tick();
+      window.setInterval(tick, 1600);
+    }, 1500);
+  });
+</script>

@@ -347,7 +347,9 @@
         "answer": "Paylaşımlı bulutta ya da yalnızca size ait izole bir kurulumda. Parolalar ve konuşmalar şifreli saklanır; kimin neye erişeceğine ve kayıtların ne kadar tutulacağına siz karar verirsiniz.",
         "anchor": "data"
       }
-    ]
+    ],
+    "more": "Aradığınızı bulamadınız mı?",
+    "moreLink": "Bize sorun"
   },
   "demo": {
     "title": "Senaryonuzu anlatın, nasıl kuracağımızı gösterelim.",
@@ -376,7 +378,12 @@
     "trial": {
       "prefix": "Beklemeden denemek isterseniz:",
       "cta": "Ücretsiz hesap açın"
-    }
+    },
+    "steps": [
+      "Senaryonuzu ve bugün nasıl çalıştığınızı dinleriz.",
+      "Orko'da nasıl kurulacağını ekranda gösteririz.",
+      "Süreyi ve kapsamı birlikte çıkarırız."
+    ]
   },
   "footer": {
     "tagline": "Kurumsal yapay zekâ ajan platformu.",

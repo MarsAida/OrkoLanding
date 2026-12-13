@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Icon, { type IconName } from './Icon.astro';
 import { dataSecurityPage } from '../data/links';
 import { t, type Locale } from '../i18n';
 
@@ -9,7 +10,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const items = Object.values(dict.capabilities.items);
+const items = Object.entries(dict.capabilities.items);
+const icons: Record<string, IconName> = {
+  voice: 'audio-lines',
+  approval: 'user-check',
+  knowledge: 'book-open',
+  integrations: 'plug',
+  security: 'shield-check',
+  data: 'key-round',
+};
 const dataHref = (dataSecurityPage as Record<string, string>)[locale] || `#${dict.ids.faqData}`;
 ---
 
@@ -18,8 +27,11 @@ const dataHref = (dataSecurityPage as Record<string, string>)[locale] || `#${dic
     <h2 class="h2 caps__title" id="caps-title" data-reveal>{dict.capabilities.title}</h2>
     <ul class="caps__grid" role="list" data-reveal-stagger>
       {
-        items.map((item) => (
+        items.map(([id, item]) => (
           <li class="caps__item">
+            <span class="caps__icon">
+              <Icon name={icons[id]} size={22} />
+            </span>
             <h3 class="caps__name">{item.title}</h3>
             <p>{item.body}</p>
           </li>
@@ -66,10 +78,23 @@ const dataHref = (dataSecurityPage as Record<string, string>)[locale] || `#${dic
     opacity: 1;
   }
 
+  .caps__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    color: var(--ink);
+  }
+
   .caps__name {
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: 1.375rem;
+    font-stretch: 112%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
 
   .caps__item p {

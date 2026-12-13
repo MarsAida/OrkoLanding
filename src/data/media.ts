@@ -18,8 +18,8 @@ import { locales, t, type Locale } from '../i18n';
 
 import heroTr from '../assets/screens/tr/hero-c.png';
 import heroEn from '../assets/screens/en/hero-c.png';
-import tplGalleryTr from '../assets/screens/tr/tplGallery.png';
-import tplGalleryEn from '../assets/screens/en/tplGallery.png';
+import tplGalleryTr from '../assets/screens/tr/tplGallery-b.png';
+import tplGalleryEn from '../assets/screens/en/tplGallery-b.png';
 import tplSurveyTr from '../assets/screens/tr/tplSurvey.png';
 import tplSurveyEn from '../assets/screens/en/tplSurvey.png';
 import tplQaTr from '../assets/screens/tr/tplQa.png';

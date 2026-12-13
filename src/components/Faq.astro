@@ -12,7 +12,16 @@ const dict = t(locale);
 
 <section class="faq surface-mist section" id={dict.ids.faq} aria-labelledby="faq-title">
   <div class="container faq__inner">
-    <h2 class="h2-sm faq__title" id="faq-title" data-reveal>{dict.faq.title}</h2>
+    <div class="faq__head" data-reveal>
+      <h2 class="h2-sm faq__title" id="faq-title">{dict.faq.title}</h2>
+      <p class="faq__more">
+        {dict.faq.more}{' '}
+        <a href={`#${dict.ids.demo}`}>
+          {dict.faq.moreLink}
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </p>
+    </div>
     <div class="faq__list" data-reveal>
       {
         dict.faq.items.map((item) => (
@@ -38,8 +47,26 @@ const dict = t(locale);
     align-items: start;
   }
 
-  .faq__title {
+  .faq__head {
     grid-column: span 4;
+    display: grid;
+    gap: 16px;
+  }
+
+  .faq__more {
+    max-width: 28ch;
+    color: var(--ink-2);
+  }
+
+  .faq__more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
   }
 
   .faq__list {
@@ -90,7 +117,7 @@ const dict = t(locale);
   }
 
   @media (max-width: 1023px) {
-    .faq__title,
+    .faq__head,
     .faq__list {
       grid-column: 1 / -1;
     }
