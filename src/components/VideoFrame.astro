@@ -16,6 +16,8 @@ import { withBase } from '../lib/url';
 interface Props {
   media: Media | Media[];
   playLabel: string;
+  /** Kapak görseli olmayan ortamda gösterilen kısa not. */
+  pendingLabel: string;
   /** İlk ekranda görünen çerçeve için görseli hemen ve öncelikli yükler. */
   eager?: boolean;
   sizes?: string;
@@ -26,6 +28,7 @@ interface Props {
 const {
   media,
   playLabel,
+  pendingLabel,
   eager = false,
   sizes = '(min-width: 1368px) 1240px, calc(100vw - 2 * clamp(20px, 5vw, 64px))',
   class: className,
@@ -37,10 +40,13 @@ const widths = [640, 960, 1280, 1600, 2000];
 
 const layers = await Promise.all(
   items.map(async (item, index) => {
-    const isAsset = typeof item.poster !== 'string';
-    const posterUrl = isAsset
-      ? (await getImage({ src: item.poster as ImageMetadata, width: 1600, format: 'webp' })).src
-      : withBase(item.poster as string);
+    const isAsset = item.poster !== undefined && typeof item.poster !== 'string';
+    const posterUrl =
+      item.poster === undefined
+        ? undefined
+        : isAsset
+          ? (await getImage({ src: item.poster as ImageMetadata, width: 1600, format: 'webp' })).src
+          : withBase(item.poster as string);
     return { item, index, isAsset, posterUrl };
   }),
 );
@@ -82,6 +88,11 @@ const layers = await Promise.all(
                   <span class="visually-hidden">{playLabel}</span>
                 </button>
               </>
+            ) : !posterUrl ? (
+              <div class="frame__pending" role="img" aria-label={item.alt}>
+                <Icon name="play" size={20} />
+                <span>{pendingLabel}</span>
+              </div>
             ) : isAsset ? (
               <Image
                 class="frame__media"
@@ -157,6 +168,26 @@ const layers = await Promise.all(
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  .frame__pending {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .frame__pending :global(svg) {
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
   }
 
   .frame__play {

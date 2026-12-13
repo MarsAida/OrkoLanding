@@ -307,7 +307,8 @@
     "tour1": "Orko'daki şablon listesi",
     "tour2": "Orko akış editöründe bir ajan akışı",
     "tour3": "Orko akış editöründe bir ajan akışı",
-    "tour4": "Bir müşteri sorusunu ve onaylanan yanıtı gösteren çizim",
-    "tour5": "Sesli asistan şablonunun ses dalgası görseli"
+    "tour4": "İnsan onayı adımının ekran kaydı, hazırlanıyor",
+    "tour5": "Sesli ve telefonla konuşma adımının ekran kaydı, hazırlanıyor",
+    "pending": "Ekran kaydı hazırlanıyor"
   }
 }

@@ -307,7 +307,8 @@
     "tour1": "The template list in Orko",
     "tour2": "An agent flow in the Orko flow editor",
     "tour3": "An agent flow in the Orko flow editor",
-    "tour4": "An illustration of a customer question and an approved reply",
-    "tour5": "The sound wave graphic from the Voice Agent template"
+    "tour4": "Screen recording of the human approval step, in preparation",
+    "tour5": "Screen recording of the voice and phone step, in preparation",
+    "pending": "Screen recording in preparation"
   }
 }

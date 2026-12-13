@@ -35,7 +35,13 @@ const dict = t(locale);
         </Button>
       </div>
       <div class="skeleton-frame">
-        <VideoFrame media={getMedia('hero', locale)} playLabel={dict.a11y.playVideo} eager />
+        <VideoFrame
+          media={getMedia('hero', locale)}
+          playLabel={dict.a11y.playVideo}
+          pendingLabel={dict.media.pending}
+          eager
+        />
+
       </div>
     </div>
   </section>

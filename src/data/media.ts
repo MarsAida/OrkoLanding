@@ -15,14 +15,15 @@ import { locales, t, type Locale } from '../i18n';
 
 import flow from '../assets/tour/flow.png';
 import template from '../assets/tour/template.png';
-import ecommerceQaHero from '../assets/tour/ecommerce-qa-hero.png';
-import voiceAgent from '../assets/tour/voice-agent-template-v2.png';
 
 export type MediaId = 'hero' | 'tour1' | 'tour2' | 'tour3' | 'tour4' | 'tour5';
 
 export interface MediaSource {
-  /** Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol. */
-  poster: ImageMetadata | string;
+  /**
+   * Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol.
+   * Yoksa çerçeve "ekran kaydı bekleniyor" yer tutucusunu gösterir.
+   */
+  poster?: ImageMetadata | string;
   /** İsteğe bağlı video; yollar public/ köküne göredir. */
   video?: { mp4: string; webm?: string };
 }
@@ -31,6 +32,9 @@ export interface Media extends MediaSource {
   id: MediaId;
   alt: string;
 }
+
+/** Uygun geçici görseli olmayan ortamlar için yer tutucu. */
+const pending: MediaSource = {};
 
 /** Tüm dillerde aynı kaynağı kullanır. */
 function same(source: MediaSource): Record<Locale, MediaSource> {
@@ -56,8 +60,8 @@ const sources: Record<MediaId, Record<Locale, MediaSource>> = {
   tour1: same({ poster: template }),
   tour2: same({ poster: flow }),
   tour3: same({ poster: flow }),
-  tour4: same({ poster: ecommerceQaHero }),
-  tour5: same({ poster: voiceAgent }),
+  tour4: same(pending),
+  tour5: same(pending),
 };
 
 export function getMedia(id: MediaId, locale: Locale): Media {
