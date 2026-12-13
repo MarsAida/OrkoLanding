@@ -23,6 +23,7 @@
   "ids": {
     "karaca": "karaca",
     "start": "getting-started",
+    "try": "try",
     "capabilities": "capabilities",
     "faq": "faq",
     "demo": "demo"
@@ -33,6 +34,7 @@
     "capabilities": "Capabilities",
     "faq": "FAQ",
     "login": "Log in",
+    "tryFree": "Try it free",
     "demo": "Book a demo"
   },
   "hero": {
@@ -40,7 +42,8 @@
     "title": "AI agents, proven in production.",
     "lead": "Build, test and run AI agents that chat, talk and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
     "primaryCta": "Book a demo",
-    "secondaryCta": "Try it free"
+    "secondaryCta": "Try it free",
+    "trialNote": "Free account, no credit card. Try your first assistant in minutes."
   },
   "proof": {
     "logoAlt": "Karaca",
@@ -118,22 +121,25 @@
   },
   "paths": {
     "title": "Start the way that suits you.",
-    "lead": "Try a ready-made template today, build your own flow, or tell us what you need.",
+    "lead": "Three separate paths. Pick one; you can always switch later.",
     "tablistLabel": "Ways to get started",
     "tabs": {
       "template": {
-        "number": "01",
         "name": "With a ready-made template",
+        "tag": "Fastest",
+        "audience": "For those who want to try today.",
         "summary": "Fill in a form, and it runs."
       },
       "flow": {
-        "number": "02",
         "name": "With your own flow",
+        "tag": "Full control",
+        "audience": "For teams that want to set the rules.",
         "summary": "You set the rules."
       },
       "custom": {
-        "number": "03",
         "name": "Built together with us",
+        "tag": "Made for you",
+        "audience": "For needs that don't fit a template.",
         "summary": "When the templates don't cover it."
       }
     },
@@ -192,7 +198,8 @@
           "body": "Restage photos with a written instruction, one at a time or in bulk."
         }
       },
-      "footnote": "If a template feels too narrow, turn the project into a free-form flow in one click."
+      "footnote": "If a template feels too narrow, turn the project into a free-form flow in one click.",
+      "tryLink": "Try this template"
     },
     "flow": {
       "listLabel": "Steps to build your own flow",
@@ -228,7 +235,29 @@
         }
       ],
       "cta": "Tell us your use case"
-    }
+    },
+    "orWord": "or"
+  },
+  "try": {
+    "title": "Try it yourself, no call needed.",
+    "body": "Opening an account is free, and we don't ask for a credit card. Trial credit is ready in your account; if it runs out, ask for more from inside the app.",
+    "cta": "Open a free account",
+    "stepsLabel": "Steps to start trying",
+    "steps": [
+      {
+        "title": "Open your account",
+        "body": "With your email, or your Google or Microsoft account."
+      },
+      {
+        "title": "Pick a template",
+        "body": "Write its instructions and add your own knowledge."
+      },
+      {
+        "title": "Talk to it",
+        "body": "Try it in the Playground, and put it on your site if you like it."
+      }
+    ],
+    "note": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us."
   },
   "channels": {
     "title": "Build once, run on every channel.",
@@ -380,6 +409,10 @@
         "answer": "Not for templates; filling in the form is enough. When you build your own flow, the drag-and-drop editor and Copilot make the work easier. If you prefer, our team handles the setup from start to finish."
       },
       {
+        "question": "What's included in a free account?",
+        "answer": "Templates, the flow editor, Copilot, the Playground, the Knowledge Base and the chat widget for your site are all available. We don't ask for a credit card; trial credit is ready in your account, and if it runs out you ask for more from inside the app. Advanced features such as custom code, background jobs and phone lines are switched on after a call with us."
+      },
+      {
         "question": "How soon can we go live?",
         "answer": "With a ready-made template you can start trying it the same day. For custom work, the scope sets the timeline; we plan it together in the first call."
       },
@@ -422,8 +455,12 @@
       "errorEmail": "This email address looks incomplete or mistyped. Example: name@yourcompany.com",
       "successTitle": "We've got your request.",
       "successBody": "Thank you. Our team will get back to you at the address you gave.",
-      "mailtoPrefix": "Rather skip the form? Write to us directly:",
-      "tryFree": "Rather try it right away? Start for free"
+      "mailtoPrefix": "Rather skip the form? Write to us directly:"
+    },
+    "trial": {
+      "title": "Or try it yourself.",
+      "body": "Free account, no credit card. Talk to your first assistant in minutes.",
+      "cta": "Open a free account"
     }
   },
   "footer": {

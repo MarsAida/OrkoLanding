@@ -1,9 +1,10 @@
 ---
 /*
- * Solda dikey sekme listesi, sağda tek bir VideoFrame. Seçili sekmenin açıklaması (ve varsa
- * adımları) açılır, çerçeve o sekmenin ortamını gösterir. Kendi kendine dönmez; kullanıcı seçer.
- * Mobilde sekmeler yatay kaydırılan etiketlere dönüşür, açıklama çerçevenin altına geçer.
+ * Solda dikey sekme listesi ve altında seçili sekmenin paneli (açıklama, varsa adımlar ve
+ * bağlantı); sağda tek bir VideoFrame. Seçim çerçevedeki ortamı da değiştirir. Kendi kendine
+ * dönmez; kullanıcı seçer. Mobilde sıra: sekmeler (yatay haplar), çerçeve, panel, alt içerik.
  */
+import Icon from './Icon.astro';
 import VideoFrame from './VideoFrame.astro';
 import { getMedia, type MediaId } from '../data/media';
 import { t, type Locale } from '../i18n';
@@ -13,6 +14,7 @@ export interface MediaTabItem {
   title: string;
   body: string;
   steps?: string[];
+  link?: { href: string; label: string };
 }
 
 interface Props {
@@ -40,41 +42,60 @@ const media = items.map((item) => getMedia(item.id, locale));
           class="mtabs__tab"
           id={`${prefix}-tab-${item.id}`}
           aria-selected={index === 0 ? 'true' : 'false'}
-          aria-controls={`${prefix}-panel`}
-          aria-labelledby={`${prefix}-tab-${item.id}-title`}
+          aria-controls={`${prefix}-panel-${item.id}`}
           tabindex={index === 0 ? 0 : -1}
           data-item={item.id}
         >
-          <span class="mtabs__title" id={`${prefix}-tab-${item.id}-title`}>
-            {numbered && <span class="mtabs__num">{index + 1}</span>}
-            {item.title}
-          </span>
-          <span class="mtabs__detail" data-detail={item.id} hidden={index !== 0}>
-            <span class="mtabs__body">{item.body}</span>
-            {item.steps && (
-              <span class="mtabs__steps">
-                {item.steps.map((step, i) => (
-                  <span class="mtabs__step">
-                    <span class="mtabs__step-num" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span>{step}</span>
-                  </span>
-                ))}
-              </span>
-            )}
-          </span>
+          {numbered && <span class="mtabs__num">{index + 1}</span>}
+          <span>{item.title}</span>
         </button>
       ))
     }
   </div>
 
-  <div class="mtabs__panel" id={`${prefix}-panel`} role="tabpanel" aria-labelledby={`${prefix}-tab-${items[0].id}`}>
+  <div class="mtabs__frame">
     <VideoFrame
       media={media}
       playLabel={dict.a11y.playVideo}
       sizes="(min-width: 1368px) 760px, (min-width: 900px) 58vw, 100vw"
     />
+  </div>
+
+  <div class="mtabs__details">
+    {
+      items.map((item, index) => (
+        <div
+          class="mtabs__panel"
+          id={`${prefix}-panel-${item.id}`}
+          role="tabpanel"
+          aria-labelledby={`${prefix}-tab-${item.id}`}
+          hidden={index !== 0}
+          tabindex={item.link ? undefined : 0}
+          data-panel={item.id}
+        >
+          <p class="mtabs__body">{item.body}</p>
+          {item.steps && (
+            <ol class="mtabs__steps" role="list">
+              {item.steps.map((step, i) => (
+                <li>
+                  <span class="mtabs__step-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          {item.link && (
+            <a class="mtabs__link" href={item.link.href} target="_blank" rel="noopener">
+              {item.link.label}
+              <Icon name="arrow-right" size={16} />
+              <span class="visually-hidden"> ({dict.a11y.opensInNewTab})</span>
+            </a>
+          )}
+        </div>
+      ))
+    }
   </div>
 
   {
@@ -94,20 +115,28 @@ const media = items.map((item) => getMedia(item.id, locale));
     );
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--panel-w);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
-      'list panel'
-      'below panel';
+      'list frame'
+      'details frame'
+      'below frame';
     column-gap: calc(2 * var(--gutter));
     align-items: start;
   }
 
   .mtabs__list {
     grid-area: list;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
   }
 
-  .mtabs__panel {
-    grid-area: panel;
+  .mtabs__frame {
+    grid-area: frame;
+  }
+
+  .mtabs__details {
+    grid-area: details;
   }
 
   .mtabs__below {
@@ -115,22 +144,20 @@ const media = items.map((item) => getMedia(item.id, locale));
     margin-top: 32px;
   }
 
-  .mtabs__list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
-
   .mtabs__tab {
-    display: grid;
-    gap: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
     width: 100%;
-    padding: 16px 18px 16px 15px;
+    padding: 14px 18px 14px 15px;
     border: 0;
     border-left: 3px solid transparent;
     border-bottom: 1px solid var(--line);
     background: transparent;
     color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
     text-align: left;
     transition: background-color 160ms var(--ease-out);
   }
@@ -148,43 +175,42 @@ const media = items.map((item) => getMedia(item.id, locale));
     outline-offset: -3px;
   }
 
-  .mtabs__title {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
   .mtabs__num {
     font-size: var(--fs-small);
     color: var(--ink-2);
     font-variant-numeric: tabular-nums;
   }
 
-  .mtabs__detail {
+  .mtabs__panel {
     display: grid;
     gap: 12px;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--ink-2);
+    justify-items: start;
+    padding: 20px 0 0;
   }
 
-  .mtabs__detail[hidden] {
+  .mtabs__panel[hidden] {
     display: none;
+  }
+
+  .mtabs__panel:focus-visible {
+    outline-offset: 4px;
+  }
+
+  .mtabs__body {
+    color: var(--ink-2);
   }
 
   .mtabs__steps {
     display: grid;
-    gap: 6px;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
   }
 
-  .mtabs__step {
+  .mtabs__steps li {
     display: flex;
     gap: 10px;
     align-items: baseline;
-    color: var(--ink);
   }
 
   .mtabs__step-num {
@@ -200,13 +226,35 @@ const media = items.map((item) => getMedia(item.id, locale));
     transform: translateY(-1px);
   }
 
+  .mtabs__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .mtabs__link :global(svg) {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .mtabs__link:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
   @media (max-width: 899px) {
     .mtabs {
-      display: block;
-    }
-
-    .mtabs__below {
-      margin-top: 36px;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas:
+        'list'
+        'frame'
+        'details'
+        'below';
     }
 
     .mtabs__list {
@@ -225,13 +273,13 @@ const media = items.map((item) => getMedia(item.id, locale));
 
     .mtabs__tab {
       flex: none;
-      display: flex;
       width: auto;
       min-height: 44px;
       padding: 10px 16px;
       border: 1px solid var(--line);
       border-radius: var(--radius-pill);
       background: var(--paper);
+      font-size: 0.9375rem;
       white-space: nowrap;
     }
 
@@ -245,17 +293,12 @@ const media = items.map((item) => getMedia(item.id, locale));
       color: var(--mint);
     }
 
-    .mtabs__title {
-      font-size: 0.9375rem;
-    }
-
-    /* Mobilde açıklama sekmenin içinde değil, çerçevenin altında gösterilir. */
-    .mtabs__tab .mtabs__detail {
-      display: none;
-    }
-
-    .mtabs__panel {
+    .mtabs__frame {
       margin-top: 20px;
+    }
+
+    .mtabs__below {
+      margin-top: 36px;
     }
   }
 </style>
@@ -263,13 +306,8 @@ const media = items.map((item) => getMedia(item.id, locale));
 <script>
   document.querySelectorAll<HTMLElement>('[data-mediatabs]').forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]'));
-    const panel = root.querySelector<HTMLElement>(':scope > [role="tabpanel"]')!;
-    const frame = panel.querySelector<HTMLElement>('[data-videoframe]');
-
-    // Mobil için açıklamanın bir kopyasını çerçevenin altına koy.
-    const mobileDetail = document.createElement('div');
-    mobileDetail.className = 'mtabs__mobile';
-    panel.appendChild(mobileDetail);
+    const panels = Array.from(root.querySelectorAll<HTMLElement>(':scope > .mtabs__details > [role="tabpanel"]'));
+    const frame = root.querySelector<HTMLElement>(':scope > .mtabs__frame [data-videoframe]');
 
     const select = (tab: HTMLButtonElement, focus: boolean) => {
       const id = tab.dataset.item!;
@@ -277,12 +315,10 @@ const media = items.map((item) => getMedia(item.id, locale));
         const selected = other === tab;
         other.setAttribute('aria-selected', String(selected));
         other.tabIndex = selected ? 0 : -1;
-        const detail = other.querySelector<HTMLElement>('[data-detail]');
-        if (detail) detail.hidden = !selected;
       });
-      const detail = tab.querySelector<HTMLElement>('[data-detail]');
-      mobileDetail.innerHTML = detail ? detail.innerHTML : '';
-      panel.setAttribute('aria-labelledby', tab.id);
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== id;
+      });
       frame?.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id } }));
       if (focus) tab.focus();
     };
@@ -301,47 +337,5 @@ const media = items.map((item) => getMedia(item.id, locale));
         select(tabs[next], true);
       });
     });
-
-    const initial = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
-    const detail = initial.querySelector<HTMLElement>('[data-detail]');
-    mobileDetail.innerHTML = detail ? detail.innerHTML : '';
   });
 </script>
-
-<style is:global>
-  .mtabs__mobile {
-    display: none;
-  }
-
-  @media (max-width: 899px) {
-    .mtabs__mobile {
-      display: grid;
-      gap: 12px;
-      margin-top: 16px;
-      color: var(--ink-2);
-    }
-
-    .mtabs__mobile .mtabs__steps {
-      display: grid;
-      gap: 6px;
-    }
-
-    .mtabs__mobile .mtabs__step {
-      display: flex;
-      gap: 10px;
-      color: var(--ink);
-    }
-
-    .mtabs__mobile .mtabs__step-num {
-      flex: none;
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border: 1px solid var(--ink);
-      border-radius: 50%;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-  }
-</style>

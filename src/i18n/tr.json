@@ -23,6 +23,7 @@
   "ids": {
     "karaca": "karaca",
     "start": "baslangic",
+    "try": "deneyin",
     "capabilities": "yetenekler",
     "faq": "sss",
     "demo": "demo"
@@ -33,6 +34,7 @@
     "capabilities": "Yetenekler",
     "faq": "SSS",
     "login": "Giriş yap",
+    "tryFree": "Ücretsiz deneyin",
     "demo": "Demo isteyin"
   },
   "hero": {
@@ -40,7 +42,8 @@
     "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
     "lead": "Müşterilerinizle yazışan, konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
     "primaryCta": "Demo isteyin",
-    "secondaryCta": "Ücretsiz deneyin"
+    "secondaryCta": "Ücretsiz deneyin",
+    "trialNote": "Ücretsiz hesap, kredi kartı yok. İlk asistanınızı dakikalar içinde deneyin."
   },
   "proof": {
     "logoAlt": "Karaca",
@@ -118,22 +121,25 @@
   },
   "paths": {
     "title": "Size uyan yoldan başlayın.",
-    "lead": "Hazır bir şablonla bugün deneyin, kendi akışınızı kurun ya da ihtiyacınızı bize anlatın.",
+    "lead": "Üç ayrı yol var; birini seçin. Sonradan değiştirmek her zaman mümkün.",
     "tablistLabel": "Başlama yolları",
     "tabs": {
       "template": {
-        "number": "01",
         "name": "Hazır şablonla",
+        "tag": "En hızlısı",
+        "audience": "Bugün denemek isteyenler için.",
         "summary": "Formu doldurun, çalışsın."
       },
       "flow": {
-        "number": "02",
         "name": "Kendi akışınızla",
+        "tag": "Tam kontrol",
+        "audience": "Kuralları kendi koymak isteyen ekipler için.",
         "summary": "Kuralları siz koyun."
       },
       "custom": {
-        "number": "03",
         "name": "Birlikte geliştirelim",
+        "tag": "Size özel",
+        "audience": "İhtiyacı şablonlara sığmayanlar için.",
         "summary": "İhtiyacınız şablonlarda yoksa."
       }
     },
@@ -192,7 +198,8 @@
           "body": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu."
         }
       },
-      "footnote": "Şablon dar gelirse projeyi tek tıkla serbest akışa çevirirsiniz."
+      "footnote": "Şablon dar gelirse projeyi tek tıkla serbest akışa çevirirsiniz.",
+      "tryLink": "Bu şablonu deneyin"
     },
     "flow": {
       "listLabel": "Kendi akışınızı kurma adımları",
@@ -228,7 +235,29 @@
         }
       ],
       "cta": "Senaryonuzu anlatın"
-    }
+    },
+    "orWord": "ya da"
+  },
+  "try": {
+    "title": "Görüşme beklemeden kendiniz deneyin.",
+    "body": "Hesap açmak ücretsiz, kredi kartı istemiyoruz. Deneme krediniz hesabınızda hazır gelir; yetmezse uygulamanın içinden daha fazlasını isteyin.",
+    "cta": "Ücretsiz hesap açın",
+    "stepsLabel": "Denemeye başlama adımları",
+    "steps": [
+      {
+        "title": "Hesabınızı açın",
+        "body": "E-postanızla ya da Google, Microsoft hesabınızla."
+      },
+      {
+        "title": "Bir şablon seçin",
+        "body": "Talimatını yazın, kendi bilginizi ekleyin."
+      },
+      {
+        "title": "Konuşun",
+        "body": "Playground'da deneyin, beğenirseniz sitenize koyun."
+      }
+    ],
+    "note": "Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi birkaç gelişmiş özellik görüşme sonrasında açılır."
   },
   "channels": {
     "title": "Bir kez kurun, her kanalda çalışsın.",
@@ -380,6 +409,10 @@
         "answer": "Şablonlarda gerekmez; formu doldurmanız yeterli. Kendi akışınızı kurarken sürükle-bırak editör ve Copilot işi kolaylaştırır. İsterseniz kurulumu baştan sona bizim ekibimiz yapar."
       },
       {
+        "question": "Ücretsiz hesapta neler var?",
+        "answer": "Şablonlar, akış editörü, Copilot, Playground, bilgi bankası ve sitenize koyacağınız sohbet penceresi açık. Kredi kartı istemiyoruz; deneme krediniz hesabınızda hazır gelir, yetmezse uygulamanın içinden daha fazlasını istersiniz. Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi gelişmiş özellikler görüşme sonrasında açılır."
+      },
+      {
         "question": "Ne kadar sürede yayına çıkarız?",
         "answer": "Hazır şablonla aynı gün denemeye başlarsınız. Size özel geliştirmelerde süreyi işin kapsamı belirler; ilk görüşmede birlikte planlarız."
       },
@@ -422,8 +455,12 @@
       "errorEmail": "E-posta adresi eksik ya da hatalı görünüyor. Örnek: ad@sirketiniz.com",
       "successTitle": "Talebinizi aldık.",
       "successBody": "Teşekkürler. Ekibimiz yazdığınız adrese dönüş yapacak.",
-      "mailtoPrefix": "Formla uğraşmak istemiyorsanız doğrudan yazın:",
-      "tryFree": "Beklemeden denemek ister misiniz? Ücretsiz başlayın"
+      "mailtoPrefix": "Formla uğraşmak istemiyorsanız doğrudan yazın:"
+    },
+    "trial": {
+      "title": "Ya da kendiniz deneyin.",
+      "body": "Ücretsiz hesap, kredi kartı yok. Dakikalar içinde ilk asistanınızla konuşun.",
+      "cta": "Ücretsiz hesap açın"
     }
   },
   "footer": {

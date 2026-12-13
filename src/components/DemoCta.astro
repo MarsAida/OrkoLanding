@@ -18,6 +18,13 @@ const form = dict.demo.form;
     <div class="demo__text" data-reveal>
       <h2 class="h2" id="demo-title">{dict.demo.title}</h2>
       <p class="lead">{dict.demo.body}</p>
+      <div class="demo__trial">
+        <h3 class="h3">{dict.demo.trial.title}</h3>
+        <p>{dict.demo.trial.body}</p>
+        <Button href={links.app} variant="secondary" external newTabLabel={dict.a11y.opensInNewTab}>
+          {dict.demo.trial.cta}
+        </Button>
+      </div>
       <dl class="demo__contact">
         <div>
           <dt class="small">{dict.demo.emailLabel}</dt>
@@ -102,9 +109,6 @@ const form = dict.demo.form;
       </p>
     </div>
 
-    <div class="demo__try" data-reveal>
-      <Button href={links.app} variant="link" external newTabLabel={dict.a11y.opensInNewTab}>{form.tryFree}</Button>
-    </div>
   </div>
 </section>
 
@@ -121,6 +125,19 @@ const form = dict.demo.form;
     grid-column: span 5;
     display: grid;
     gap: 24px;
+  }
+
+  .demo__trial {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    padding: 24px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--radius-media);
+  }
+
+  .demo__trial :global(.btn) {
+    margin-top: 6px;
   }
 
   .demo__contact {
@@ -296,20 +313,10 @@ const form = dict.demo.form;
     overflow-wrap: anywhere;
   }
 
-  .demo__try {
-    grid-column: 7 / span 6;
-    margin-top: -16px;
-  }
-
   @media (max-width: 1023px) {
     .demo__text,
-    .demo__panel,
-    .demo__try {
+    .demo__panel {
       grid-column: 1 / -1;
-    }
-
-    .demo__try {
-      margin-top: -8px;
     }
   }
 </style>

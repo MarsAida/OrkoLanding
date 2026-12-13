@@ -25,6 +25,7 @@ const dict = t(locale);
           {dict.hero.secondaryCta}
         </Button>
       </div>
+      <p class="hero__note">{dict.hero.trialNote}</p>
     </div>
     <div class="hero__frame">
       <VideoFrame
@@ -62,6 +63,13 @@ const dict = t(locale);
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 32px;
+  }
+
+  .hero__note {
+    margin-top: 14px;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: rgba(11, 43, 38, 0.8);
   }
 
   .hero__frame {

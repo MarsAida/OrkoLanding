@@ -2,8 +2,10 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Button from './Button.astro';
+import Icon, { type IconName } from './Icon.astro';
 import MediaTabs, { type MediaTabItem } from './MediaTabs.astro';
 import type { MediaId } from '../data/media';
+import { templateTryLinks } from '../data/links';
 import { t, type Locale } from '../i18n';
 
 import voiceAgent from '../assets/templates/voice-agent-template-v2.png';
@@ -22,9 +24,16 @@ const p = dict.paths;
 
 type PathId = keyof typeof p.tabs;
 const pathIds = Object.keys(p.tabs) as PathId[];
+const pathIcons: Record<PathId, IconName> = { template: 'layout-template', flow: 'workflow', custom: 'handshake' };
 
 const templateItems: MediaTabItem[] = (Object.entries(p.template.items) as [MediaId, (typeof p.template.items)['tplSurvey']][]).map(
-  ([id, item]) => ({ id, title: item.name, body: item.sentence, steps: item.steps }),
+  ([id, item]) => ({
+    id,
+    title: item.name,
+    body: item.sentence,
+    steps: item.steps,
+    link: { href: templateTryLinks[id as keyof typeof templateTryLinks], label: p.template.tryLink },
+  }),
 );
 const flowItems: MediaTabItem[] = (Object.entries(p.flow.steps) as [MediaId, (typeof p.flow.steps)['flowBuild']][]).map(
   ([id, step]) => ({ id, title: step.title, body: step.body }),
@@ -45,25 +54,33 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     <div class="paths__tabs" role="tablist" aria-label={p.tablistLabel} data-reveal>
       {
         pathIds.map((id, index) => (
-          <button
-            type="button"
-            role="tab"
-            class="paths__tab"
-            id={`path-tab-${id}`}
-            aria-selected={index === 0 ? 'true' : 'false'}
-            aria-controls={`path-panel-${id}`}
-            tabindex={index === 0 ? 0 : -1}
-          >
-            <span class="paths__num">{p.tabs[id].number}</span>
-            <span class="paths__name">{p.tabs[id].name}</span>
-            <span class="paths__summary">{p.tabs[id].summary}</span>
-          </button>
+          <>
+            {index > 0 && (
+              <span class="paths__or" aria-hidden="true">
+                {p.orWord}
+              </span>
+            )}
+            <button
+              type="button"
+              role="tab"
+              class="paths__tab"
+              id={`path-tab-${id}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`path-panel-${id}`}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <Icon name={pathIcons[id]} size={22} class="paths__icon" />
+              <span class="paths__name">{p.tabs[id].name}</span>
+              <span class="paths__audience">{p.tabs[id].audience}</span>
+              <span class="paths__tag">{p.tabs[id].tag}</span>
+            </button>
+          </>
         ))
       }
     </div>
 
     <div class="paths__panel" id="path-panel-template" role="tabpanel" aria-labelledby="path-tab-template" tabindex="0">
-      <p class="paths__intro">{p.template.text}</p>
+      <p class="paths__intro"><strong>{p.tabs.template.summary}</strong> {p.template.text}</p>
       <MediaTabs locale={locale} prefix="tpl" label={p.template.listLabel} items={templateItems}>
         <div slot="below">
           <h3 class="paths__others-title small">{p.template.othersTitle}</h3>
@@ -86,12 +103,13 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     </div>
 
     <div class="paths__panel" id="path-panel-flow" role="tabpanel" aria-labelledby="path-tab-flow" tabindex="0" hidden>
+      <p class="paths__intro"><strong>{p.tabs.flow.summary}</strong></p>
       <MediaTabs locale={locale} prefix="flow" label={p.flow.listLabel} items={flowItems} numbered />
     </div>
 
     <div class="paths__panel" id="path-panel-custom" role="tabpanel" aria-labelledby="path-tab-custom" tabindex="0" hidden>
       <div class="custom">
-        <p class="custom__text lead">{p.custom.text}</p>
+        <p class="custom__text lead"><strong>{p.tabs.custom.summary}</strong> {p.custom.text}</p>
         <div class="custom__side">
           <ul class="custom__list" role="list">
             {
@@ -126,20 +144,27 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     grid-column: 8 / span 5;
   }
 
+  /* Üç yol birbirinin alternatifi: numarasız seçenek kartları, aralarında "ya da". */
   .paths__tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter);
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr);
+    align-items: stretch;
     margin-top: 40px;
   }
 
+  .paths__or {
+    align-self: center;
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+
   .paths__tab {
+    position: relative;
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 12px;
-    row-gap: 2px;
-    align-items: baseline;
-    padding: 16px 20px;
+    gap: 4px;
+    align-content: start;
+    padding: 20px 22px;
     border: 1px solid var(--line);
     border-radius: var(--radius-media);
     background: var(--paper);
@@ -154,37 +179,62 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     border-color: var(--ink);
   }
 
+  .paths__tab :global(.paths__icon) {
+    margin-bottom: 8px;
+  }
+
+  .paths__name {
+    padding-right: 96px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .paths__audience {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+  }
+
+  .paths__tag {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--mint-soft);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
   .paths__tab[aria-selected='true'] {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
   }
 
-  .paths__num {
-    grid-row: span 2;
-    font-size: var(--fs-small);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-2);
+  .paths__tab[aria-selected='true'] .paths__audience {
+    color: var(--on-ink-2);
   }
 
-  .paths__tab[aria-selected='true'] .paths__num {
+  .paths__tab[aria-selected='true'] .paths__tag {
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .paths__tab[aria-selected='true'] :global(.paths__icon) {
     color: var(--mint);
   }
 
-  .paths__name {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .paths__summary {
-    font-size: 0.9375rem;
-    color: var(--ink-2);
-  }
-
-  .paths__tab[aria-selected='true'] .paths__summary {
-    color: var(--on-ink-2);
+  /* Seçili kartın altında panele bakan üçgen: seçimin aşağıyı değiştirdiğini gösterir. */
+  .paths__tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    margin-left: -8px;
+    border-top: 8px solid var(--ink);
+    border-inline: 8px solid transparent;
   }
 
   .paths__tab[aria-selected='true']:focus-visible {
@@ -192,7 +242,7 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
   }
 
   .paths__panel {
-    margin-top: 32px;
+    margin-top: 36px;
   }
 
   .paths__panel[hidden] {
@@ -286,34 +336,20 @@ const others = Object.entries(p.template.others) as [OtherId, { name: string; bo
     }
 
     .paths__tabs {
-      display: flex;
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
-      margin-inline: calc(-1 * var(--edge));
-      padding: 0 var(--edge) 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
 
-    .paths__tabs::-webkit-scrollbar {
+    .paths__or {
       display: none;
     }
 
     .paths__tab {
-      flex: none;
-      display: flex;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
+      padding: 16px 18px;
     }
 
-    .paths__summary {
+    .paths__tab[aria-selected='true']::after {
       display: none;
-    }
-
-    .paths__name {
-      font-size: 0.9375rem;
     }
   }
 
