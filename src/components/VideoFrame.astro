@@ -173,18 +173,6 @@ const layers = await Promise.all(
     overflow: hidden;
   }
 
-  /* Durağan görsel seçiliyken çok yavaş yakınlaşma; videoda uygulanmaz. */
-  :global(.motion) .frame__layer[data-active] img.frame__media {
-    transform-origin: var(--focus, 50% 50%);
-    animation: frame-zoom 7s linear forwards;
-  }
-
-  @keyframes frame-zoom {
-    to {
-      transform: scale(1.04);
-    }
-  }
-
   .frame__layer--contain {
     display: grid;
     place-items: center;

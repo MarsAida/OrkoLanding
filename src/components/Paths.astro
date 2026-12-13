@@ -30,7 +30,7 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     <ul class="cols" role="list" data-reveal-stagger>
       {
         columns.map(([id, col]) => (
-          <li class:list={['col', id === 'custom' && 'col--ink surface-ink']}>
+          <li class:list={['col', id === 'custom' && 'col--soft']}>
             <h3 class="col__name">
               <Icon name={icons[id]} size={22} class="col__icon" />
               <span>{col.name}</span>
@@ -56,7 +56,7 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
                 </Button>
               )}
               {id === 'custom' && (
-                <Button href={`#${dict.ids.demo}`} variant="accent">
+                <Button href={`#${dict.ids.demo}`}>
                   {col.cta}
                 </Button>
               )}
@@ -103,9 +103,10 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     background: var(--paper);
   }
 
-  .col--ink {
-    border-color: var(--ink);
-    background: var(--ink);
+  /* Üçüncü yol yalnızca zemin tonuyla ayrışır; vurgusu diğer ikisinden fazla değildir. */
+  .col--soft {
+    border-color: transparent;
+    background: var(--mint-soft);
   }
 
   .col :global(.col__icon) {
@@ -113,10 +114,6 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     /* 24px satır yüksekliğinin (1,15 × 24px ≈ 27,6px) ortasına */
     margin-top: 3px;
     color: var(--ink);
-  }
-
-  .col--ink :global(.col__icon) {
-    color: var(--mint);
   }
 
   /* İkon adın solunda, ilk satıra hizalı; ad uzunsa ikinci satıra iner. */
@@ -139,11 +136,6 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     color: var(--ink-2);
   }
 
-  .col--ink .col__audience {
-    border-color: var(--line-on-ink);
-    color: var(--on-ink-2);
-  }
-
   .col__points {
     display: grid;
     gap: 14px;
@@ -161,10 +153,6 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
   .col__points :global(.col__check) {
     margin-top: 4px;
     color: var(--mint-strong);
-  }
-
-  .col--ink .col__points :global(.col__check) {
-    color: var(--mint);
   }
 
   /* Düğmeler alta hizalı: sütunlar eşit yükseklikte. */
@@ -185,10 +173,6 @@ const icons: Record<PathId, IconName> = { template: 'layout-template', flow: 'wo
     line-height: 1.4;
     color: var(--ink-2);
     text-align: center;
-  }
-
-  .col--ink .col__note {
-    color: var(--on-ink-2);
   }
 
   .paths__footnote {

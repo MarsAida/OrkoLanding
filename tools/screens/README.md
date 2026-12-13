@@ -44,3 +44,5 @@ Gerçek Orko arayüzünden, kullanıcının açık oturumu üzerinden görüntü
 ## Kapanan işler
 - Karaca paneli: masaüstünde telefon ekranları ve kod kartları Aida görseliyle aynı ağırlıkta (`Karaca.astro`, `docs/plan-sapmalari.md` S5).
 - Vitrin altı öğeyle 1440, 1180, 768 ve 390px'de denetlendi; taşma yok (S6).
+- Görüntülerde model adı görünmez: "Gemini Balanced" → "Balanced" gibi maskelenir (kullanıcı kararı: hangi modelin kullanıldığı gösterilmeyecek). Yeni çekimlerde maske listesine ekle.
+- Geliştirme sunucusu aynı adlı görseli bellekten eski haliyle vermeye devam edebiliyor. Bir görseli değiştirdiysen ve sitede eskisi görünüyorsa dosya adına sonek ekle (ör. `hero-b.png`) ve `media.ts`'teki import'u güncelle ya da sunucuyu yeniden başlat.

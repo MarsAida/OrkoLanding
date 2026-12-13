@@ -1,10 +1,8 @@
 ---
 /*
- * Ürün vitrini (ayrı bölüm, mist zemin): yatay seçici (öğe sayısı i18n'den gelir) ve altında tam ızgara genişliğinde
- * tek çerçeve; altında solda cümle, sağda "Bu şablonu deneyin →" ve duraklat/oynat.
- * Seçili öğenin çizgisi 7 sn'de dolar, dolunca sıradakine geçer. Bölüm görünmüyorken, fare
- * çerçevenin üstündeyken ya da klavye odağı seçicideyken durur. Kullanıcı bir öğe seçerse otomatik
- * geçiş kapanır; duraklat/oynat düğmesi (WCAG 2.2.2) yeniden başlatabilir. Hareket kapalıysa hiç başlamaz.
+ * Ürün vitrini (ayrı bölüm, mist zemin). ≥1024px: solda dikey seçici ve seçili öğenin cümlesi/bağlantısı,
+ * sağda çerçeve; hepsi tek ekrana sığar. Daha dar: yatay seçici, altında çerçeve ve cümle.
+ * Otomatik geçiş yok; kullanıcı sekmeye tıklar ya da ok tuşlarını kullanır.
  */
 import Icon from './Icon.astro';
 import VideoFrame from './VideoFrame.astro';
@@ -29,6 +27,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
   <div class="container">
     <h2 class="h2" id="show-title" data-reveal>{s.title}</h2>
 
+    <div class="show__layout">
     <div class="show__tabs" role="tablist" aria-labelledby="show-title" style={`--show-count:${items.length}`} data-reveal>
       {
         items.map(([id, item], index) => (
@@ -56,7 +55,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
         <VideoFrame
           media={items.map(([id]) => getMedia(id, locale))}
           playLabel={dict.a11y.playVideo}
-          sizes="(min-width: 1368px) 1240px, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
+          sizes="(min-width: 1368px) 810px, (min-width: 1024px) 62vw, calc(100vw - 2 * clamp(20px, 5vw, 64px))"
         />
       </div>
       <div class="show__foot">
@@ -76,58 +75,13 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
             ))
           }
         </div>
-        <button
-          type="button"
-          class="show__toggle"
-          data-show-toggle
-          data-label-pause={s.pause}
-          data-label-play={s.play}
-        >
-          <span class="show__toggle-pause"><Icon name="pause" size={18} /></span>
-          <span class="show__toggle-play"><Icon name="play" size={18} /></span>
-          <span class="visually-hidden" data-show-toggle-label>{s.pause}</span>
-        </button>
       </div>
+    </div>
     </div>
   </div>
 </section>
 
 <style>
-  .show__toggle {
-    display: none;
-    place-items: center;
-    flex: none;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--ink);
-    transition: border-color var(--dur-1) var(--ease);
-  }
-
-  .show__toggle:hover {
-    border-color: var(--ink);
-  }
-
-  :global(.motion) .show__toggle {
-    display: grid;
-  }
-
-  .show__toggle-play,
-  .show.is-stopped .show__toggle-pause {
-    display: none;
-  }
-
-  .show.is-stopped .show__toggle-play {
-    display: block;
-  }
-
-  .show__toggle-play :global(svg) {
-    margin-left: 2px;
-  }
-
   /* ---- Seçici ---- */
 
   .show__tabs {
@@ -175,22 +129,6 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
   .show__tab[aria-selected='true'] .show__fill {
     transform: none;
     background: var(--ink);
-  }
-
-  /* Otomatik geçişte çizgi 7 sn'de dolar; dolunca betik sıradaki öğeye geçer. */
-  .show.is-auto .show__tab[aria-selected='true'] .show__fill {
-    background: var(--mint-strong);
-    animation: show-fill 7s linear forwards;
-  }
-
-  .show.is-auto.is-paused .show__tab[aria-selected='true'] .show__fill {
-    animation-play-state: paused;
-  }
-
-  @keyframes show-fill {
-    from {
-      transform: scaleX(0);
-    }
   }
 
   /* ---- Panel ---- */
@@ -253,6 +191,60 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     transform: translateX(4px);
   }
 
+  /* ---- Geniş ekran: solda dikey seçici ve açıklama, sağda çerçeve. Hepsi tek ekrana sığar. ---- */
+  @media (min-width: 1024px) {
+    .show__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        'tabs frame'
+        'foot frame';
+      column-gap: clamp(32px, 4vw, 56px);
+      margin-top: 32px;
+    }
+
+    .show__tabs {
+      grid-area: tabs;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .show__tab {
+      gap: 0;
+      padding: 14px 0 0;
+      font-size: 1.125rem;
+    }
+
+    .show__bar {
+      margin-top: 14px;
+    }
+
+    .show__panel {
+      display: contents;
+    }
+
+    .show__frame {
+      grid-area: frame;
+    }
+
+    .show__foot {
+      grid-area: foot;
+      align-items: flex-start;
+      align-self: start;
+      margin-top: 24px;
+    }
+
+    .show__caption {
+      display: grid;
+      justify-content: start;
+      gap: 12px;
+      font-size: 1rem;
+    }
+  }
+
   @media (max-width: 899px) {
 
     /* Mobilde seçici yatay kaydırılır ve kenar boşluğuna taşar. */
@@ -278,31 +270,12 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
 </style>
 
 <script>
-  import { motionOn } from '../scripts/motion';
-
   document.querySelectorAll<HTMLElement>('[data-showcase]').forEach((root) => {
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panel = root.querySelector<HTMLElement>('[role="tabpanel"]')!;
     const captions = Array.from(root.querySelectorAll<HTMLElement>('[data-caption]'));
     const frame = root.querySelector<HTMLElement>('[data-videoframe]');
-    const frameBox = root.querySelector<HTMLElement>('[data-show-frame]')!;
     const tablist = root.querySelector<HTMLElement>('[role="tablist"]')!;
-    const toggle = root.querySelector<HTMLButtonElement>('[data-show-toggle]')!;
-    const toggleLabel = root.querySelector<HTMLElement>('[data-show-toggle-label]')!;
-
-    let auto = motionOn;
-    let userPaused = false;
-    let inView = false;
-    let hover = false;
-    let focus = false;
-
-    const sync = () => {
-      root.classList.toggle('is-auto', auto);
-      root.classList.toggle('is-paused', userPaused || !inView || hover || focus);
-      const stopped = !auto || userPaused;
-      root.classList.toggle('is-stopped', stopped);
-      toggleLabel.textContent = (stopped ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '';
-    };
 
     const select = (tab: HTMLButtonElement, moveFocus: boolean) => {
       const id = tab.dataset.item!;
@@ -320,51 +293,19 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
       }
     };
 
-    const userSelect = (tab: HTMLButtonElement, moveFocus: boolean) => {
-      auto = false;
-      sync();
-      select(tab, moveFocus);
-    };
-
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => userSelect(tab, false));
+      tab.addEventListener('click', () => select(tab, false));
       tab.addEventListener('keydown', (event) => {
         const last = tabs.length - 1;
         let next: number | null = null;
-        if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
-        if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index === last ? 0 : index + 1;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index === 0 ? last : index - 1;
         if (event.key === 'Home') next = 0;
         if (event.key === 'End') next = last;
         if (next === null) return;
         event.preventDefault();
-        userSelect(tabs[next], true);
-      });
-      tab.querySelector('.show__fill')?.addEventListener('animationend', () => {
-        if (!auto) return;
-        select(tabs[index === tabs.length - 1 ? 0 : index + 1], false);
+        select(tabs[next], true);
       });
     });
-
-    toggle.addEventListener('click', () => {
-      if (auto && !userPaused) {
-        userPaused = true;
-      } else {
-        auto = true;
-        userPaused = false;
-      }
-      sync();
-    });
-
-    frameBox.addEventListener('pointerenter', () => ((hover = true), sync()));
-    frameBox.addEventListener('pointerleave', () => ((hover = false), sync()));
-    tablist.addEventListener('focusin', () => ((focus = true), sync()));
-    tablist.addEventListener('focusout', () => ((focus = false), sync()));
-
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      sync();
-    }).observe(root);
-
-    sync();
   });
 </script>

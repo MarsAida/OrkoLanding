@@ -9,7 +9,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+  /* Kaydırınca gezinme 64px'e iner; bölüm başı tam altına gelsin, önceki bölümden pay kalmasın. */
+  scroll-padding-top: 64px;
   scrollbar-color: var(--ink-2) var(--mist);
   accent-color: var(--ink);
 }

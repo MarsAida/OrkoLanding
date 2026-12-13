@@ -90,33 +90,27 @@
     "uses": [
       {
         "title": "Alışveriş asistanı — Aida",
-        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır.",
-        "imageAlt": "Karaca mobil uygulamasında Aida alışveriş asistanı"
+        "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
       },
       {
         "title": "Mağazada sesli asistan",
-        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir.",
-        "imageAlt": "Karaca mağazasındaki sesli asistan kioskları"
+        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
       },
       {
         "title": "Mağaza ekibinin yardımcısı",
-        "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez.",
-        "imageAlt": "Mağaza ekibinin telefonundaki asistan ekranı"
+        "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez."
       },
       {
         "title": "Yorum analizi ve özeti",
-        "body": "Pazar yerlerindeki on binlerce yorumu okur, ürün sayfası için özet yazar.",
-        "imageAlt": ""
+        "body": "Pazar yerlerindeki on binlerce yorumu okur, ürün sayfası için özet yazar."
       },
       {
         "title": "Çalışan memnuniyeti anketi",
-        "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar.",
-        "imageAlt": ""
+        "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar."
       },
       {
         "title": "Satış analizi — Luma",
-        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar.",
-        "imageAlt": "Luma satış analizi asistanının ekranı"
+        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
       }
     ],
     "beyond": {
@@ -158,6 +152,55 @@
         "question": "İş yükünüzü 1 ile 5 arasında nasıl değerlendirirsiniz?",
         "answer": "Dört diyebilirim.",
         "progress": "Soru 3 / 8"
+      },
+      "aida": {
+        "label": "Mobil uygulama",
+        "question": "Annem için hediye arıyorum, 2.000 TL civarı.",
+        "answer": "Bütçenize uyan üç çay seti buldum:",
+        "products": [
+          "Porselen set",
+          "Cam set",
+          "Çelik set"
+        ]
+      },
+      "kiosk": {
+        "label": "Mağaza kiosku",
+        "question": "Bu iki tencere setinin farkı ne?",
+        "answer": "Soldaki döküm, sağdaki çelik. Çelik olan indüksiyona da uygun.",
+        "compare": [
+          "Döküm · 7 parça",
+          "Çelik · 9 parça"
+        ]
+      },
+      "staff": {
+        "label": "Mağaza ekibi",
+        "question": "Bu kahve makinesinin beyazı hangi mağazalarda var?",
+        "answer": "Üç mağazada stokta:",
+        "stores": [
+          [
+            "Ankara",
+            "4 adet"
+          ],
+          [
+            "İzmir",
+            "2 adet"
+          ],
+          [
+            "Bursa",
+            "1 adet"
+          ]
+        ]
+      },
+      "sales": {
+        "label": "Satış analizi",
+        "question": "Geçen hafta hangi kategori öne çıktı?",
+        "bars": [
+          "Mutfak",
+          "Sofra",
+          "Ev tekstili",
+          "Küçük ev aletleri"
+        ],
+        "summary": "Mutfak grubu ilk sırada; sofra ürünleri onu izliyor."
       }
     }
   },
@@ -170,7 +213,7 @@
         "audience": "Bugün denemek isteyenler için.",
         "points": [
           "Formu doldurun, çalışsın; akış çizmek, kod yazmak yok.",
-          "Sesli anket, e-ticaret soru-cevap, asistan ve beş şablon daha.",
+          "Asistan, e-ticaret soru-cevap, sesli anket ve beş şablon daha.",
           "Dar gelirse tek tıkla serbest akışa çevirin."
         ],
         "cta": "Ücretsiz deneyin",
@@ -196,7 +239,7 @@
           "Yalnızca size ait, izole kurulum."
         ],
         "cta": "Demo isteyin",
-        "note": "Karaca'nın çalışan anketi böyle doğdu."
+        "note": "Yarım saatlik bir görüşmeyle başlar."
       }
     },
     "footnote": "Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi birkaç gelişmiş özellik görüşme sonrasında açılır."
@@ -211,7 +254,7 @@
       },
       {
         "name": "API",
-        "example": "Karaca mobil uygulaması"
+        "example": "Mobil uygulamanız, kendi sistemleriniz"
       },
       {
         "name": "Sesli görüşme",
@@ -230,11 +273,11 @@
         "example": "Trendyol, Hepsiburada"
       },
       {
-        "name": "E-posta",
-        "example": "Gelen kutusundan yanıt"
+        "name": "E-posta ve takvim",
+        "example": "Gmail, Microsoft 365"
       }
     ],
-    "diagramLabel": "Tek bir Orko ajanı yedi kanala bağlı: sohbet penceresi, API, sesli görüşme, telefon, toplu iş, pazar yeri ve e-posta."
+    "diagramLabel": "Tek bir Orko ajanı yedi kanala bağlı: sohbet penceresi, API, sesli görüşme, telefon, toplu iş, pazar yeri, e-posta ve takvim."
   },
   "capabilities": {
     "title": "İşin ciddi tarafı da düşünüldü.",
@@ -363,32 +406,40 @@
     "hero": "Orko akış editöründe Karaca'nın Aida asistanının akışı: yönlendirici ve dalları",
     "tplGallery": "Orko'da yeni proje penceresi: sekiz hazır şablon",
     "tplSurvey": "Sesli anket şablonunda soruların düzenlendiği ekran",
-    "tplQa": "E-ticaret soru-cevap şablonunda yanıtların onaya mı gideceği, otomatik mi gönderileceği seçimi",
+    "tplQa": "E-ticaret soru-cevap şablonunda pazar yeri seçimi ve mağaza bağlantısı",
     "tplAgent": "Asistan şablonunda persona ve hazır rol seçimi",
     "flowBuild": "Orko akış editörü: solda adımlar, ortada ajan akışı",
-    "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli"
+    "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli",
+    "tplAnalysis": "Yorum analizi şablonunda değerlendirme ölçütleri ekranı",
+    "tplSearch": "Ürün arama şablonunda katalog özeti ve ürün ekleme formu"
   },
   "showcase": {
     "title": "Orko'yu iş başında görün.",
-    "pause": "Otomatik geçişi durdur",
-    "play": "Otomatik geçişi başlat",
     "tryLink": "Bu şablonu deneyin",
     "items": {
       "tplGallery": {
         "name": "Şablonlar",
         "sentence": "Sekiz hazır şablondan birini seçin, formu doldurun."
       },
+      "tplAgent": {
+        "name": "Asistan",
+        "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
+      },
+      "tplQa": {
+        "name": "E-ticaret soru-cevap",
+        "sentence": "Trendyol ya da Hepsiburada mağazanızı bağlayın; sorulara mağaza bilginizle yanıt versin."
+      },
       "tplSurvey": {
         "name": "Sesli anket",
         "sentence": "Orko arar, sorar, sonuçları toplar."
       },
-      "tplQa": {
-        "name": "E-ticaret soru-cevap",
-        "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt; isterseniz önce siz onaylayın."
+      "tplAnalysis": {
+        "name": "Yorum analizi",
+        "sentence": "Yorumları kendi belirlediğiniz ölçütlere göre değerlendirin."
       },
-      "tplAgent": {
-        "name": "Asistan",
-        "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
+      "tplSearch": {
+        "name": "Ürün arama",
+        "sentence": "Kataloğunuzda metinle, fotoğrafla ya da benzer ürünle arayın."
       },
       "flowBuild": {
         "name": "Akış editörü",

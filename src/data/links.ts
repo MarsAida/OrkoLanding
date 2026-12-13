@@ -13,6 +13,8 @@ export const templateTryLinks = {
   tplSurvey: 'https://ai.orko.cloud',
   tplQa: 'https://ai.orko.cloud',
   tplAgent: 'https://ai.orko.cloud',
+  tplAnalysis: 'https://ai.orko.cloud',
+  tplSearch: 'https://ai.orko.cloud',
 } as const;
 
 /** Alt bilgideki "Powered by" + Mars logosu. Kaldırmak için false yapın. */

@@ -23,9 +23,9 @@ async function straighten() {
   });
   console.log('straighten:', r);
 }
-for (const lang of ['tr']) {
+for (const lang of ['en', 'tr']) {
   const T = L[lang]; const out = (n) => `out2/${lang}/${n}.png`;
-  await go(page, '/'); await setLang(page, T.label); await persistMask(page, [['New Flow', 'Aida Flow'], ['Mars', 'Karaca', 1]]);
+  await go(page, '/'); await setLang(page, T.label); await persistMask(page, [['New Flow', 'Aida Flow'], ['Mars', 'Karaca', 1], ['Gemini Balanced', 'Balanced'], ['Gemini Smart', 'Smart'], ['Gemini Live Api', 'Live'], ['Gemini', 'Model']]);
   await go(page, '/projects/bfw7srd6qv/flow');
   await setView(page, 0.40, 1010, 820); await page.waitForTimeout(300); await straighten(); await snap(page, out('flowBuild'));
   await page.getByRole('button', { name: T.collapse }).click(); await page.waitForTimeout(600);

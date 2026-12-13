@@ -33,7 +33,7 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
       <VideoFrame
         media={getMedia('hero', locale)}
         playLabel={dict.a11y.playVideo}
-        sizes="(min-width: 1100px) 990px, 124vw"
+        sizes="(min-width: 1368px) 610px, (min-width: 1100px) 46vw, 100vw"
         eager
       />
       {/* Dekoratif: üç sahne (mobil uygulama, kiosk, telefon) sırayla oynar. Kart yüksekliği en uzun sahneye göre sabit. */}
@@ -286,15 +286,18 @@ const sceneIcons: IconName[] = ['smartphone', 'mic', 'phone'];
 
     .hero__frame {
       grid-column: 7 / span 6;
-      width: clamp(540px, 53vw, 800px);
+      width: 100%;
       margin-top: 0;
     }
 
+    /* Kart çerçevenin sağ alt köşesine biner, alttan ve sağdan hafif taşar; akış kartın solunda ve üstünde kalır. */
     .chat {
       position: absolute;
-      left: -32px;
-      bottom: -32px;
+      right: -28px;
+      bottom: -28px;
+      width: 264px;
       margin: 0;
+      font-size: 0.875rem;
     }
   }
 

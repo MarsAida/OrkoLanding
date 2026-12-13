@@ -90,33 +90,27 @@
     "uses": [
       {
         "title": "Shopping assistant — Aida",
-        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns.",
-        "imageAlt": "The Aida shopping assistant in the Karaca mobile app"
+        "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
       },
       {
         "title": "In-store voice assistant",
-        "body": "Talks with shoppers at the kiosk; compares products and gives stock information.",
-        "imageAlt": "Voice assistant kiosks in a Karaca store"
+        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
       },
       {
         "title": "A helper for store teams",
-        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting.",
-        "imageAlt": "The store-team assistant on a staff member's phone"
+        "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting."
       },
       {
         "title": "Review analysis and summaries",
-        "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page.",
-        "imageAlt": ""
+        "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page."
       },
       {
         "title": "Employee satisfaction survey",
-        "body": "Calls employees on behalf of HR and runs the survey by voice.",
-        "imageAlt": ""
+        "body": "Calls employees on behalf of HR and runs the survey by voice."
       },
       {
         "title": "Sales analysis — Luma",
-        "body": "Examines sales data and answers a manager's question with a report.",
-        "imageAlt": "The Luma sales analysis assistant on a phone"
+        "body": "Examines sales data and answers a manager's question with a report."
       }
     ],
     "beyond": {
@@ -158,6 +152,55 @@
         "question": "How would you rate your workload from 1 to 5?",
         "answer": "I'd say four.",
         "progress": "Question 3 of 8"
+      },
+      "aida": {
+        "label": "Mobile app",
+        "question": "Looking for a gift for my mom, around $60.",
+        "answer": "I found three tea sets in your budget:",
+        "products": [
+          "Porcelain set",
+          "Glass set",
+          "Steel set"
+        ]
+      },
+      "kiosk": {
+        "label": "In-store kiosk",
+        "question": "What is the difference between these two cookware sets?",
+        "answer": "The left one is cast iron, the right one is steel. The steel set also works on induction.",
+        "compare": [
+          "Cast iron · 7 pieces",
+          "Steel · 9 pieces"
+        ]
+      },
+      "staff": {
+        "label": "Store team",
+        "question": "Which stores have this coffee machine in white?",
+        "answer": "In stock at three stores:",
+        "stores": [
+          [
+            "Ankara",
+            "4 left"
+          ],
+          [
+            "Izmir",
+            "2 left"
+          ],
+          [
+            "Bursa",
+            "1 left"
+          ]
+        ]
+      },
+      "sales": {
+        "label": "Sales analysis",
+        "question": "Which category led last week?",
+        "bars": [
+          "Kitchen",
+          "Tableware",
+          "Home textile",
+          "Small appliances"
+        ],
+        "summary": "Kitchen comes first, followed by tableware."
       }
     }
   },
@@ -170,7 +213,7 @@
         "audience": "For those who want to try it today.",
         "points": [
           "Fill in a form and it runs; no flows to draw, no code to write.",
-          "Voice survey, e-commerce Q&A, assistant and five more templates.",
+          "Assistant, e-commerce Q&A, voice survey and five more templates.",
           "If it feels too narrow, turn it into a free-form flow in one click."
         ],
         "cta": "Try it free",
@@ -196,7 +239,7 @@
           "An isolated installation that's yours alone."
         ],
         "cta": "Book a demo",
-        "note": "That's how Karaca's employee survey came about."
+        "note": "Starts with a half-hour call."
       }
     },
     "footnote": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us."
@@ -211,7 +254,7 @@
       },
       {
         "name": "API",
-        "example": "Karaca's mobile app"
+        "example": "Your mobile app, your own systems"
       },
       {
         "name": "Voice",
@@ -230,11 +273,11 @@
         "example": "Trendyol, Hepsiburada"
       },
       {
-        "name": "Email",
-        "example": "Replies from the inbox"
+        "name": "Email and calendar",
+        "example": "Gmail, Microsoft 365"
       }
     ],
-    "diagramLabel": "One Orko agent connected to seven channels: chat widget, API, voice, phone, batch jobs, marketplaces and email."
+    "diagramLabel": "A single Orko agent connected to seven channels: chat widget, API, voice, phone, batch jobs, marketplaces, email and calendar."
   },
   "capabilities": {
     "title": "The serious side is covered too.",
@@ -363,32 +406,40 @@
     "hero": "The flow of Karaca's Aida assistant in the Orko flow editor: a router and its branches",
     "tplGallery": "New project dialog in Orko with eight ready-made templates",
     "tplSurvey": "Question editor in the Voice Survey template",
-    "tplQa": "E-commerce Q&A template: choosing between reviewing every answer and sending confident ones automatically",
+    "tplQa": "E-commerce Q&A template: marketplace selection and store connection",
     "tplAgent": "Agent template: persona and preset roles",
     "flowBuild": "Orko flow editor: steps on the left, the agent flow in the middle",
-    "flowDebug": "Debug panel listing each step of the flow with its duration; the path taken is highlighted on the canvas"
+    "flowDebug": "Debug panel listing each step of the flow with its duration; the path taken is highlighted on the canvas",
+    "tplAnalysis": "Evaluation criteria screen in the Comment Analysis template",
+    "tplSearch": "Product Search template: catalogue summary and the add-product form"
   },
   "showcase": {
     "title": "See Orko at work.",
-    "pause": "Pause autoplay",
-    "play": "Resume autoplay",
     "tryLink": "Try this template",
     "items": {
       "tplGallery": {
         "name": "Templates",
         "sentence": "Pick one of eight ready-made templates and fill in the form."
       },
+      "tplAgent": {
+        "name": "Agent",
+        "sentence": "An assistant on your site that speaks from your own knowledge."
+      },
+      "tplQa": {
+        "name": "E-commerce Q&A",
+        "sentence": "Connect your Trendyol or Hepsiburada store; it answers questions with your store's knowledge."
+      },
       "tplSurvey": {
         "name": "Voice Survey",
         "sentence": "Orko calls, asks and collects the answers."
       },
-      "tplQa": {
-        "name": "E-commerce Q&A",
-        "sentence": "Answers marketplace questions with your store's knowledge; review them first if you like."
+      "tplAnalysis": {
+        "name": "Comment Analysis",
+        "sentence": "Assess reviews against the criteria you define."
       },
-      "tplAgent": {
-        "name": "Agent",
-        "sentence": "An assistant on your site that speaks from your own knowledge."
+      "tplSearch": {
+        "name": "Product Search",
+        "sentence": "Search your catalogue by text, by photo or by similar product."
       },
       "flowBuild": {
         "name": "Flow editor",
