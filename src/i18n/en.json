@@ -89,16 +89,20 @@
     "title": "What Karaca does with Orko today",
     "uses": [
       {
-        "title": "In-store voice assistant",
-        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
-      },
-      {
         "title": "Shopping assistant — Aida",
         "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
       },
       {
+        "title": "In-store voice assistant",
+        "body": "Talks with shoppers at the kiosk; compares products and gives stock information."
+      },
+      {
         "title": "A helper for store teams",
         "body": "Sales staff check stock and product details on their phone, without keeping the customer waiting."
+      },
+      {
+        "title": "Sales analysis",
+        "body": "Examines sales data and answers a manager's question with a report."
       },
       {
         "title": "Review analysis and summaries",
@@ -107,10 +111,6 @@
       {
         "title": "Employee satisfaction survey",
         "body": "Calls employees on behalf of HR and runs the survey by voice."
-      },
-      {
-        "title": "Sales analysis",
-        "body": "Examines sales data and answers a manager's question with a report."
       }
     ],
     "beyond": {
@@ -203,7 +203,6 @@
         "summary": "Kitchen comes first, followed by tableware."
       }
     },
-    "alsoLabel": "Also",
     "statsNote": "Figures cover the period since the assistants went live."
   },
   "paths": {

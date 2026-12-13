@@ -89,16 +89,20 @@
     "title": "Karaca bugün Orko ile neler yapıyor?",
     "uses": [
       {
-        "title": "Mağazada sesli asistan",
-        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
-      },
-      {
         "title": "Alışveriş asistanı — Aida",
         "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
       },
       {
+        "title": "Mağazada sesli asistan",
+        "body": "Kioskta müşteriyle konuşur; ürünleri karşılaştırır, stok bilgisini verir."
+      },
+      {
         "title": "Mağaza ekibinin yardımcısı",
         "body": "Satış danışmanı stoğu ve ürün bilgisini telefonundan sorar; müşteriyi bekletmez."
+      },
+      {
+        "title": "Satış analizi",
+        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
       },
       {
         "title": "Yorum analizi ve özeti",
@@ -107,10 +111,6 @@
       {
         "title": "Çalışan memnuniyeti anketi",
         "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar."
-      },
-      {
-        "title": "Satış analizi",
-        "body": "Satış verisini inceler, yöneticinin sorusunu raporla yanıtlar."
       }
     ],
     "beyond": {
@@ -203,7 +203,6 @@
         "summary": "Mutfak grubu ilk sırada; sofra ürünleri onu izliyor."
       }
     },
-    "alsoLabel": "Ayrıca",
     "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar."
   },
   "paths": {

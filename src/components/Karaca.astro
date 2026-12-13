@@ -36,9 +36,8 @@ const beyond = Object.entries(k.beyond.items) as [BeyondId, (typeof k.beyond.ite
 const beyondIcons = { umvion: 'phone', alarko: 'message-square' } as const;
 
 /** Satır sırasıyla panel içeriği: hepsi kodla çizilmiş, temsilî sahneler (gerçek ekran görüntüsü değil). */
-/** İlk üçü öne çıkan kullanımlar (kiosk, mobil asistan, mağaza ekibi); son üçü "ayrıca" grubu. Sıra `karaca.uses` ile aynı. */
-const scenes = ['kiosk', 'aida', 'staff', 'reviews', 'survey', 'sales'] as const;
-const FEATURED = 3;
+/** Sıra `karaca.uses` ile aynı. */
+const scenes = ['aida', 'kiosk', 'staff', 'sales', 'reviews', 'survey'] as const;
 const WAVE = [0.4, 0.7, 0.5, 0.9, 1, 0.8, 0.55, 0.75, 0.45];
 const BARS = [1, 0.72, 0.5, 0.36];
 const sc = k.scenes;
@@ -230,14 +229,8 @@ const sc = k.scenes;
       <ul class="uses" role="tablist" aria-label={k.listLabel} aria-orientation="vertical" data-reveal-stagger>
         {
           k.uses.map((use, i) => (
-            <>
-              {i === FEATURED && (
-                <li class="uses__also" role="presentation">
-                  {k.alsoLabel}
-                </li>
-              )}
             <li
-              class:list={['use', i >= FEATURED && 'use--minor']}
+              class="use"
               role="tab"
               id={`use-tab-${i}`}
               aria-selected={i === 0 ? 'true' : 'false'}
@@ -248,7 +241,6 @@ const sc = k.scenes;
               <h3 class="use__title">{use.title}</h3>
               <p class="use__body">{use.body}</p>
             </li>
-            </>
           ))
         }
       </ul>
@@ -702,22 +694,6 @@ const sc = k.scenes;
       transform var(--dur-1) var(--ease);
   }
 
-  /* "Ayrıca" grubu: daha küçük başlık, daha sıkı satır. */
-  .uses__also {
-    padding: 22px 0 10px;
-    border-bottom: 1px solid var(--line-on-ink);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--mint);
-  }
-
-  .use--minor .use__title {
-    font-size: 1.125rem;
-    font-stretch: 100%;
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-
   .use[aria-selected='true'] .use__title {
     color: var(--mint);
     transform: translateX(8px);
@@ -738,11 +714,7 @@ const sc = k.scenes;
     }
 
     .use {
-      padding-block: 24px;
-    }
-
-    .use--minor {
-      padding-block: 14px;
+      padding-block: 20px;
     }
   }
 
