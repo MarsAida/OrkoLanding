@@ -1,0 +1,101 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const items = Object.values(dict.capabilities.items);
+---
+
+<section class="caps surface-paper section" id={dict.ids.capabilities} aria-labelledby="caps-title">
+  <div class="container">
+    <h2 class="h2 caps__title" id="caps-title" data-reveal>{dict.capabilities.title}</h2>
+    <ul class="caps__list" role="list">
+      {
+        items.map((item) => (
+          <li class="caps__row" data-reveal>
+            <h3 class="h3 caps__name">{item.title}</h3>
+            <p class="caps__body">{item.body}</p>
+            <ul class="caps__points small muted" role="list">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .caps__title {
+    max-width: 16ch;
+  }
+
+  .caps__list {
+    margin-top: 64px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .caps__row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 12px;
+    padding-block: 36px;
+    border-top: 1px solid var(--line);
+  }
+
+  .caps__name {
+    grid-column: span 3;
+  }
+
+  .caps__body {
+    grid-column: span 5;
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .caps__points {
+    grid-column: span 4;
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-top: 2px;
+  }
+
+  @media (max-width: 1023px) {
+    .caps__name {
+      grid-column: 1 / -1;
+    }
+
+    .caps__body {
+      grid-column: span 7;
+    }
+
+    .caps__points {
+      grid-column: span 5;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .caps__list {
+      margin-top: 40px;
+    }
+
+    .caps__row {
+      padding-block: 28px;
+    }
+
+    .caps__body,
+    .caps__points {
+      grid-column: 1 / -1;
+    }
+
+    .caps__points {
+      margin-top: 4px;
+    }
+  }
+</style>

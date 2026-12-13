@@ -93,8 +93,16 @@ b {
   font-weight: 600;
 }
 
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* Odak halkası her zeminde en az 3:1 kontrast verir (WCAG 1.4.11):
+ * açık zeminde ve mint üzerinde ink, koyu zeminde mint. */
 :focus-visible {
-  outline: 3px solid var(--mint-strong);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -102,8 +110,8 @@ main:focus {
   outline: none;
 }
 
-.on-mint :focus-visible {
-  outline-color: var(--ink);
+.surface-ink :focus-visible {
+  outline-color: var(--mint);
 }
 
 /* ---- Tipografi ---- */
@@ -185,6 +193,10 @@ main:focus {
 
 .section {
   padding-block: var(--section-y);
+}
+
+.section--tight {
+  padding-block: var(--section-y-tight);
 }
 
 .surface-paper {

@@ -1,0 +1,352 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { links } from '../data/links';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const form = dict.demo.form;
+---
+
+<section class="demo surface-mint on-mint section section--tight" id={dict.ids.demo} aria-labelledby="demo-title">
+  <div class="container demo__inner">
+    <div class="demo__text" data-reveal>
+      <h2 class="h2" id="demo-title">{dict.demo.title}</h2>
+      <p class="lead">{dict.demo.body}</p>
+      <dl class="demo__contact">
+        <div>
+          <dt class="small">{dict.demo.emailLabel}</dt>
+          <dd><a href={`mailto:${links.email}`}>{links.email}</a></dd>
+        </div>
+        <div>
+          <dt class="small">{dict.demo.addressLabel}</dt>
+          <dd>{dict.demo.address}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="demo__panel" data-reveal>
+      {/* Referans davranış: gerçek gönderim yok; canlı sitede bu formu Wix Forms devralır. */}
+      <form
+        class="demo__form"
+        aria-label={form.label}
+        action={`mailto:${links.email}`}
+        method="post"
+        enctype="text/plain"
+        novalidate
+        data-demo-form
+      >
+        <div class="field-row">
+        <div class="field">
+          <label for="demo-name">{form.name}</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="demo-email">
+            {form.email} <span class="field__req">({form.required})</span>
+          </label>
+          <input
+            id="demo-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            aria-describedby="demo-email-error"
+            data-error-required={form.errorRequired}
+            data-error-invalid={form.errorEmail}
+          />
+          <p class="field__error" id="demo-email-error" hidden></p>
+        </div>
+        </div>
+        <div class="field-row">
+        <div class="field">
+          <label for="demo-org">{form.organization}</label>
+          <input id="demo-org" name="organization" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="demo-topic">{form.topic}</label>
+          <div class="field__select">
+            <select id="demo-topic" name="topic">
+              <option value="">{form.topicPlaceholder}</option>
+              <option value="info">{form.topics.info}</option>
+              <option value="pricing">{form.topics.pricing}</option>
+              <option value="demo">{form.topics.demo}</option>
+            </select>
+            <Icon name="chevron-down" size={20} />
+          </div>
+        </div>
+        </div>
+        <div class="field">
+          <label for="demo-message">{form.message}</label>
+          <textarea id="demo-message" name="message" rows="3"></textarea>
+        </div>
+        <Button type="submit" class="demo__submit">{form.submit}</Button>
+      </form>
+
+      <div class="demo__success" role="status" aria-live="polite" data-demo-success>
+        <div hidden data-demo-success-body tabindex="-1">
+          <span class="demo__success-icon"><Icon name="check" size={22} /></span>
+          <p class="h3">{form.successTitle}</p>
+          <p class="muted">{form.successBody}</p>
+        </div>
+      </div>
+
+      <p class="demo__fallback small muted">
+        {form.mailtoPrefix} <a href={`mailto:${links.email}`}>{links.email}</a>
+      </p>
+    </div>
+
+    <div class="demo__try" data-reveal>
+      <Button href={links.app} variant="link" external newTabLabel={dict.a11y.opensInNewTab}>{form.tryFree}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 40px;
+    align-items: start;
+  }
+
+  .demo__text {
+    grid-column: span 5;
+    display: grid;
+    gap: 24px;
+  }
+
+  .demo__contact {
+    display: grid;
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .demo__contact dt {
+    font-weight: 600;
+  }
+
+  .demo__contact dd {
+    margin-top: 2px;
+    max-width: 36ch;
+  }
+
+  .demo__contact a {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .demo__panel {
+    grid-column: 7 / span 6;
+    padding: clamp(24px, 3.5vw, 40px);
+    background: var(--paper);
+    border-radius: var(--radius-media);
+  }
+
+  .demo__form {
+    display: grid;
+    gap: 20px;
+  }
+
+  .demo__form[hidden] {
+    display: none;
+  }
+
+  .field {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .field-row {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 1024px) {
+    .field-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }
+
+  .field label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .field__req {
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: var(--control-h);
+    padding: 12px 14px;
+    border: 1px solid rgba(11, 43, 38, 0.55);
+    border-radius: var(--radius-control);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 104px;
+  }
+
+  .field input:hover,
+  .field select:hover,
+  .field textarea:hover {
+    border-color: var(--ink);
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--ink);
+    outline-offset: 0;
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: var(--error);
+    border-width: 1.5px;
+  }
+
+  .field__select {
+    position: relative;
+  }
+
+  .field__select select {
+    appearance: none;
+    padding-right: 44px;
+    cursor: pointer;
+  }
+
+  .field__select :global(svg) {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .field__error {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--error);
+  }
+
+  .field__error[hidden] {
+    display: none;
+  }
+
+  .demo__panel :global(.demo__submit) {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .demo__success [hidden] {
+    display: none;
+  }
+
+  .demo__success > div {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding-block: 24px;
+  }
+
+  .demo__success > div:focus {
+    outline: none;
+  }
+
+  .demo__success-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    color: var(--ink);
+  }
+
+  .demo__fallback {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .demo__fallback a {
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .demo__try {
+    grid-column: 7 / span 6;
+    margin-top: -16px;
+  }
+
+  @media (max-width: 1023px) {
+    .demo__text,
+    .demo__panel,
+    .demo__try {
+      grid-column: 1 / -1;
+    }
+
+    .demo__try {
+      margin-top: -8px;
+    }
+  }
+</style>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+    const email = form.querySelector<HTMLInputElement>('input[type="email"]')!;
+    const error = form.querySelector<HTMLElement>(`#${email.getAttribute('aria-describedby')}`)!;
+    const success = form.parentElement!.querySelector<HTMLElement>('[data-demo-success-body]')!;
+
+    const validate = () => {
+      const value = email.value.trim();
+      const message = !value ? email.dataset.errorRequired : EMAIL.test(value) ? '' : email.dataset.errorInvalid;
+      error.textContent = message ?? '';
+      error.hidden = !message;
+      email.setAttribute('aria-invalid', message ? 'true' : 'false');
+      return !message;
+    };
+
+    email.addEventListener('blur', () => {
+      if (email.value.trim() || email.getAttribute('aria-invalid') === 'true') validate();
+    });
+    email.addEventListener('input', () => {
+      if (email.getAttribute('aria-invalid') === 'true') validate();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validate()) {
+        email.focus();
+        return;
+      }
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+  });
+</script>

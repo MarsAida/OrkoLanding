@@ -63,7 +63,7 @@ const layers = await Promise.all(
         const loading = eager && active ? 'eager' : 'lazy';
         return (
           <div
-            class="frame__layer"
+            class:list={['frame__layer', item.fit === 'contain' && 'frame__layer--contain']}
             data-layer={item.id}
             data-active={active ? '' : undefined}
             aria-hidden={active ? undefined : 'true'}
@@ -168,6 +168,16 @@ const layers = await Promise.all(
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  .frame__layer--contain {
+    background: var(--paper);
+  }
+
+  .frame__layer--contain .frame__media {
+    object-fit: contain;
+    object-position: center;
+    padding: 4%;
   }
 
   .frame__pending {

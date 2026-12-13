@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import logo from '../assets/logos/logo.png';
+import { links } from '../data/links';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const items = [
+  { href: `#${dict.ids.tour}`, label: dict.nav.tour },
+  { href: `#${dict.ids.capabilities}`, label: dict.nav.capabilities },
+  { href: `#${dict.ids.customers}`, label: dict.nav.customers },
+  { href: `#${dict.ids.faq}`, label: dict.nav.faq },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__bar">
+    <a class="nav__home" href={getRelativeLocaleUrl(locale)} aria-label={dict.a11y.homeLink}>
+      <Image src={logo} alt="" height={56} loading="eager" class="nav__logo" />
+    </a>
+
+    <nav class="nav__links" aria-label={dict.a11y.mainNav}>
+      <ul role="list">
+        {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <LangSwitch locale={locale} />
+      <a class="nav__login" href={links.app}>{dict.nav.login}</a>
+      <Button href={`#${dict.ids.demo}`}>{dict.nav.demo}</Button>
+    </div>
+
+    <button
+      type="button"
+      class="nav__toggle"
+      aria-expanded="false"
+      aria-controls="nav-panel"
+      data-nav-toggle
+      data-label-open={dict.a11y.openMenu}
+      data-label-close={dict.a11y.closeMenu}
+    >
+      <span class="nav__toggle-open"><Icon name="menu" size={24} /></span>
+      <span class="nav__toggle-close"><Icon name="x" size={24} /></span>
+      <span class="visually-hidden" data-nav-toggle-label>{dict.a11y.openMenu}</span>
+    </button>
+  </div>
+
+  <div class="nav__panel" id="nav-panel" hidden data-nav-panel>
+    <div class="container">
+      <nav aria-label={dict.a11y.mainNav}>
+        <ul role="list" class="nav__panel-links">
+          {items.map((item) => <li><a href={item.href} data-nav-close>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="nav__panel-actions">
+        <Button href={`#${dict.ids.demo}`} block data-nav-close="">{dict.nav.demo}</Button>
+        <Button href={links.app} variant="secondary" block>{dict.nav.login}</Button>
+        <LangSwitch locale={locale} />
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: var(--nav-h);
+  }
+
+  .nav__home {
+    display: block;
+    flex: none;
+    border-radius: var(--radius-control);
+  }
+
+  .nav__home :global(.nav__logo) {
+    width: auto;
+    height: 30px;
+  }
+
+  .nav__links {
+    margin-left: auto;
+  }
+
+  .nav__links ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .nav__links a,
+  .nav__login {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: var(--radius-control);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .nav__links a:hover,
+  .nav__login:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav__toggle {
+    display: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--ink);
+  }
+
+  .nav__toggle-close {
+    display: none;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-open {
+    display: none;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-close {
+    display: block;
+  }
+
+  .nav__panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding-block: 8px 32px;
+  }
+
+  .nav__panel[hidden] {
+    display: none;
+  }
+
+  .nav__panel-links {
+    margin: 0;
+  }
+
+  .nav__panel-links a {
+    display: block;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.375rem;
+    font-stretch: 110%;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .nav__panel-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 1119px) {
+    .nav__links,
+    .nav__actions {
+      display: none;
+    }
+
+    .nav__toggle {
+      display: grid;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .nav__panel {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1119px) {
+    .nav__panel-actions {
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+    }
+
+    .nav__panel-actions :global(.btn) {
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-nav]').forEach((nav) => {
+    const toggle = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]')!;
+    const panel = nav.querySelector<HTMLElement>('[data-nav-panel]')!;
+    const label = nav.querySelector<HTMLElement>('[data-nav-toggle-label]')!;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      label.textContent = (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '';
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    panel.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1120px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  });
+</script>

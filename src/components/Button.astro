@@ -113,7 +113,7 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
   }
 
   .btn--link {
-    gap: 6px;
+    display: inline;
     padding: 0;
     background: none;
     border: 0;
@@ -121,10 +121,15 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
   }
 
   .btn--link :global(.btn__arrow) {
-    flex: none;
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: -3px;
     transition: transform 200ms var(--ease-out);
   }
 

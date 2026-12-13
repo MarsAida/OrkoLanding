@@ -1,0 +1,87 @@
+---
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="channels surface-ink" aria-labelledby="channels-title">
+  <div class="container">
+    <div class="channels__head" data-reveal>
+      <h2 class="h2" id="channels-title">{dict.channels.title}</h2>
+      <p class="lead muted">{dict.channels.body}</p>
+    </div>
+    <ul class="channels__list" role="list" data-reveal>
+      {
+        dict.channels.items.map((item, index) => (
+          <li>
+            {item}
+            {index < dict.channels.items.length - 1 && (
+              <span class="channels__sep" aria-hidden="true">
+                ·
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .channels {
+    padding-block: clamp(72px, 8vw, 104px);
+  }
+
+  .channels__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 20px;
+    align-items: end;
+  }
+
+  .channels__head .h2 {
+    grid-column: span 6;
+  }
+
+  .channels__head .lead {
+    grid-column: 8 / span 5;
+  }
+
+  .channels__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin: 56px 0 0;
+    padding-top: 40px;
+    border-top: 1px solid var(--line-on-ink);
+    font-size: clamp(1.375rem, 2.3vw, 2.125rem);
+    font-stretch: 110%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--mint);
+  }
+
+  .channels__list li {
+    white-space: nowrap;
+  }
+
+  .channels__sep {
+    padding-inline: 0.45em;
+    color: var(--on-ink-2);
+    font-weight: 400;
+  }
+
+  @media (max-width: 899px) {
+    .channels__head .h2,
+    .channels__head .lead {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

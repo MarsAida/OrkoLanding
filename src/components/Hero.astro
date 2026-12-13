@@ -1,0 +1,91 @@
+---
+import Button from './Button.astro';
+import VideoFrame from './VideoFrame.astro';
+import { getMedia } from '../data/media';
+import { links } from '../data/links';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="hero surface-mint on-mint" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__text">
+      <p class="eyebrow">{dict.hero.eyebrow}</p>
+      <h1 class="h1 hero__title" id="hero-title">{dict.hero.title}</h1>
+      <p class="lead hero__lead">{dict.hero.lead}</p>
+      <div class="hero__actions">
+        <Button href={`#${dict.ids.demo}`} block>{dict.hero.primaryCta}</Button>
+        <Button href={links.app} variant="secondary" external newTabLabel={dict.a11y.opensInNewTab} block>
+          {dict.hero.secondaryCta}
+        </Button>
+      </div>
+    </div>
+    <div class="hero__frame">
+      <VideoFrame
+        media={getMedia('hero', locale)}
+        playLabel={dict.a11y.playVideo}
+        pendingLabel={dict.media.pending}
+        eager
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --overlap: 96px;
+    padding-top: clamp(48px, min(7vw, 9vh), 96px);
+  }
+
+  .hero__title {
+    margin-top: 20px;
+  }
+
+  @media (min-width: 900px) {
+    .hero__text {
+      max-width: calc((100% - 11 * var(--gutter)) / 12 * 9 + 8 * var(--gutter));
+    }
+
+    .hero__title {
+      /* Metin bloğu 9 sütun; başlık en çok 3 satır kalsın diye 11 sütuna kadar uzayabilir. */
+      width: calc((100% - 8 * var(--gutter)) / 9 * 11 + 10 * var(--gutter));
+    }
+  }
+
+  .hero__lead {
+    margin-top: 28px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .hero__frame {
+    position: relative;
+    z-index: 1;
+    /* Çerçeve (16:10 + 36px çubuk) gezinme çubuğunun altında tek ekrana sığsın. */
+    max-width: calc((100svh - var(--nav-h) - 48px - 38px) * 1.6);
+    margin-inline: auto;
+    margin-top: clamp(40px, min(5vw, 6vh), 64px);
+    margin-bottom: calc(-1 * var(--overlap));
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      --overlap: 48px;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+    }
+  }
+</style>

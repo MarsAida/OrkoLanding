@@ -26,6 +26,11 @@ export interface MediaSource {
   poster?: ImageMetadata | string;
   /** İsteğe bağlı video; yollar public/ köküne göredir. */
   video?: { mp4: string; webm?: string };
+  /**
+   * Varsayılan `cover` (16:10 çerçeveyi doldurur, üstten hizalı). Oranı çok farklı geçici
+   * görsellerde kırpılmayı önlemek için `contain` verilebilir.
+   */
+  fit?: 'cover' | 'contain';
 }
 
 export interface Media extends MediaSource {
@@ -57,7 +62,7 @@ void recorded;
 
 const sources: Record<MediaId, Record<Locale, MediaSource>> = {
   hero: same({ poster: flow }),
-  tour1: same({ poster: template }),
+  tour1: same({ poster: template, fit: 'contain' }),
   tour2: same({ poster: flow }),
   tour3: same({ poster: flow }),
   tour4: same(pending),

@@ -15,6 +15,7 @@ const { locale } = Astro.props;
 const dict = t(locale);
 const canonical = getAbsoluteLocaleUrl(locale);
 const rootUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const ogImage = new URL(withBase(`og/${locale}.png`), Astro.site).href;
 ---
 
 <!doctype html>
@@ -43,12 +44,23 @@ const rootUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
         .filter((l) => l !== locale)
         .map((l) => <meta property="og:locale:alternate" content={t(l).meta.ogLocale} />)
     }
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={dict.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={dict.meta.title} />
     <meta name="twitter:description" content={dict.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={dict.meta.ogImageAlt} />
 
     <script is:inline>
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      // Otomasyon tarayıcıları (ekran görüntüsü, Lighthouse) animasyonsuz, son hâli görür.
+      if (
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        'IntersectionObserver' in window &&
+        !navigator.webdriver
+      ) {
         document.documentElement.classList.add('reveal-ready');
       }
     </script>

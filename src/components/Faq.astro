@@ -1,0 +1,98 @@
+---
+import Icon from './Icon.astro';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+---
+
+<section class="faq surface-mist section" id={dict.ids.faq} aria-labelledby="faq-title">
+  <div class="container faq__inner">
+    <h2 class="h2 faq__title" id="faq-title" data-reveal>{dict.faq.title}</h2>
+    <div class="faq__list" data-reveal>
+      {
+        dict.faq.items.map((item) => (
+          <details class="faq__item">
+            <summary>
+              <span>{item.question}</span>
+              <Icon name="chevron-down" size={22} class="faq__chevron" />
+            </summary>
+            <p class="muted">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 40px;
+    align-items: start;
+  }
+
+  .faq__title {
+    grid-column: span 4;
+  }
+
+  .faq__list {
+    grid-column: 6 / span 7;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 24px;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .faq__item :global(.faq__chevron) {
+    flex: none;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .faq__item[open] :global(.faq__chevron) {
+    transform: rotate(180deg);
+  }
+
+  .faq__item p {
+    max-width: var(--measure);
+    padding-bottom: 28px;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 1023px) {
+    .faq__title,
+    .faq__list {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

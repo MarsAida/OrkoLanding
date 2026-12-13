@@ -11,6 +11,8 @@
   --line: rgba(11, 43, 38, 0.14);
   --line-on-ink: rgba(255, 255, 255, 0.16);
   --on-ink-2: rgba(255, 255, 255, 0.72);
+  /* Yalnızca form hata durumu için; vurgu rengi olarak kullanılmaz. */
+  --error: #b42318;
 
   /* Yazı */
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -36,7 +38,11 @@
   --container: 1240px;
   --gutter: 24px;
   --edge: clamp(20px, 5vw, 64px);
-  --section-y: 128px;
+  /* Dizüstü ekranlarda (ör. 14" MacBook, ~860px görünür yükseklik) bölümler ekrana otursun diye
+     dikey boşluk ekran yüksekliğiyle küçülür; büyük ekranda 128px'e ulaşır. */
+  --section-y: clamp(80px, 11vh, 128px);
+  /* Tek ekrana sığması gereken bileşik bölümler (ürün turu, demo) için. */
+  --section-y-tight: clamp(64px, 8vh, 112px);
   --nav-h: 72px;
 
   /* Biçim */
@@ -55,5 +61,6 @@
 @media (max-width: 767px) {
   :root {
     --section-y: 72px;
+    --section-y-tight: 72px;
   }
 }

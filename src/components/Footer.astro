@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import LangSwitch from './LangSwitch.astro';
+import logoDark from '../assets/logos/logo-dark.png';
+import marsLogo from '../assets/logos/mars-logo.png';
+import { links } from '../data/links';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const { ids, footer } = dict;
+
+const columns = [
+  {
+    title: footer.columns.product,
+    items: [
+      { href: `#${ids.tour}`, label: footer.links.tour },
+      { href: `#${ids.capabilities}`, label: footer.links.capabilities },
+      { href: `#${ids.templates}`, label: footer.links.templates },
+    ],
+  },
+  {
+    title: footer.columns.company,
+    items: [
+      { href: `#${ids.customers}`, label: footer.links.customers },
+      { href: `#${ids.demo}`, label: footer.links.contact },
+    ],
+  },
+  {
+    title: footer.columns.legal,
+    items: [
+      { href: links.terms, label: footer.links.terms },
+      { href: links.privacy, label: footer.links.privacy },
+    ],
+  },
+];
+---
+
+<footer class="footer surface-ink">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Image src={logoDark} alt={footer.logoAlt} height={60} class="footer__logo" />
+        <p class="muted">{footer.tagline}</p>
+      </div>
+      <nav class="footer__nav" aria-label={dict.a11y.footerNav}>
+        {
+          columns.map((column) => (
+            <div>
+              <h2 class="footer__heading small">{column.title}</h2>
+              <ul role="list">
+                {column.items.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer__bottom small">
+      <LangSwitch locale={locale} />
+      <p class="muted">{footer.copyright}</p>
+      <p class="footer__mars muted">
+        {footer.poweredBy}
+        <Image src={marsLogo} alt={footer.marsLogoAlt} height={64} class="footer__mars-logo" />
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 80px 40px;
+  }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 48px;
+  }
+
+  .footer__brand {
+    grid-column: span 4;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .footer__brand :global(.footer__logo) {
+    width: auto;
+    height: 30px;
+  }
+
+  .footer__nav {
+    grid-column: 6 / span 7;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px var(--gutter);
+  }
+
+  .footer__heading {
+    font-weight: 600;
+    color: var(--on-ink-2);
+  }
+
+  .footer__nav ul {
+    display: grid;
+    gap: 4px;
+    margin-top: 12px;
+  }
+
+  .footer__nav a {
+    display: inline-block;
+    padding-block: 6px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .footer__nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 32px;
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-on-ink);
+  }
+
+  .footer__bottom :global(.lang) {
+    margin-left: -6px;
+  }
+
+  .footer__mars {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+
+  .footer__mars :global(.footer__mars-logo) {
+    width: auto;
+    height: 32px;
+    filter: invert(1);
+  }
+
+  @media (max-width: 899px) {
+    .footer__brand,
+    .footer__nav {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .footer__nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer__mars {
+      margin-left: 0;
+    }
+  }
+</style>
