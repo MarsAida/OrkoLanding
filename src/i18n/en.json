@@ -245,39 +245,30 @@
     "footnote": "A few advanced features, such as custom code, background jobs and phone lines, are switched on after a call with us."
   },
   "channels": {
-    "title": "Build once, run on every channel.",
-    "body": "The same agent chats on your site, talks in your stores, handles phone calls and works through thousands of records in the background, with the same knowledge, tools and rules everywhere.",
     "items": [
       {
-        "name": "Chat widget",
-        "example": "One line of code on your site"
+        "name": "Website"
       },
       {
-        "name": "API",
-        "example": "Your mobile app, your own systems"
+        "name": "Mobile app"
       },
       {
-        "name": "Voice",
-        "example": "The in-store kiosk"
+        "name": "In-store kiosk"
       },
       {
-        "name": "Phone",
-        "example": "Inbound and outbound calls"
+        "name": "Phone"
       },
       {
-        "name": "Batch jobs",
-        "example": "Tens of thousands of reviews"
+        "name": "Marketplaces"
       },
       {
-        "name": "Marketplaces",
-        "example": "Trendyol, Hepsiburada"
+        "name": "Email and calendar"
       },
       {
-        "name": "Email and calendar",
-        "example": "Gmail, Microsoft 365"
+        "name": "Batch jobs"
       }
     ],
-    "diagramLabel": "A single Orko agent connected to seven channels: chat widget, API, voice, phone, batch jobs, marketplaces, email and calendar."
+    "diagramLabel": "Requests from seven channels meet in a single Orko agent: website, mobile app, in-store kiosk, phone, marketplaces, email and calendar, batch jobs."
   },
   "capabilities": {
     "title": "The serious side is covered too.",

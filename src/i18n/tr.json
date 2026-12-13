@@ -245,39 +245,30 @@
     "footnote": "Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi birkaç gelişmiş özellik görüşme sonrasında açılır."
   },
   "channels": {
-    "title": "Bir kez kurun, her kanalda çalışsın.",
-    "body": "Aynı ajan sitenizde yazışır, mağazada konuşur, telefonda görüşür, arka planda binlerce kaydı işler. Bilgisi, araçları ve kuralları her yerde aynıdır.",
     "items": [
       {
-        "name": "Sohbet penceresi",
-        "example": "Sitenize tek satır kodla"
+        "name": "Web sitesi"
       },
       {
-        "name": "API",
-        "example": "Mobil uygulamanız, kendi sistemleriniz"
+        "name": "Mobil uygulama"
       },
       {
-        "name": "Sesli görüşme",
-        "example": "Mağaza kiosku"
+        "name": "Mağaza kiosku"
       },
       {
-        "name": "Telefon",
-        "example": "Gelen ve giden arama"
+        "name": "Telefon"
       },
       {
-        "name": "Toplu iş",
-        "example": "On binlerce yorum"
+        "name": "Pazar yeri"
       },
       {
-        "name": "Pazar yeri",
-        "example": "Trendyol, Hepsiburada"
+        "name": "E-posta ve takvim"
       },
       {
-        "name": "E-posta ve takvim",
-        "example": "Gmail, Microsoft 365"
+        "name": "Toplu işler"
       }
     ],
-    "diagramLabel": "Tek bir Orko ajanı yedi kanala bağlı: sohbet penceresi, API, sesli görüşme, telefon, toplu iş, pazar yeri, e-posta ve takvim."
+    "diagramLabel": "Yedi kanaldan gelen istekler tek bir Orko ajanında toplanıyor: web sitesi, mobil uygulama, mağaza kiosku, telefon, pazar yeri, e-posta ve takvim, toplu işler."
   },
   "capabilities": {
     "title": "İşin ciddi tarafı da düşünüldü.",
