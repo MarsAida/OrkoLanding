@@ -117,7 +117,6 @@ main:focus {
 /* ---- Tipografi ---- */
 
 .h1,
-.h2,
 .figure {
   font-stretch: calc(var(--display-wdth) * 1%);
   font-weight: var(--display-weight);
@@ -131,17 +130,25 @@ main:focus {
   line-height: 0.98;
 }
 
-.h2 {
+.h2,
+.h2-sm {
   font-size: var(--fs-h2);
-  line-height: 1.02;
+  font-stretch: calc(var(--h2-wdth) * 1%);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.h2-sm {
+  font-size: var(--fs-h2-sm);
 }
 
 .h3 {
   font-size: var(--fs-h3);
-  font-stretch: calc(var(--h3-wdth) * 1%);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
   text-wrap: balance;
 }
 

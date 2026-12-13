@@ -10,6 +10,8 @@ interface Props {
   external?: boolean;
   newTabLabel?: string;
   type?: 'button' | 'submit';
+  /** `sm`: 40px yükseklik, yalnızca gezinme çubuğunda. */
+  size?: 'md' | 'sm';
   /** Mobilde tam genişlik. */
   block?: boolean;
   class?: string;
@@ -23,12 +25,20 @@ const {
   external = false,
   newTabLabel,
   type = 'button',
+  size = 'md',
   block = false,
   class: className,
   ...rest
 } = Astro.props;
 
-const classes = ['btn', `btn--${variant}`, onDark && 'btn--on-dark', block && 'btn--block', className];
+const classes = [
+  'btn',
+  `btn--${variant}`,
+  size === 'sm' && 'btn--sm',
+  onDark && 'btn--on-dark',
+  block && 'btn--block',
+  className,
+];
 const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 
@@ -69,6 +79,13 @@ const externalAttrs = external ? { target: '_blank', rel: 'noopener' } : {};
   .btn--secondary {
     min-height: var(--control-h);
     padding-inline: 24px;
+  }
+
+  .btn--sm.btn--primary,
+  .btn--sm.btn--secondary {
+    min-height: 40px;
+    padding-inline: 18px;
+    font-size: 0.9375rem;
   }
 
   .btn--primary {

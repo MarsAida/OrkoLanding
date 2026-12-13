@@ -1,10 +1,10 @@
 /*
- * Hero ve ürün turu ortamları.
+ * Hero ve "Nasıl başlanır" bölümündeki ortamlar.
  *
- * Şimdilik her ortam gerçek ürün görüntülerinden geçici bir kapak görseli kullanıyor.
+ * Şimdilik her ortam gerçek ürün görsellerinden geçici bir kapak görseli kullanıyor.
  * Ekran kayıtları geldiğinde dosyaları şu yola koyun:
  *
- *   public/videos/{tr,en}/{hero,tour1,tour2,tour3,tour4,tour5}.{mp4,webm,webp}
+ *   public/videos/{tr,en}/{hero,tplSurvey,tplQa,tplAgent,flowBuild,flowDebug,flowLive}.{mp4,webm,webp}
  *
  * ve ilgili satırı `recorded('<id>')` ile değiştirin, ör. `hero: recorded('hero'),`.
  * `.webp` dosyası videonun kapak karesidir. Başka kod değişikliği gerekmez.
@@ -14,21 +14,20 @@ import type { ImageMetadata } from 'astro';
 import { locales, t, type Locale } from '../i18n';
 
 import flow from '../assets/tour/flow.png';
-import template from '../assets/tour/template.png';
+import voiceSurvey from '../assets/templates/voice-survey-template.png';
+import ecommerceQa from '../assets/templates/ecommerce-qa-template.png';
+import agent from '../assets/templates/agent-template.png';
 
-export type MediaId = 'hero' | 'tour1' | 'tour2' | 'tour3' | 'tour4' | 'tour5';
+export type MediaId = 'hero' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'flowBuild' | 'flowDebug' | 'flowLive';
 
 export interface MediaSource {
-  /**
-   * Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol.
-   * Yoksa çerçeve "ekran kaydı bekleniyor" yer tutucusunu gösterir.
-   */
-  poster?: ImageMetadata | string;
+  /** Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol. */
+  poster: ImageMetadata | string;
   /** İsteğe bağlı video; yollar public/ köküne göredir. */
   video?: { mp4: string; webm?: string };
   /**
-   * Varsayılan `cover` (16:10 çerçeveyi doldurur, üstten hizalı). Oranı çok farklı geçici
-   * görsellerde kırpılmayı önlemek için `contain` verilebilir.
+   * Varsayılan `cover` (16:10 çerçeveyi doldurur, üstten hizalı). `contain`: görsel kırpılmadan,
+   * `--mist` zeminde ortalanır ve kendi piksel boyutunun en çok 2 katına kadar büyütülür.
    */
   fit?: 'cover' | 'contain';
 }
@@ -37,9 +36,6 @@ export interface Media extends MediaSource {
   id: MediaId;
   alt: string;
 }
-
-/** Uygun geçici görseli olmayan ortamlar için yer tutucu. */
-const pending: MediaSource = {};
 
 /** Tüm dillerde aynı kaynağı kullanır. */
 function same(source: MediaSource): Record<Locale, MediaSource> {
@@ -61,12 +57,13 @@ function recorded(id: MediaId): Record<Locale, MediaSource> {
 void recorded;
 
 const sources: Record<MediaId, Record<Locale, MediaSource>> = {
-  hero: same({ poster: flow }),
-  tour1: same({ poster: template, fit: 'contain' }),
-  tour2: same({ poster: flow }),
-  tour3: same({ poster: flow }),
-  tour4: same(pending),
-  tour5: same(pending),
+  hero: same({ poster: flow, fit: 'contain' }),
+  tplSurvey: same({ poster: voiceSurvey, fit: 'contain' }),
+  tplQa: same({ poster: ecommerceQa, fit: 'contain' }),
+  tplAgent: same({ poster: agent, fit: 'contain' }),
+  flowBuild: same({ poster: flow, fit: 'contain' }),
+  flowDebug: same({ poster: flow, fit: 'contain' }),
+  flowLive: same({ poster: flow, fit: 'contain' }),
 };
 
 export function getMedia(id: MediaId, locale: Locale): Media {

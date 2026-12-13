@@ -1,0 +1,87 @@
+---
+import CustomerLogo, { type CustomerId } from './CustomerLogo.astro';
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+type BeyondId = keyof typeof dict.beyond.items;
+/** Logolar optik olarak eşitlensin diye yükseklikler ayrı. */
+const logos: Record<BeyondId, { id: CustomerId; height: number }> = {
+  umvion: { id: 'umvion', height: 36 },
+  alarko: { id: 'alarko', height: 22 },
+};
+const items = Object.entries(dict.beyond.items) as [BeyondId, (typeof dict.beyond.items)['umvion']][];
+---
+
+<section class="beyond surface-mist" aria-labelledby="beyond-title">
+  <div class="container">
+    <h2 class="h2-sm" id="beyond-title" data-reveal>{dict.beyond.title}</h2>
+    <ul class="beyond__list" role="list" data-reveal>
+      {
+        items.map(([id, item]) => (
+          <li>
+            <div class="beyond__logo">
+              <CustomerLogo id={logos[id].id} label={item.logoAlt} height={logos[id].height} solid />
+            </div>
+            <h3 class="h3">{item.title}</h3>
+            <p class="muted">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .beyond {
+    padding-block: clamp(56px, 7vh, 96px);
+  }
+
+  .beyond__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 36px 0 0;
+  }
+
+  .beyond__list li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-right: clamp(24px, 4vw, 56px);
+  }
+
+  .beyond__list li + li {
+    padding-right: 0;
+    padding-left: clamp(24px, 4vw, 56px);
+    border-left: 1px solid var(--line);
+  }
+
+  .beyond__logo {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin-bottom: 4px;
+  }
+
+  .beyond__list p {
+    max-width: 52ch;
+  }
+
+  @media (max-width: 767px) {
+    .beyond__list {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .beyond__list li + li {
+      padding-left: 0;
+      padding-top: 32px;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

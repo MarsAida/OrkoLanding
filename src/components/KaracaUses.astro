@@ -1,0 +1,247 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { t, type Locale } from '../i18n';
+
+import aida from '../assets/stories/aida.webp';
+import kiosk from '../assets/stories/kiosk.webp';
+import connectly from '../assets/stories/connectly-screen.png';
+import luma from '../assets/stories/luma-screen.png';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const { featured, items } = dict.karaca;
+
+type UseId = keyof typeof items;
+/** Görseli olmayan kullanımlarda görsel alanı hiç çizilmez. */
+const images: Partial<Record<UseId, { src: ImageMetadata; position: string }>> = {
+  kiosk: { src: kiosk, position: 'center 6%' },
+  connectly: { src: connectly, position: 'center top' },
+  luma: { src: luma, position: 'center top' },
+};
+const uses = Object.entries(items) as [UseId, (typeof items)['kiosk']][];
+---
+
+<section class="karaca surface-mist section" id={dict.ids.karaca} aria-labelledby="karaca-title">
+  <div class="container">
+    <header class="karaca__head" data-reveal>
+      <h2 class="h2" id="karaca-title">{dict.karaca.title}</h2>
+      <p class="lead muted">{dict.karaca.lead}</p>
+    </header>
+
+    <article class="featured card" data-reveal>
+      <div class="featured__text">
+        <p class="tag">{featured.tag}</p>
+        <h3 class="h3">{featured.title}</h3>
+        <p class="muted">{featured.body}</p>
+        <dl class="featured__stats">
+          {
+            featured.stats.map((stat) => (
+              <div class="featured__stat">
+                <dt class="small muted">{stat.label}</dt>
+                <dd class="figure">{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="featured__media">
+        <Image src={aida} alt={featured.imageAlt} widths={[400, 600, 800]} sizes="(min-width: 900px) 460px, 90vw" />
+      </div>
+    </article>
+
+    <ul class="uses" role="list">
+      {
+        uses.map(([id, use]) => {
+          const image = images[id];
+          return (
+            <li class="use card" data-reveal>
+              {image && (
+                <div class="use__media">
+                  <Image
+                    src={image.src}
+                    alt={use.imageAlt}
+                    widths={[400, 600, 800]}
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                    style={`object-position:${image.position}`}
+                  />
+                </div>
+              )}
+              <div class="use__body">
+                <p class="tag">{use.tag}</p>
+                <h3 class="h3">{use.title}</h3>
+                <p class="muted">{use.body}</p>
+                {use.highlight && <p class="use__highlight">{use.highlight}</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .karaca__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 16px;
+    align-items: end;
+  }
+
+  .karaca__head .h2 {
+    grid-column: span 6;
+  }
+
+  .karaca__head .lead {
+    grid-column: 8 / span 5;
+  }
+
+  .card {
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-media);
+  }
+
+  .tag {
+    display: inline-block;
+    justify-self: start;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--mint-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  .featured__text {
+    grid-column: span 7;
+    display: grid;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .featured__text > p.muted {
+    max-width: 56ch;
+  }
+
+  .featured__stats {
+    display: flex;
+    gap: 0;
+    margin-top: 12px;
+  }
+
+  .featured__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-inline: 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .featured__stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .featured__stat dt {
+    max-width: 18ch;
+  }
+
+  .featured__media {
+    grid-column: span 5;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--mint-soft);
+  }
+
+  .featured__media :global(img) {
+    width: auto;
+    max-width: 100%;
+    max-height: 340px;
+    height: auto;
+  }
+
+  .uses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+    margin: var(--gutter) 0 0;
+  }
+
+  .use__media {
+    aspect-ratio: 16 / 10;
+    background: var(--mint-soft);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .use__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .use__body {
+    display: grid;
+    gap: 10px;
+    padding: 20px 22px 22px;
+  }
+
+  .use__highlight {
+    font-weight: 600;
+  }
+
+  @media (max-width: 1023px) {
+    .uses {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .karaca__head .h2,
+    .karaca__head .lead {
+      grid-column: 1 / -1;
+    }
+
+    .featured__text,
+    .featured__media {
+      grid-column: 1 / -1;
+    }
+
+    .featured__media {
+      order: -1;
+    }
+
+    .featured__media :global(img) {
+      max-width: 340px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .uses {
+      grid-template-columns: 1fr;
+    }
+
+    .featured__stat .figure {
+      font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+  }
+</style>

@@ -1,0 +1,318 @@
+---
+/*
+ * Solda dikey sekme listesi, sağda tek bir VideoFrame. Seçili sekmenin açıklaması (ve varsa
+ * adımları) açılır, çerçeve o sekmenin ortamını gösterir. Kendi kendine dönmez; kullanıcı seçer.
+ * Mobilde sekmeler yatay kaydırılan etiketlere dönüşür, açıklama çerçevenin altına geçer.
+ */
+import VideoFrame from './VideoFrame.astro';
+import { getMedia, type MediaId } from '../data/media';
+import { t, type Locale } from '../i18n';
+
+export interface MediaTabItem {
+  id: MediaId;
+  title: string;
+  body: string;
+  steps?: string[];
+}
+
+interface Props {
+  locale: Locale;
+  /** Sayfada benzersiz önek (id üretimi için). */
+  prefix: string;
+  label: string;
+  items: MediaTabItem[];
+  /** Sekme başlığının önüne 1, 2, 3 numarası koyar. */
+  numbered?: boolean;
+}
+
+const { locale, prefix, label, items, numbered = false } = Astro.props;
+const dict = t(locale);
+const media = items.map((item) => getMedia(item.id, locale));
+---
+
+<div class="mtabs" data-mediatabs>
+  <div class="mtabs__list" role="tablist" aria-label={label} aria-orientation="vertical">
+    {
+      items.map((item, index) => (
+        <button
+          type="button"
+          role="tab"
+          class="mtabs__tab"
+          id={`${prefix}-tab-${item.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls={`${prefix}-panel`}
+          aria-labelledby={`${prefix}-tab-${item.id}-title`}
+          tabindex={index === 0 ? 0 : -1}
+          data-item={item.id}
+        >
+          <span class="mtabs__title" id={`${prefix}-tab-${item.id}-title`}>
+            {numbered && <span class="mtabs__num">{index + 1}</span>}
+            {item.title}
+          </span>
+          <span class="mtabs__detail" data-detail={item.id} hidden={index !== 0}>
+            <span class="mtabs__body">{item.body}</span>
+            {item.steps && (
+              <span class="mtabs__steps">
+                {item.steps.map((step, i) => (
+                  <span class="mtabs__step">
+                    <span class="mtabs__step-num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </span>
+                ))}
+              </span>
+            )}
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="mtabs__panel" id={`${prefix}-panel`} role="tabpanel" aria-labelledby={`${prefix}-tab-${items[0].id}`}>
+    <VideoFrame
+      media={media}
+      playLabel={dict.a11y.playVideo}
+      sizes="(min-width: 1368px) 760px, (min-width: 900px) 58vw, 100vw"
+    />
+  </div>
+</div>
+
+<style>
+  .mtabs {
+    --panel-w: min(
+      calc((100% - 11 * var(--gutter)) / 12 * 7 + 6 * var(--gutter)),
+      calc((100svh - var(--nav-h) - 2 * var(--section-y-tight) - 260px - 38px) * 1.6)
+    );
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--panel-w);
+    column-gap: calc(2 * var(--gutter));
+    align-items: start;
+  }
+
+  .mtabs__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .mtabs__tab {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 16px 18px 16px 15px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    transition: background-color 160ms var(--ease-out);
+  }
+
+  .mtabs__tab:hover {
+    background: rgba(11, 43, 38, 0.04);
+  }
+
+  .mtabs__tab[aria-selected='true'] {
+    background: var(--mint-soft);
+    border-left-color: var(--ink);
+  }
+
+  .mtabs__tab:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .mtabs__title {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .mtabs__num {
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mtabs__detail {
+    display: grid;
+    gap: 12px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .mtabs__detail[hidden] {
+    display: none;
+  }
+
+  .mtabs__steps {
+    display: grid;
+    gap: 6px;
+  }
+
+  .mtabs__step {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    color: var(--ink);
+  }
+
+  .mtabs__step-num {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 899px) {
+    .mtabs {
+      display: block;
+    }
+
+    .mtabs__list {
+      flex-direction: row;
+      gap: 8px;
+      margin-inline: calc(-1 * var(--edge));
+      padding: 0 var(--edge) 4px;
+      overflow-x: auto;
+      border-top: 0;
+      scrollbar-width: none;
+    }
+
+    .mtabs__list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mtabs__tab {
+      flex: none;
+      display: flex;
+      width: auto;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    .mtabs__tab[aria-selected='true'] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .mtabs__tab[aria-selected='true'] .mtabs__num {
+      color: var(--mint);
+    }
+
+    .mtabs__title {
+      font-size: 0.9375rem;
+    }
+
+    /* Mobilde açıklama sekmenin içinde değil, çerçevenin altında gösterilir. */
+    .mtabs__tab .mtabs__detail {
+      display: none;
+    }
+
+    .mtabs__panel {
+      margin-top: 20px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mediatabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]'));
+    const panel = root.querySelector<HTMLElement>(':scope > [role="tabpanel"]')!;
+    const frame = panel.querySelector<HTMLElement>('[data-videoframe]');
+
+    // Mobil için açıklamanın bir kopyasını çerçevenin altına koy.
+    const mobileDetail = document.createElement('div');
+    mobileDetail.className = 'mtabs__mobile';
+    panel.appendChild(mobileDetail);
+
+    const select = (tab: HTMLButtonElement, focus: boolean) => {
+      const id = tab.dataset.item!;
+      tabs.forEach((other) => {
+        const selected = other === tab;
+        other.setAttribute('aria-selected', String(selected));
+        other.tabIndex = selected ? 0 : -1;
+        const detail = other.querySelector<HTMLElement>('[data-detail]');
+        if (detail) detail.hidden = !selected;
+      });
+      const detail = tab.querySelector<HTMLElement>('[data-detail]');
+      mobileDetail.innerHTML = detail ? detail.innerHTML : '';
+      panel.setAttribute('aria-labelledby', tab.id);
+      frame?.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id } }));
+      if (focus) tab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (event) => {
+        const last = tabs.length - 1;
+        let next: number | null = null;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = index === last ? 0 : index + 1;
+        if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = index === 0 ? last : index - 1;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = last;
+        if (next === null) return;
+        event.preventDefault();
+        select(tabs[next], true);
+      });
+    });
+
+    const initial = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
+    const detail = initial.querySelector<HTMLElement>('[data-detail]');
+    mobileDetail.innerHTML = detail ? detail.innerHTML : '';
+  });
+</script>
+
+<style is:global>
+  .mtabs__mobile {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .mtabs__mobile {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--ink-2);
+    }
+
+    .mtabs__mobile .mtabs__steps {
+      display: grid;
+      gap: 6px;
+    }
+
+    .mtabs__mobile .mtabs__step {
+      display: flex;
+      gap: 10px;
+      color: var(--ink);
+    }
+
+    .mtabs__mobile .mtabs__step-num {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  }
+</style>

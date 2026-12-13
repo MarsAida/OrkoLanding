@@ -8,27 +8,20 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const { logos } = dict.proof;
 ---
 
 <section class="proof surface-paper" aria-labelledby="proof-title">
   <div class="container">
-    <div class="proof__logos" data-reveal>
-      <h2 class="proof__title small" id="proof-title">{dict.proof.heading}</h2>
-      <ul role="list" aria-label={dict.a11y.customerLogos}>
-        <li><CustomerLogo id="karaca" label={logos.karaca} height={30} /></li>
-        <li><CustomerLogo id="alarko" label={logos.alarko} height={24} /></li>
-        <li><CustomerLogo id="umvion" label={logos.umvion} height={44} /></li>
-      </ul>
+    <div class="proof__head" data-reveal>
+      <CustomerLogo id="karaca" label={dict.proof.logoAlt} height={36} solid />
+      <h2 class="h3 proof__title" id="proof-title">{dict.proof.statement}</h2>
     </div>
 
     <dl class="proof__stats" data-reveal>
       {
         dict.proof.stats.map((stat) => (
           <div class="proof__stat">
-            <dt class="small muted">
-              {stat.label} <span class="proof__source">— {stat.source}</span>
-            </dt>
+            <dt class="small muted">{stat.label}</dt>
             <dd class="figure">{stat.value}</dd>
           </div>
         ))
@@ -39,49 +32,30 @@ const { logos } = dict.proof;
 
 <style>
   .proof {
-    padding-top: calc(96px + 64px);
-    padding-bottom: var(--section-y);
+    padding-top: calc(96px + clamp(40px, 4.5vh, 64px));
+    padding-bottom: clamp(48px, 7vh, 88px);
   }
 
-  .proof__logos {
+  .proof__head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 24px 56px;
-  }
-
-  .proof__title {
-    flex: none;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
-  .proof__logos ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 24px 56px;
-    margin: 0;
+    gap: 16px 28px;
   }
 
   .proof__stats {
     display: grid;
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-    margin-top: 72px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 40px;
   }
 
   .proof__stat {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    gap: 12px;
-    padding-inline: clamp(16px, 2.5vw, 40px);
+    gap: 10px;
+    padding-inline: clamp(16px, 2.5vw, 32px);
     border-left: 1px solid var(--line);
-  }
-
-  .proof__stat:last-child {
-    padding-right: 0;
   }
 
   .proof__stat:first-child {
@@ -90,45 +64,31 @@ const { logos } = dict.proof;
   }
 
   .proof__stat dt {
-    max-width: 20ch;
-  }
-
-  .proof__source {
-    white-space: nowrap;
+    max-width: 22ch;
   }
 
   @media (max-width: 767px) {
     .proof {
-      padding-top: calc(48px + 48px);
-    }
-
-    .proof__logos,
-    .proof__logos ul {
-      gap: 20px 28px;
-    }
-
-    .proof__logos ul {
-      --logo-scale: 0.72;
+      padding-top: calc(48px + 40px);
     }
 
     .proof__stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      justify-content: stretch;
-      row-gap: 40px;
-      margin-top: 48px;
+      row-gap: 32px;
+      margin-top: 36px;
     }
 
     .proof__stat {
       padding-inline: 16px;
     }
 
-    .proof__stat .figure {
-      font-size: clamp(2rem, 9vw, 2.75rem);
-    }
-
     .proof__stat:nth-child(odd) {
       padding-left: 0;
       border-left: 0;
+    }
+
+    .proof__stat .figure {
+      font-size: clamp(1.75rem, 8vw, 2.25rem);
     }
   }
 </style>

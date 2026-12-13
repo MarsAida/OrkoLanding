@@ -12,7 +12,7 @@ const dict = t(locale);
 
 <section class="faq surface-mist section" id={dict.ids.faq} aria-labelledby="faq-title">
   <div class="container faq__inner">
-    <h2 class="h2 faq__title" id="faq-title" data-reveal>{dict.faq.title}</h2>
+    <h2 class="h2-sm faq__title" id="faq-title" data-reveal>{dict.faq.title}</h2>
     <div class="faq__list" data-reveal>
       {
         dict.faq.items.map((item) => (
@@ -56,8 +56,8 @@ const dict = t(locale);
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-block: 24px;
-    font-size: 1.125rem;
+    padding-block: 17px;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.4;
     list-style: none;
@@ -85,7 +85,7 @@ const dict = t(locale);
 
   .faq__item p {
     max-width: var(--measure);
-    padding-bottom: 28px;
+    padding-bottom: 24px;
     text-wrap: pretty;
   }
 

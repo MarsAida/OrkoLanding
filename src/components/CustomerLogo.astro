@@ -1,9 +1,9 @@
 ---
 /*
- * Müşteri logoları tek renkte gösterilir: SVG'ler `currentColor` ile, PNG'ler siyah siluete
- * çevrilip (koyu zeminde beyaza) gösterilir. Kaynaklar docs/wix-handoff.md içinde.
+ * Müşteri logoları tek renkte gösterilir: SVG'ler `currentColor` ile, PNG'ler aynı rengi alan bir
+ * maske olarak. Kaynaklar docs/wix-handoff.md içinde.
  */
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import karaca from '../assets/customers/karaca.svg?raw';
 import alarko from '../assets/customers/alarko-carrier.svg?raw';
 import umvion from '../assets/customers/umvion.png';
@@ -16,12 +16,16 @@ interface Props {
   /** Logonun piksel yüksekliği; logolar optik olarak eşitlenecek şekilde ayrı ayrı verilir. */
   height: number;
   onDark?: boolean;
+  /** Tam opak ink (varsayılan %70 opaklık). */
+  solid?: boolean;
   class?: string;
 }
 
-const { id, label, height, onDark = false, class: className } = Astro.props;
+const { id, label, height, onDark = false, solid = false, class: className } = Astro.props;
 
 const svgs: Partial<Record<CustomerId, string>> = { karaca, alarko };
+// PNG logolar maske olarak kullanılır; böylece SVG'lerle aynı `currentColor` tonunu alır.
+const raster = svgs[id] ? undefined : await getImage({ src: umvion, format: 'png' });
 const svg = svgs[id]?.replace(
   '<svg',
   `<svg role="img" aria-label="${label}" height="${height}" style="height:calc(var(--logo-scale, 1) * ${height}px);width:auto"`,
@@ -30,11 +34,14 @@ const svg = svgs[id]?.replace(
 
 {
   svg ? (
-    <span class:list={['logo', onDark && 'logo--on-dark', className]} set:html={svg} />
+    <span class:list={['logo', onDark && 'logo--on-dark', solid && 'logo--solid', className]} set:html={svg} />
   ) : (
-    <span class:list={['logo', 'logo--raster', onDark && 'logo--on-dark', className]}>
-      <Image src={umvion} alt={label} height={height * 2} style={`height:calc(var(--logo-scale, 1) * ${height}px);width:auto`} />
-    </span>
+    <span
+      class:list={['logo', 'logo--raster', onDark && 'logo--on-dark', solid && 'logo--solid', className]}
+      role="img"
+      aria-label={label}
+      style={`height:calc(var(--logo-scale, 1) * ${height}px);aspect-ratio:${umvion.width} / ${umvion.height};--logo-src:url(${raster!.src})`}
+    />
   )
 }
 
@@ -46,16 +53,18 @@ const svg = svgs[id]?.replace(
     opacity: 0.7;
   }
 
+  .logo--solid {
+    opacity: 1;
+  }
+
   .logo--on-dark {
     color: var(--paper);
     opacity: 0.9;
   }
 
-  .logo--raster :global(img) {
-    filter: brightness(0);
-  }
-
-  .logo--raster.logo--on-dark :global(img) {
-    filter: brightness(0) invert(1);
+  .logo--raster {
+    background-color: currentColor;
+    -webkit-mask: var(--logo-src) center / contain no-repeat;
+    mask: var(--logo-src) center / contain no-repeat;
   }
 </style>

@@ -12,8 +12,8 @@ const dict = t(locale);
 <section class="trust surface-paper section" aria-labelledby="trust-title">
   <div class="container trust__inner">
     <div class="trust__intro" data-reveal>
-      <h2 class="h2" id="trust-title">{dict.trust.title}</h2>
-      <p class="lead muted">{dict.trust.body}</p>
+      <h2 class="h2-sm" id="trust-title">{dict.trust.title}</h2>
+      <p class="muted">{dict.trust.body}</p>
     </div>
     <ul class="trust__grid" role="list" data-reveal>
       {
@@ -40,19 +40,20 @@ const dict = t(locale);
   .trust__intro {
     grid-column: span 5;
     display: grid;
-    gap: 24px;
+    gap: 16px;
+    max-width: 44ch;
   }
 
   .trust__grid {
     grid-column: 7 / span 6;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 36px var(--gutter);
+    gap: 28px var(--gutter);
     margin: 0;
   }
 
   .trust__grid li {
-    padding-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
   }
 

@@ -30,7 +30,6 @@ const dict = t(locale);
       <VideoFrame
         media={getMedia('hero', locale)}
         playLabel={dict.a11y.playVideo}
-        pendingLabel={dict.media.pending}
         eager
       />
     </div>
@@ -40,7 +39,7 @@ const dict = t(locale);
 <style>
   .hero {
     --overlap: 96px;
-    padding-top: clamp(48px, min(7vw, 9vh), 96px);
+    padding-top: clamp(40px, min(6vw, 6vh), 88px);
   }
 
   .hero__title {
@@ -59,7 +58,7 @@ const dict = t(locale);
   }
 
   .hero__lead {
-    margin-top: 28px;
+    margin-top: 24px;
   }
 
   .hero__actions {
@@ -72,10 +71,10 @@ const dict = t(locale);
   .hero__frame {
     position: relative;
     z-index: 1;
-    /* Çerçeve (16:10 + 36px çubuk) gezinme çubuğunun altında tek ekrana sığsın. */
-    max-width: calc((100svh - var(--nav-h) - 48px - 38px) * 1.6);
-    margin-inline: auto;
-    margin-top: clamp(40px, min(5vw, 6vh), 64px);
+    /* Çerçeve (16:10 + 36px çubuk) gezinme çubuğunun altında tek ekrana sığsın; gerekirse
+       genişlik sağdan kısılır, sol kenar metinle aynı kalır. */
+    max-width: calc((min(100svh - var(--nav-h) - 48px, 66svh) - 38px) * 1.6);
+    margin-top: clamp(32px, min(4vw, 4.5vh), 56px);
     margin-bottom: calc(-1 * var(--overlap));
   }
 

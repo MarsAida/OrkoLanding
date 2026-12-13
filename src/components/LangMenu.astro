@@ -1,0 +1,177 @@
+---
+/*
+ * Gezinme çubuğundaki dil seçici: küre ikonlu açılır liste (açma/kapama düğmesi + bağlantı listesi).
+ * Yeni dil eklenince çubukta yer kaplamaz. Klavye: Enter/Boşluk ya da Aşağı ok açar,
+ * oklar dolaşır, Esc kapatır ve odağı düğmeye geri verir.
+ */
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Icon from './Icon.astro';
+import { locales, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const id = 'lang-menu';
+---
+
+<div class="langmenu" data-langmenu>
+  <button
+    type="button"
+    class="langmenu__toggle"
+    aria-expanded="false"
+    aria-controls={id}
+    aria-label={`${dict.a11y.languageMenu}: ${dict.meta.langShort}`}
+    data-langmenu-toggle
+  >
+    <Icon name="globe" size={18} />
+    <span aria-hidden="true">{dict.meta.langShort}</span>
+    <Icon name="chevron-down" size={16} class="langmenu__chevron" />
+  </button>
+  <ul class="langmenu__list" id={id} role="list" hidden data-langmenu-list>
+    {
+      locales.map((l) => {
+        const d = t(l);
+        return (
+          <li>
+            <a
+              href={getRelativeLocaleUrl(l)}
+              hreflang={d.meta.lang}
+              lang={d.meta.lang}
+              aria-current={l === locale ? 'page' : undefined}
+            >
+              <span class="langmenu__short">{d.meta.langShort}</span>
+              {d.meta.langName}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .langmenu {
+    position: relative;
+  }
+
+  .langmenu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .langmenu__toggle:hover {
+    background: rgba(11, 43, 38, 0.06);
+  }
+
+  .langmenu__toggle :global(.langmenu__chevron) {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .langmenu__toggle[aria-expanded='true'] :global(.langmenu__chevron) {
+    transform: rotate(180deg);
+  }
+
+  .langmenu__list {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    min-width: 180px;
+    margin: 0;
+    padding: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+  }
+
+  .langmenu__list[hidden] {
+    display: none;
+  }
+
+  .langmenu__list a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .langmenu__list a:hover {
+    background: var(--mist);
+  }
+
+  .langmenu__list a[aria-current='page'] {
+    background: var(--mint-soft);
+    font-weight: 600;
+  }
+
+  .langmenu__list a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .langmenu__short {
+    width: 2ch;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-langmenu]').forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-langmenu-toggle]')!;
+    const list = root.querySelector<HTMLElement>('[data-langmenu-list]')!;
+    const items = () => Array.from(list.querySelectorAll<HTMLAnchorElement>('a'));
+
+    const setOpen = (open: boolean, focusFirst = false) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      list.hidden = !open;
+      if (open && focusFirst) items()[0]?.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setOpen(true, true);
+      }
+    });
+    list.addEventListener('keydown', (event) => {
+      const links = items();
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = event.key === 'ArrowDown' ? (index + 1) % links.length : (index - 1 + links.length) % links.length;
+        links[next].focus();
+      }
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    root.addEventListener('focusout', (event) => {
+      if (!root.contains(event.relatedTarget as Node)) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (!root.contains(event.target as Node)) setOpen(false);
+    });
+  });
+</script>

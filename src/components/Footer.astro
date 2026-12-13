@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import LangSwitch from './LangSwitch.astro';
 import logoDark from '../assets/logos/logo-dark.png';
 import marsLogo from '../assets/logos/mars-logo.png';
-import { links } from '../data/links';
+import { links, showPoweredBy } from '../data/links';
 import { t, type Locale } from '../i18n';
 
 interface Props {
@@ -18,15 +18,14 @@ const columns = [
   {
     title: footer.columns.product,
     items: [
-      { href: `#${ids.tour}`, label: footer.links.tour },
+      { href: `#${ids.start}`, label: footer.links.start },
       { href: `#${ids.capabilities}`, label: footer.links.capabilities },
-      { href: `#${ids.templates}`, label: footer.links.templates },
     ],
   },
   {
     title: footer.columns.company,
     items: [
-      { href: `#${ids.customers}`, label: footer.links.customers },
+      { href: `#${ids.karaca}`, label: footer.links.karaca },
       { href: `#${ids.demo}`, label: footer.links.contact },
     ],
   },
@@ -68,17 +67,21 @@ const columns = [
     <div class="footer__bottom small">
       <LangSwitch locale={locale} />
       <p class="muted">{footer.copyright}</p>
-      <p class="footer__mars muted">
-        {footer.poweredBy}
-        <Image src={marsLogo} alt={footer.marsLogoAlt} height={64} class="footer__mars-logo" />
-      </p>
+      {
+        showPoweredBy && (
+          <p class="footer__mars muted">
+            {footer.poweredBy}
+            <Image src={marsLogo} alt={footer.marsLogoAlt} height={64} class="footer__mars-logo" />
+          </p>
+        )
+      }
     </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding-block: 80px 40px;
+    padding-block: 64px 32px;
   }
 
   .footer__top {
@@ -136,8 +139,8 @@ const columns = [
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 32px;
-    margin-top: 72px;
-    padding-top: 28px;
+    margin-top: 48px;
+    padding-top: 24px;
     border-top: 1px solid var(--line-on-ink);
   }
 

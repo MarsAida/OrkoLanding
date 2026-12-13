@@ -18,19 +18,23 @@ Orko, kurumların sohbet, ses ve telefon üzerinde çalışan AI ajanlarını ta
 - **Ana mesaj:** Orko sahada kanıtlanmış bir platformdur. Ölçülmemiş iddialar ("yüksek performans" vb.) yerine gerçek müşteri kullanımı anlatılır.
 - **Diller:** Türkçe ve İngilizce. Yeni dil eklemek tek bir metin dosyası çevirmekle yapılabilmeli.
 
-## Müşteri kanıtları (onaylı)
+## Müşteri kanıtları (onaylı, v2 ile güncel)
 
-| Müşteri | Söylenebilecek |
+Ana kanıt tek ve derin bir hikâyedir: Karaca her gün Orko ile çalışıyor. Logo duvarı ve müşteri alıntısı yok. Anlatıda Mars'tan söz edilmez.
+
+| Kullanım | Söylenebilecek |
 |---|---|
-| Karaca | Orko'nun neredeyse tüm özellikleri Karaca'da üretimde. Aida asistanı iki Black Friday'i Orko üzerinde sorunsuz geçirdi (yıl yazılmaz). Günde yaklaşık 30.000 LLM çağrısı. |
-| Karaca AIDA | Web ve mobilde doğal dille ürün bulma, kişiselleştirilmiş hediye önerisi, kampanya desteği. Satış dönüşüm oranında **%7** artış, müşteri hizmetleri yükünde **%40** azalma, 7/24 destek. |
-| Connectly AIDA | Mağaza satış danışmanları için stok sorgulama, benzer ürün bulma, teknik bilgi. **600+** mağaza personeli. |
-| Kiosk Live AIDA | Karaca mağazalarında müşteriyle birebir canlı sesli görüşme; çok dilli destek, hızlı ürün karşılaştırma, mağaza stok ve ürün bilgisi. |
-| Luma | Orko üzerinde geliştirilen analitik asistan; satış verisinden trend analizi ve raporlama. |
-| Umvion — UMİ | Helpdesk hattına gelen telefonları karşılayan sesli asistan. Arayanı dinler, sık sorunları adım adım çözdürür, çözemediği çağrıyı özetiyle ekibe aktarır, arayanın diline geçer. Orko'nun sesli ajan altyapısıyla telefonda çalışır. |
-| Alarko Carrier | Yalnızca logo ve "Orko'yu seçti". "Kullanıyor" veya "canlıda" denmez. |
+| Karaca — alışveriş asistanı (Aida) | **Yalnızca mobil uygulamada** (web'de yok). Ürün bulma, hediye önerisi, kampanya desteği. Satış dönüşümünde %7 artış, müşteri hizmetleri yükünde %40 azalma. İki Black Friday'i sorunsuz geçirdi (yıl yazılmaz). |
+| Karaca — mağazada sesli asistan (Kiosk Live Aida) | Mağazadaki kioskta sesli asistan (tek kullanım). Çok dilli, ürün karşılaştırma, stok ve ürün bilgisi. |
+| Karaca — mağaza ekibinin yardımcısı (Connectly Aida) | 600+ mağaza çalışanı. Stok, benzer ürün, teknik bilgi. |
+| Karaca — yorum analizi ve özeti | Pazar yerlerindeki Karaca ürün yorumları; "on binlerce yorum" (kesin rakam yok). |
+| Karaca — çalışan memnuniyeti anketi | İnsan kaynakları için; Sesli Anket şablonundan geliştirildi; çalışanları telefonla arar. Yayına alınmak üzere; süre/geçmiş iddiası yok. |
+| Karaca — satış analizi (Luma) | Satış verisinden eğilim analizi ve raporlama. |
+| Karaca — hacim | Günde yaklaşık 30.000 yapay zekâ çağrısı. |
+| Umvion | Destek hattını arayanları sesli ajan karşılar; destek kaydı için bilgileri toplar, e-posta ya da Teams üzerinden ekibe iletir. |
+| Alarko Carrier | Web ve mobilde dijital danışmanını Orko ile **kuruyor** (henüz canlı değil; "kullanıyor" denmez). |
 
-Eski sayfadaki "%24 dönüşüm artışı" yanlıştır; doğrusu %7.
+Yeni vaat (onaylı): ihtiyaca özel şablon, entegrasyon ve eklenti geliştirme. Süre, fiyat ya da "her şeyi yaparız" sözü verilmez.
 
 ## Ürün yetenekleri (koddan doğrulandı)
 
@@ -50,4 +54,4 @@ WhatsApp, Slack veya Telegram entegrasyonu; paralel dallar; alt akışlar; çokl
 
 ## Terimler
 
-Ürün arayüzündeki adlar kullanılır: Flow, Playground, Approvals, Copilot, Knowledge Base.
+Türkçe sayfada ürün adları Türkçe: Bilgi bankası, Onay kutusu, Deneme alanı (Playground), Sesli anket; "Copilot" ve "Playground" özel ad olarak kalabilir. "AI" Türkçe sayfada yalnızca "AI ajan platformu" etiketinde. İngilizce sayfada: Flow, Playground, Approvals, Copilot, Knowledge Base.

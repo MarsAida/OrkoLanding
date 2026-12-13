@@ -22,9 +22,10 @@ const { locale, class: className } = Astro.props;
             hreflang={dict.meta.lang}
             lang={dict.meta.lang}
             aria-current={current ? 'page' : undefined}
-            aria-label={dict.a11y.switchLanguage}
+            title={dict.a11y.switchLanguage}
           >
             {dict.meta.langShort}
+            <span class="visually-hidden"> — {dict.meta.langName}</span>
           </a>
         </li>
       );

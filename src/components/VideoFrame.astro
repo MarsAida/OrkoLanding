@@ -2,7 +2,7 @@
 /*
  * Ürün penceresi çerçevesi. Bir ya da birden çok ortam alır; birden çoksa katmanlar üst üste
  * durur ve yalnızca ilki görünür. Başka bir katmana geçmek için çerçeveye olay gönderin:
- *   frame.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id: 'tour2' } }))
+ *   frame.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id: 'flowDebug' } }))
  *
  * Ortamın videosu varsa görünüme girince yüklenir, sessiz ve döngüde oynar.
  * `prefers-reduced-motion: reduce` durumunda yalnızca kapak karesi ve oynat düğmesi gösterilir.
@@ -16,8 +16,6 @@ import { withBase } from '../lib/url';
 interface Props {
   media: Media | Media[];
   playLabel: string;
-  /** Kapak görseli olmayan ortamda gösterilen kısa not. */
-  pendingLabel: string;
   /** İlk ekranda görünen çerçeve için görseli hemen ve öncelikli yükler. */
   eager?: boolean;
   sizes?: string;
@@ -28,7 +26,6 @@ interface Props {
 const {
   media,
   playLabel,
-  pendingLabel,
   eager = false,
   sizes = '(min-width: 1368px) 1240px, calc(100vw - 2 * clamp(20px, 5vw, 64px))',
   class: className,
@@ -40,14 +37,17 @@ const widths = [640, 960, 1280, 1600, 2000];
 
 const layers = await Promise.all(
   items.map(async (item, index) => {
-    const isAsset = item.poster !== undefined && typeof item.poster !== 'string';
-    const posterUrl =
-      item.poster === undefined
-        ? undefined
-        : isAsset
-          ? (await getImage({ src: item.poster as ImageMetadata, width: 1600, format: 'webp' })).src
-          : withBase(item.poster as string);
-    return { item, index, isAsset, posterUrl };
+    const isAsset = typeof item.poster !== 'string';
+    const asset = isAsset ? (item.poster as ImageMetadata) : undefined;
+    const posterUrl = asset
+      ? (await getImage({ src: asset, width: Math.min(1600, asset.width), format: 'webp' })).src
+      : withBase(item.poster as string);
+    // contain: kırpmadan ortala, kendi boyutunun en çok 2 katına büyüt.
+    const containStyle =
+      item.fit === 'contain' && asset
+        ? `max-width:min(100%, ${asset.width * 2}px);max-height:min(100%, ${asset.height * 2}px)`
+        : undefined;
+    return { item, index, asset, posterUrl, containStyle };
   }),
 );
 ---
@@ -58,7 +58,7 @@ const layers = await Promise.all(
   </div>
   <div class="frame__viewport">
     {
-      layers.map(({ item, index, isAsset, posterUrl }) => {
+      layers.map(({ item, index, asset, posterUrl, containStyle }) => {
         const active = index === 0;
         const loading = eager && active ? 'eager' : 'lazy';
         return (
@@ -88,18 +88,14 @@ const layers = await Promise.all(
                   <span class="visually-hidden">{playLabel}</span>
                 </button>
               </>
-            ) : !posterUrl ? (
-              <div class="frame__pending" role="img" aria-label={item.alt}>
-                <Icon name="play" size={20} />
-                <span>{pendingLabel}</span>
-              </div>
-            ) : isAsset ? (
+            ) : asset ? (
               <Image
                 class="frame__media"
-                src={item.poster as ImageMetadata}
+                src={asset}
                 alt={item.alt}
-                widths={widths}
+                widths={containStyle ? [asset.width, Math.min(asset.width * 2, 2000)] : widths}
                 sizes={sizes}
+                style={containStyle}
                 format="webp"
                 loading={loading}
                 fetchpriority={eager && active ? 'high' : undefined}
@@ -171,33 +167,16 @@ const layers = await Promise.all(
   }
 
   .frame__layer--contain {
-    background: var(--paper);
+    display: grid;
+    place-items: center;
+    padding: 4%;
+    background: var(--mist);
   }
 
   .frame__layer--contain .frame__media {
+    width: auto;
+    height: auto;
     object-fit: contain;
-    object-position: center;
-    padding: 4%;
-  }
-
-  .frame__pending {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    height: 100%;
-    color: var(--ink-2);
-    font-size: var(--fs-small);
-    font-weight: 600;
-  }
-
-  .frame__pending :global(svg) {
-    width: 44px;
-    height: 44px;
-    padding: 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 50%;
   }
 
   .frame__play {

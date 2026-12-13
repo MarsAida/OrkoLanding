@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
+import LangMenu from './LangMenu.astro';
 import LangSwitch from './LangSwitch.astro';
 import logo from '../assets/logos/logo.png';
 import { links } from '../data/links';
@@ -15,9 +16,9 @@ interface Props {
 const { locale } = Astro.props;
 const dict = t(locale);
 const items = [
-  { href: `#${dict.ids.tour}`, label: dict.nav.tour },
+  { href: `#${dict.ids.karaca}`, label: dict.nav.karaca },
+  { href: `#${dict.ids.start}`, label: dict.nav.start },
   { href: `#${dict.ids.capabilities}`, label: dict.nav.capabilities },
-  { href: `#${dict.ids.customers}`, label: dict.nav.customers },
   { href: `#${dict.ids.faq}`, label: dict.nav.faq },
 ];
 ---
@@ -25,7 +26,7 @@ const items = [
 <header class="nav" data-nav>
   <div class="container nav__bar">
     <a class="nav__home" href={getRelativeLocaleUrl(locale)} aria-label={dict.a11y.homeLink}>
-      <Image src={logo} alt="" height={56} loading="eager" class="nav__logo" />
+      <Image src={logo} alt="" height={64} loading="eager" class="nav__logo" />
     </a>
 
     <nav class="nav__links" aria-label={dict.a11y.mainNav}>
@@ -35,9 +36,9 @@ const items = [
     </nav>
 
     <div class="nav__actions">
-      <LangSwitch locale={locale} />
+      <LangMenu locale={locale} />
       <a class="nav__login" href={links.app}>{dict.nav.login}</a>
-      <Button href={`#${dict.ids.demo}`}>{dict.nav.demo}</Button>
+      <Button href={`#${dict.ids.demo}`} size="sm">{dict.nav.demo}</Button>
     </div>
 
     <button
@@ -83,8 +84,8 @@ const items = [
   .nav__bar {
     display: flex;
     align-items: center;
-    gap: 32px;
-    height: var(--nav-h);
+    /* Alt kenarlık dahil toplam yükseklik --nav-h. */
+    height: calc(var(--nav-h) - 1px);
   }
 
   .nav__home {
@@ -95,16 +96,16 @@ const items = [
 
   .nav__home :global(.nav__logo) {
     width: auto;
-    height: 30px;
+    height: 32px;
   }
 
   .nav__links {
-    margin-left: auto;
+    margin-left: 48px;
   }
 
   .nav__links ul {
     display: flex;
-    gap: 4px;
+    gap: 32px;
     margin: 0;
   }
 
@@ -113,10 +114,10 @@ const items = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding-inline: 12px;
-    border-radius: var(--radius-control);
+    font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     color: var(--ink);
   }
 
@@ -130,7 +131,8 @@ const items = [
   .nav__actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 28px;
+    margin-left: auto;
   }
 
   .nav__toggle {
@@ -139,7 +141,7 @@ const items = [
     width: 48px;
     height: 48px;
     margin-left: auto;
-    margin-right: -10px;
+    margin-right: -12px;
     padding: 0;
     border: 0;
     border-radius: var(--radius-control);
@@ -181,9 +183,8 @@ const items = [
     display: block;
     padding-block: 16px;
     border-bottom: 1px solid var(--line);
-    font-size: 1.375rem;
-    font-stretch: 110%;
-    font-weight: 700;
+    font-size: 1.25rem;
+    font-weight: 600;
     text-decoration: none;
     color: var(--ink);
   }
@@ -194,7 +195,7 @@ const items = [
     margin-top: 28px;
   }
 
-  @media (max-width: 1119px) {
+  @media (max-width: 1099px) {
     .nav__links,
     .nav__actions {
       display: none;
@@ -205,13 +206,13 @@ const items = [
     }
   }
 
-  @media (min-width: 1120px) {
+  @media (min-width: 1100px) {
     .nav__panel {
       display: none !important;
     }
   }
 
-  @media (min-width: 768px) and (max-width: 1119px) {
+  @media (min-width: 768px) and (max-width: 1099px) {
     .nav__panel-actions {
       grid-template-columns: auto auto 1fr;
       align-items: center;
@@ -219,6 +220,12 @@ const items = [
 
     .nav__panel-actions :global(.btn) {
       width: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .nav__home :global(.nav__logo) {
+      height: 28px;
     }
   }
 </style>
@@ -243,7 +250,7 @@ const items = [
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 1120px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', (event) => {
       if (event.matches) setOpen(false);
     });
   });
