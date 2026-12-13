@@ -28,7 +28,7 @@ Bölüm başlıkları, düğmeler, sekmeler, form etiketleri, hata/başarı mesa
 | 10 | Demo (form) | Mint | `demo` / `demo` | [10](screens/desktop/10-demo.jpg) | [10](screens/mobile/10-demo.jpg) |
 | 11 | Alt bilgi | Ink | — | [11](screens/desktop/11-alt-bilgi.jpg) | [11](screens/mobile/11-alt-bilgi.jpg) |
 
-Ekran görüntüleri 1440×900 (masaüstü) ve 390×844 (mobil) ekranda, Türkçe sayfadan alındı. Sayfanın toplam yüksekliği 1440×900'de 7.893px.
+Ekran görüntüleri 1440×900 (masaüstü) ve 390×844 (mobil) ekranda, Türkçe sayfadan alındı. Sayfanın toplam yüksekliği 1440×900'de 7.863px.
 
 Hero'daki ürün çerçevesi metinle aynı sol kenardan başlar; alt 96px'i (mobilde 48px) mint alandan taşıp kanıt bölümünün üstüne biner. Sayfadaki tek üst üste binme budur.
 

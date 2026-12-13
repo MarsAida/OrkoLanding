@@ -5,7 +5,7 @@
     "langShort": "TR",
     "langName": "Türkçe",
     "title": "Orko | Sohbet, ses ve telefon için AI ajan platformu",
-    "description": "Orko; sohbette, sesli görüşmede ve telefonda çalışan yapay zekâ ajanlarını kurmanızı, denemenizi ve tek yerden yönetmenizi sağlar. Karaca'nın asistanları her gün Orko ile çalışıyor.",
+    "description": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
     "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
   },
   "a11y": {
@@ -38,13 +38,13 @@
   "hero": {
     "eyebrow": "Sohbet, ses ve telefon için AI ajan platformu",
     "title": "Sahada kendini kanıtlamış yapay zekâ ajanları.",
-    "lead": "Orko; sohbette, sesli görüşmede ve telefonda çalışan yapay zekâ ajanlarını kurmanızı, denemenizi ve tek yerden yönetmenizi sağlar. Karaca'nın mobil uygulamasındaki ve mağazalarındaki asistanları Orko ile çalışıyor; iki Black Friday'i de sorunsuz atlattılar.",
+    "lead": "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi.",
     "primaryCta": "Demo isteyin",
     "secondaryCta": "Ücretsiz deneyin"
   },
   "proof": {
     "logoAlt": "Karaca",
-    "statement": "Karaca her gün Orko ile çalışıyor.",
+    "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor.",
     "stats": [
       { "value": "%7", "label": "satış dönüşümünde artış" },
       { "value": "%40", "label": "müşteri hizmetlerine gelen yükte azalma" },

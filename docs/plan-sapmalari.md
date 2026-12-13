@@ -26,7 +26,7 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 |---|---|---|---|
 | B1 | v1: bölüm dikey boşluğu masaüstü 128px | Ekran yüksekliğiyle ölçeklenir: `clamp(64px, 8vh, 112px)`. Ürün turu yerine gelen "Nasıl başlanır" ve demo için `clamp(64px, 8vh, 104px)`. Kanallar ve "Karaca'nın dışında" için `clamp(56px, 7vh, 96px)` | `tokens.css`, ilgili bileşenler |
 | B2 | v1: hero çerçevesi 12 sütun. v2: aynı sol kenar, gerekirse sağdan kıs | Çerçeve metinle aynı sol kenarda. Yüksekliği `min(100svh − nav − 48px, %66 ekran)` ile sınırlı; 1440×900'de ~890px genişlik (sağda mint alan boş kalır) | `Hero.astro` |
-| B3 | Sayfa 1440px'de 8.000px altı | 1440×900'de TR 7.893px, EN 7.868px. Boşluklar ekran yüksekliğine bağlı olduğu için daha uzun ekranlarda (1440×1000) bir miktar artar | — |
+| B3 | Sayfa 1440px'de 8.000px altı | 1440×900'de TR 7.863px, EN ~7.850px. Boşluklar ekran yüksekliğine bağlı olduğu için daha uzun ekranlarda (1440×1000) bir miktar artar | — |
 | B4 | v1: hero metin bloğu 9 sütun, H1 ≤ 3 satır | H1 11 sütuna kadar uzayabilir. Yeni Türkçe H1 1440px'de 3 satır | `Hero.astro` |
 | B5 | v1: demo formu tek sütun | ≥1024px'de "Adınız soyadınız + İş e-postanız" ve "Şirketiniz + Konu" yan yana; mesaj 3 satır | `DemoCta.astro` |
 
@@ -59,6 +59,7 @@ Kontrol eden kişi (Fable) her maddeyi belirtilen dosyadan doğrulayabilir. v2 i
 
 | # | Konu | Not |
 |---|---|---|
+| D0 | v2'de "nihai" verilen iki metin, **kullanıcı isteğiyle** değişti | Kanıt cümlesi: "Karaca her gün Orko ile çalışıyor." → "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor." Hero girişi: "Orko; sohbette, sesli görüşmede ve telefonda çalışan … atlattılar." → "Müşterilerinizle yazışan, sesli konuşan, telefonu açan yapay zekâ ajanlarını Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları iki Black Friday'i de Orko ile sorunsuz geçirdi." Meta açıklama ve İngilizce karşılıkları buna göre güncellendi. Yeni iddia yok; "mobil uygulama ve mağaza" ayrıntısı hero'dan çıktı, Karaca bölümünde duruyor |
 | D1 | Planda verilmeyen yardımcı metinler | Meta başlık ve açıklama, erişilebilirlik etiketleri (ör. "Dil seçin"), form yer tutucusu ("Bir konu seçin"), hata/başarı metinleri, yedek e-posta cümlesi, görsel alt metinleri, sekme listesi etiketleri. v2 Türkçe kurallarına göre fiilli cümleyle yazıldı; yeni iddia, rakam ya da müşteri bilgisi yok |
 | D2 | İngilizce sayfa | Türkçeden yeniden yazıldı; verilen İngilizce başlıklar birebir. "Knowledge Base", "Approvals" İngilizce sayfada ürün adı olarak |
 | D3 | "AI" kullanımı (TR) | Yalnızca "AI ajan platformu" etiketinde, meta başlıkta (aynı ifade) ve marka adı "© 2026 ORKO AI Platform"da |

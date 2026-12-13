@@ -5,7 +5,7 @@
     "langShort": "EN",
     "langName": "English",
     "title": "Orko | AI agent platform for chat, voice and phone",
-    "description": "Orko lets you build, test and run AI agents that work in chat, on voice calls and over the phone, all from one place. Karaca's assistants run on Orko every day.",
+    "description": "Build, test and run AI agents that chat with your customers, talk to them and answer the phone, all from one place. Karaca's assistants run on Orko every day.",
     "ogImageAlt": "Orko: AI agents, proven in production."
   },
   "a11y": {
@@ -38,13 +38,13 @@
   "hero": {
     "eyebrow": "AI agent platform for chat, voice and phone",
     "title": "AI agents, proven in production.",
-    "lead": "Orko lets you build, test and run AI agents that work in chat, on voice calls and over the phone, all from one place. The assistants in Karaca's mobile app and stores run on Orko, and they came through two Black Fridays without a hitch.",
+    "lead": "Build, test and run AI agents that chat with your customers, talk to them and answer the phone, all from one place. Karaca's assistants came through two Black Fridays on Orko without a hitch.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free"
   },
   "proof": {
     "logoAlt": "Karaca",
-    "statement": "Karaca runs on Orko every day.",
+    "statement": "Karaca's AI assistants run on Orko every day.",
     "stats": [
       { "value": "7%", "label": "higher sales conversion" },
       { "value": "40%", "label": "less load on customer service" },
