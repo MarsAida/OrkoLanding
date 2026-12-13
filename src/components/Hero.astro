@@ -469,20 +469,27 @@ const paths = channels.map((_, i) => {
       display: none;
     }
 
-    /* Orko dairesi kartın sol kenarına biner: yanıtı veren o. Ara çizgi yok. */
+    /* Kart, Orko'dan çıkan bir konuşma balonu: dairenin yanında durur, sol kenarında küçük bir kuyruk dairenin ortasını gösterir. */
     .illo__link {
       display: none;
     }
 
-    .illo__hub {
-      z-index: 2;
-    }
-
     .chat {
       width: auto;
-      margin: 0 0 0 -30px;
-      padding-left: 46px;
+      margin: 0 0 0 26px;
       font-size: 0.875rem;
+    }
+
+    .chat::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--paper);
+      transform: translateY(-50%) rotate(45deg);
     }
   }
 
@@ -512,8 +519,8 @@ const paths = channels.map((_, i) => {
     }
 
     .chat {
-      margin-left: -24px;
-      padding: 12px 12px 12px 36px;
+      margin-left: 20px;
+      padding: 12px;
       font-size: 0.8125rem;
     }
   }
