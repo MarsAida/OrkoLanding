@@ -10,3 +10,6 @@
 - Ses yok; müzik sonradan eklenecek.
 - Sahneler: başlık · kanallar ve konuşma · Karaca rakamları · dört ürün ekranı (Kurun, Öğretin, Deneyin, Konuşun) · çağrı.
 - Mint zeminde logo beyaz kutu içinde gösterilir. Şablonlara özel kısa videolar (ör. e-ticaret soru-cevap onay akışı) ayrı kurgular olarak planlandı; bu video platformu anlatır.
+
+## Şablon videoları
+`template.html` şablona özel ~18 sn'lik kurgudur (ad, üç numaralı adım, çağrı): `TEMPLATE=agent|qa node render.mjs tr <çıktı.mp4>`. Metinler ve ekranlar dosyadaki `ALL` nesnesinde; yalnızca videoda kullanılan ekran görüntüleri `shots/{tr,en}/` altında. Yeni şablon eklemek için `ALL`'a bir giriş (üç adım: başlık, alt cümle, görsel, kaydırma) yeter.
