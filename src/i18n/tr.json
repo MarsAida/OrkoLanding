@@ -404,7 +404,7 @@
     "hero": "Orko akış editöründe Karaca'nın Aida asistanının akışı: yönlendirici ve dalları",
     "tplGallery": "Orko'da yeni proje penceresi: sekiz hazır şablon",
     "tplSurvey": "Sesli anket şablonunda soruların düzenlendiği ekran",
-    "tplQa": "E-ticaret soru-cevap şablonunda pazar yeri seçimi ve mağaza bağlantısı",
+    "tplQa": "E-ticaret soru-cevap şablonunda onay ekranı: müşteri sorusu, yanıt taslağı, dayandığı kaynak ve onay düğmeleri",
     "tplAgent": "Asistan şablonunda persona ve hazır rol seçimi",
     "flowBuild": "Orko akış editörü: solda adımlar, ortada ajan akışı",
     "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli",
@@ -432,7 +432,7 @@
       },
       "tplQa": {
         "name": "E-ticaret soru-cevap",
-        "sentence": "Trendyol ya da Hepsiburada mağazanızı bağlayın; sorulara mağaza bilginizle yanıt versin."
+        "sentence": "Pazar yeri sorularına mağaza bilginizle yanıt yazar; göndermeden önce siz onaylarsınız."
       },
       "tplSurvey": {
         "name": "Sesli anket",

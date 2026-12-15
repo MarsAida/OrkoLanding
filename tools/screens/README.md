@@ -46,3 +46,4 @@ Gerçek Orko arayüzünden, kullanıcının açık oturumu üzerinden görüntü
 - Vitrin altı öğeyle 1440, 1180, 768 ve 390px'de denetlendi; taşma yok (S6).
 - Görüntülerde model adı görünmez: "Gemini Balanced" → "Balanced" gibi maskelenir (kullanıcı kararı: hangi modelin kullanıldığı gösterilmeyecek). Yeni çekimlerde maske listesine ekle.
 - Geliştirme sunucusu aynı adlı görseli bellekten eski haliyle vermeye devam edebiliyor. Bir görseli değiştirdiysen ve sitede eskisi görünüyorsa dosya adına sonek ekle (ör. `hero-b.png`) ve `media.ts`'teki import'u güncelle ya da sunucuyu yeniden başlat.
+- Vitrin 11 öğe (sekiz şablon + galeri + iki akış ekranı). Kullanıcı kararı: daha fazla ekran eklenmeyecek. E-ticaret soru-cevap sekmesi onay ekranını gösterir (`shot-qa-approval.mjs`; satırlar ve çekmece içeriği sentetik, gerçek müşteri soruları görünmez). Preprod'da "Yorum Özeti" adlı demo proje bu çekimler için açıldı.

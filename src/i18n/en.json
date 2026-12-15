@@ -404,7 +404,7 @@
     "hero": "The flow of Karaca's Aida assistant in the Orko flow editor: a router and its branches",
     "tplGallery": "New project dialog in Orko with eight ready-made templates",
     "tplSurvey": "Question editor in the Voice Survey template",
-    "tplQa": "E-commerce Q&A template: marketplace selection and store connection",
+    "tplQa": "Approval screen in the E-commerce Q&A template: the customer question, the drafted answer, its source and the approve buttons",
     "tplAgent": "Agent template: persona and preset roles",
     "flowBuild": "Orko flow editor: steps on the left, the agent flow in the middle",
     "flowDebug": "Debug panel listing each step of the flow with its duration; the path taken is highlighted on the canvas",
@@ -432,7 +432,7 @@
       },
       "tplQa": {
         "name": "E-commerce Q&A",
-        "sentence": "Connect your Trendyol or Hepsiburada store; it answers questions with your store's knowledge."
+        "sentence": "Drafts answers to marketplace questions from your store's knowledge; you approve before anything is sent."
       },
       "tplSurvey": {
         "name": "Voice Survey",
