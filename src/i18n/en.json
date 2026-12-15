@@ -30,7 +30,7 @@
     "product": "product"
   },
   "nav": {
-    "karaca": "Orko at Karaca",
+    "karaca": "Use cases",
     "start": "Getting started",
     "capabilities": "Capabilities",
     "faq": "FAQ",
@@ -89,27 +89,33 @@
     "title": "What Karaca does with Orko today",
     "uses": [
       {
-        "title": "Shopping assistant — Aida",
+        "title": "Shopping assistant",
+        "brand": "Aida",
         "body": "Chats with shoppers in the mobile app; finds the product, suggests gifts and explains the current campaigns."
       },
       {
         "title": "In-store voice assistant",
+        "brand": "Kiosk Aida",
         "body": "Talks one-on-one with shoppers at the kiosk; compares products, gives stock and product details, and answers in the shopper's language."
       },
       {
         "title": "A helper for store teams",
+        "brand": "Connectly Aida",
         "body": "Sales staff check stock, similar products and technical details from their phone, and keep product knowledge fresh with training content and short quizzes."
       },
       {
         "title": "Sales analysis",
+        "brand": "Focus Aida",
         "body": "Senior management explores sales data in a chat: they ask a question and get the answer."
       },
       {
         "title": "Review analysis and summaries",
+        "brand": "",
         "body": "Reads tens of thousands of marketplace reviews and writes a summary for the product page."
       },
       {
         "title": "Employee satisfaction survey",
+        "brand": "",
         "body": "Calls employees on behalf of HR and runs the survey by voice."
       }
     ],
@@ -384,7 +390,7 @@
     "links": {
       "start": "Getting started",
       "capabilities": "Capabilities",
-      "karaca": "Orko at Karaca",
+      "karaca": "Use cases",
       "contact": "Contact",
       "terms": "Terms of Use",
       "privacy": "Privacy Notice"

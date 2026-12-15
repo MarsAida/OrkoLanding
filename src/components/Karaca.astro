@@ -254,7 +254,10 @@ const sc = k.scenes;
               tabindex={i === 0 ? 0 : -1}
               data-use={i}
             >
-              <h3 class="use__title">{use.title}</h3>
+              <h3 class="use__title">
+                {use.title}
+                {use.brand && <span class="use__brand">{use.brand}</span>}
+              </h3>
               <p class="use__body">{use.body}</p>
             </li>
           ))
@@ -312,10 +315,15 @@ const sc = k.scenes;
     text-wrap: balance;
   }
 
-  /* Black Friday cümlesi kendi satırında, vurgu renginde. */
+  /* Black Friday cümlesi kendi satırında: beyaz ve kalın. Yeşil yalnızca rakamlara ait;
+     ilk cümle bir kademe soluk kalır ki vurgu renkle değil ağırlıkla ayrışsın. */
+  .karaca__statement {
+    color: var(--on-ink-2);
+  }
+
   .karaca__bf {
     display: block;
-    color: var(--mint);
+    color: var(--paper);
     font-weight: 700;
   }
 
@@ -731,6 +739,18 @@ const sc = k.scenes;
     transition:
       color var(--dur-1) var(--ease),
       transform var(--dur-1) var(--ease);
+  }
+
+  /* Karaca'daki ürün adı (Aida, Kiosk Aida…): başlığın altında küçük etiket. */
+  .use__brand {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.8125rem;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--on-ink-2);
   }
 
   .use[aria-selected='true'] .use__title {

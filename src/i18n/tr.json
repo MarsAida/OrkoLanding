@@ -30,7 +30,7 @@
     "product": "urun"
   },
   "nav": {
-    "karaca": "Karaca'da Orko",
+    "karaca": "Kullanım örnekleri",
     "start": "Nasıl başlanır",
     "capabilities": "Yetenekler",
     "faq": "SSS",
@@ -89,27 +89,33 @@
     "title": "Karaca bugün Orko ile neler yapıyor?",
     "uses": [
       {
-        "title": "Alışveriş asistanı — Aida",
+        "title": "Alışveriş asistanı",
+        "brand": "Aida",
         "body": "Mobil uygulamada müşteriyle yazışır; ürünü bulur, hediye önerir, kampanyaları anlatır."
       },
       {
         "title": "Mağazada sesli asistan",
+        "brand": "Kiosk Aida",
         "body": "Kioskta müşteriyle birebir, sesli konuşur; ürünleri karşılaştırır, stok ve ürün bilgisini verir, müşterinin dilinde yanıtlar."
       },
       {
         "title": "Mağaza ekibinin yardımcısı",
+        "brand": "Connectly Aida",
         "body": "Satış danışmanı stoğu, benzer ürünü ve teknik bilgiyi telefonundan sorar; eğitim içerikleri ve kısa sınavlarla ürün bilgisini tazeler."
       },
       {
         "title": "Satış analizi",
+        "brand": "Focus Aida",
         "body": "Üst yönetim satış verisini sohbet ederek inceler; sorusunu yazar, yanıtını alır."
       },
       {
         "title": "Yorum analizi ve özeti",
+        "brand": "",
         "body": "Pazar yerlerindeki on binlerce yorumu okur, ürün sayfası için özet yazar."
       },
       {
         "title": "Çalışan memnuniyeti anketi",
+        "brand": "",
         "body": "İnsan kaynakları adına çalışanları arar, anketi sesli yapar."
       }
     ],
@@ -384,7 +390,7 @@
     "links": {
       "start": "Nasıl başlanır",
       "capabilities": "Yetenekler",
-      "karaca": "Karaca'da Orko",
+      "karaca": "Kullanım örnekleri",
       "contact": "İletişim",
       "terms": "Kullanım Koşulları",
       "privacy": "Aydınlatma Metni"
