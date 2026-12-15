@@ -418,14 +418,15 @@
     "tplSearch": "Ürün arama şablonunda katalog özeti ve ürün ekleme formu",
     "tplVoice": "Sesli asistan şablonunda ses ve konuşma ayarları",
     "tplSummary": "Yorum özeti şablonunda üslup notları ve yorum girişi",
-    "tplImage": "Görsel dönüştürme şablonunda oluşturma ayarları"
+    "tplImage": "Görsel dönüştürme şablonunda oluşturma ayarları",
+    "flowPlay": "Deneme alanında ajanla yapılan bir konuşma: hediye sorusu ve ürün önerileri"
   },
   "showcase": {
     "title": "Orko'yu iş başında görün.",
     "tryLink": "Bu şablonu deneyin",
     "items": {
       "tplGallery": {
-        "name": "Şablonlar",
+        "name": "Tüm şablonlar",
         "sentence": "Sekiz hazır şablondan birini seçin, formu doldurun."
       },
       "tplAgent": {
@@ -467,11 +468,15 @@
       "flowDebug": {
         "name": "Adım adım deneme",
         "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
+      },
+      "flowPlay": {
+        "name": "Deneme alanı",
+        "sentence": "Kurduğunuz ajanla konuşun; yanıtını yayına almadan görün."
       }
     },
     "groups": {
       "templates": "Hazır şablonlar",
-      "flow": "Kendi akışınız"
+      "flow": "Platform"
     },
     "groupsLabel": "Ekran grubu"
   }

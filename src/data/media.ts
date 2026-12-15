@@ -36,12 +36,14 @@ import tplSummaryTr from '../assets/screens/tr/tplSummary.png';
 import tplSummaryEn from '../assets/screens/en/tplSummary.png';
 import tplImageTr from '../assets/screens/tr/tplImage.png';
 import tplImageEn from '../assets/screens/en/tplImage.png';
+import flowPlayTr from '../assets/screens/tr/flowPlay.png';
+import flowPlayEn from '../assets/screens/en/flowPlay.png';
 import flowBuildTr from '../assets/screens/tr/flowBuild-c.png';
 import flowBuildEn from '../assets/screens/en/flowBuild-c.png';
 import flowDebugTr from '../assets/screens/tr/flowDebug-b.png';
 import flowDebugEn from '../assets/screens/en/flowDebug-b.png';
 
-export type MediaId = 'hero' | 'tplGallery' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'tplAnalysis' | 'tplSearch' | 'tplVoice' | 'tplSummary' | 'tplImage' | 'flowBuild' | 'flowDebug';
+export type MediaId = 'hero' | 'tplGallery' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'tplAnalysis' | 'tplSearch' | 'tplVoice' | 'tplSummary' | 'tplImage' | 'flowBuild' | 'flowPlay' | 'flowDebug';
 
 export interface MediaSource {
   /** Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol. */
@@ -107,6 +109,7 @@ const sources: Record<MediaId, Record<Locale, MediaSource>> = {
   tplVoice: shots(tplVoiceTr, tplVoiceEn),
   tplSummary: shots(tplSummaryTr, tplSummaryEn),
   tplImage: shots(tplImageTr, tplImageEn),
+  flowPlay: shots(flowPlayTr, flowPlayEn),
   flowBuild: shots(flowBuildTr, flowBuildEn),
   flowDebug: shots(flowDebugTr, flowDebugEn),
 };
