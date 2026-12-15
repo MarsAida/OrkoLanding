@@ -21,7 +21,7 @@ export const templateTryLinks = {
 } as const;
 
 /** Alt bilgideki "Powered by" + Mars logosu. Kaldırmak için false yapın. */
-export const showPoweredBy = true;
+export const showPoweredBy = false;
 
 /**
  * Yetenekler bölümündeki "Verimiz nerede duruyor, kim görüyor? →" bağlantısı. Boşken SSS'deki aynı
