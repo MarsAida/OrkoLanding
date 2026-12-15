@@ -1,0 +1,11 @@
+# Tanıtım videosu (LinkedIn, 1080×1350, 4:5)
+
+`promo.html` sitenin yazı tipi, renkleri, logoları ve gerçek ürün ekran görüntüleriyle (`src/assets/screens/`) kurulmuş bir zaman çizelgesidir; `window.render(t)` her kareyi saniyeye göre çizer. `render.mjs` Brave'i başsız ve sRGB profiliyle açıp 30 fps kare kare işler, `ffmpeg` ile mp4 üretir.
+
+    # playwright-core kurulu bir klasörden (ya da buraya node_modules bağlayarak)
+    node render.mjs tr <çıktı.mp4>          # tam video
+    node render.mjs tr <önek> 2,8,17        # yalnızca bu saniyelerin kareleri (hızlı kontrol)
+
+- Metinler ve sahne süreleri `promo.html` içindeki `T` ve `SC` nesnelerinde; `?lang=en` İngilizce sürüm.
+- Ses yok; müzik sonradan eklenecek.
+- Sahneler: başlık · kanallar ve konuşma · Karaca rakamları · dört ürün ekranı (Kurun, Deneyin, Konuşun, Onaylayın) · çağrı.

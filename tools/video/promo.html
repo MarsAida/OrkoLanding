@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:A;src:url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-standard-normal.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--mint:#25C8A4;--ink:#0B2B26;--soft:#E8FBF6;--mist:#F1F5F4;--strong:#12A383}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--mint);font-family:A,sans-serif;color:var(--ink)}
+.s{position:absolute;inset:0;opacity:0;overflow:hidden}
+.big{font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1.02}
+.abs{position:absolute}
+.brand{position:absolute;left:84px;bottom:72px;height:44px}
+/* S1 */
+#s1{background:var(--mint)} #s1 .eyebrow{left:84px;top:300px;font-size:34px;font-weight:600}
+#s1 h1{left:84px;top:372px;font-size:106px;width:960px;white-space:nowrap} #s1 h1 span{display:block}
+/* S2 */
+#s2{background:var(--mint)} #s2 h2{left:84px;top:104px;font-size:76px;width:920px}
+.pill{position:absolute;left:72px;width:330px;height:66px;border-radius:33px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;font-size:27px;font-weight:600}
+.pill img{width:28px;height:28px} .pill.on{background:var(--ink);color:#fff} .pill.on img{filter:invert(1)}
+#lines{position:absolute;left:402px;top:0;overflow:visible} #lines path{fill:none;stroke:rgba(11,43,38,.38);stroke-width:2.5;stroke-dasharray:1}
+#hub{left:486px;width:124px;height:124px;border-radius:50%;background:#fff;box-shadow:0 0 0 10px rgba(255,255,255,.35);display:grid;place-items:center} #hub img{height:58px}
+#card{left:646px;width:374px;min-height:330px;background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 18px 60px rgba(11,43,38,.2);font-size:27px;line-height:1.35}
+#card:before{content:'';position:absolute;left:-10px;top:50%;width:24px;height:24px;background:#fff;border-radius:4px;transform:translateY(-50%) rotate(45deg)}
+#card .lab{font-size:22px;font-weight:600;color:#3D5651;margin-bottom:14px;display:flex;gap:8px;align-items:center} #card .lab img{width:22px}
+.bub{padding:14px 18px;border-radius:18px;margin-top:12px} .bub.c{background:var(--mist);margin-left:34px;border-bottom-right-radius:5px} .bub.a{background:var(--soft);margin-right:22px;border-bottom-left-radius:5px}
+/* S3 */
+#s3{background:var(--ink);color:#fff} #s3 .logo{left:84px;top:112px;height:60px;filter:brightness(0) invert(1)}
+#s3 h2{left:84px;top:214px;font-size:60px;width:920px}
+.stat{position:absolute;left:84px;right:84px;border-top:1.5px solid rgba(255,255,255,.18);padding-top:22px;display:grid;grid-template-columns:540px 1fr;align-items:center;column-gap:24px}
+.stat b{font-size:112px;color:var(--mint);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:30px;line-height:1.3;color:rgba(255,255,255,.78)}
+/* S4 */
+#s4{background:var(--mist)} #s4 .cap{left:84px;top:92px;font-size:92px;width:920px}
+#s4 .sub{left:84px;top:208px;font-size:34px;color:#3D5651;width:900px;line-height:1.3}
+.win{position:absolute;left:60px;top:340px;width:1240px;border-radius:22px;background:#fff;border:1.5px solid rgba(11,43,38,.14);box-shadow:0 30px 90px rgba(11,43,38,.2);overflow:hidden}
+.win .bar{height:48px;display:flex;gap:10px;align-items:center;padding:0 22px;border-bottom:1.5px solid rgba(11,43,38,.1)} .win .bar i{width:14px;height:14px;border-radius:50%;background:#ff5f57} .win .bar i:nth-child(2){background:#febc2e} .win .bar i:nth-child(3){background:#28c840}
+.win img{display:block;width:1240px;height:775px}
+.steps{position:absolute;right:84px;bottom:90px;display:flex;gap:12px} .steps i{display:block;width:64px;height:6px;border-radius:3px;background:rgba(11,43,38,.16);overflow:hidden} .steps i b{display:block;height:100%;background:var(--ink);transform-origin:left}
+/* S5 */
+#s5{background:var(--mint)} #s5 .logo{left:84px;top:330px;height:112px}
+#s5 h2{left:84px;top:520px;font-size:104px;width:930px}
+#s5 .btn{left:84px;top:900px;height:96px;padding:0 48px;border-radius:16px;background:var(--ink);color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center}
+#s5 .url{left:84px;top:1040px;font-size:44px;font-weight:700}
+</style></head><body>
+<div class="s" id="s1"><p class="abs eyebrow" id="s1e"></p><h1 class="abs big" id="s1h"></h1></div>
+<div class="s" id="s2"><h2 class="abs big" id="s2h"></h2><div id="pills"></div><svg id="lines" width="90" height="1350"></svg><div class="abs" id="hub"><img src="../../src/assets/logos/orko-mark.png"></div><div class="abs" id="card"><p class="lab" id="clab"></p><p class="bub c" id="cq"></p><p class="bub a" id="ca"></p></div><img class="brand" src="../../src/assets/logos/logo.png"></div>
+<div class="s" id="s3"><img class="abs logo" src="../../src/assets/customers/karaca.svg"><h2 class="abs" id="s3h" style="font-weight:600;line-height:1.2"></h2><div id="stats"></div><img class="brand" src="../../src/assets/logos/logo-dark.png"></div>
+<div class="s" id="s4"><p class="abs cap big" id="s4c"></p><p class="abs sub" id="s4s"></p><div id="wins"></div><div class="steps" id="steps"></div><img class="brand" src="../../src/assets/logos/logo.png"></div>
+<div class="s" id="s5"><img class="abs logo" src="../../src/assets/logos/logo.png"><h2 class="abs big" id="s5h"></h2><div class="abs btn" id="s5b"></div><p class="abs url" id="s5u"></p></div>
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') || 'tr';
+const T = {
+ tr: { eyebrow: 'Kurumsal yapay zekâ ajan platformu', h1: ['Sistemlerinize', 'bağlanan yapay', 'zekâ ajanları.'], s2: 'Müşteriniz neredeyse, ajanınız orada.',
+  pills: ['Web sitesi', 'Mobil uygulama', 'Mağaza kiosku', 'Telefon', 'Pazar yeri', 'E-posta ve takvim', 'Toplu işler', 'API'],
+  chats: [{ i: 1, icon: 'smartphone', lab: 'Mobil uygulama', q: 'Annem için hediye arıyorum, 2.000 TL civarı.', a: 'Bütçenize uyan üç çay seti buldum. Stokta olanları göstereyim mi?' }, { i: 3, icon: 'phone', lab: 'Telefon', q: 'Siparişim hâlâ gelmedi.', a: 'Kaydınızı açtım ve ekibe ilettim.' }],
+  s3: 'Karaca’nın yapay zekâ asistanları her gün Orko’da çalışıyor.',
+  stats: [['%', 7, '', 'satış dönüşümünde artış'], ['%', 40, '', 'müşteri hizmetlerine gelen yükte azalma'], ['', 600, '+', 'mağaza çalışanının yardımcısı'], ['', 50000, '+', 'haftada yanıtlanan istek']],
+  shots: [['flowBuild-c', 'Kurun.', 'İş kurallarınızı sürükleyip bırakarak dizin.'], ['flowDebug-b', 'Deneyin.', 'Her adımda ne olduğunu görün.'], ['flowPlay-b', 'Konuşun.', 'Yayına almadan yanıtını görün.'], ['tplQa-b', 'Onaylayın.', 'Yanıt, siz onaylamadan gitmez.']],
+  s5: ['İlk ajanınızı', 'bugün kurun.'], btn: 'Ücretsiz deneyin', url: 'orko.cloud', loc: 'tr-TR' },
+ en: { eyebrow: 'Enterprise AI agent platform', h1: ['AI agents that', 'connect to', 'your systems.'], s2: 'Wherever your customers are, your agent is there.',
+  pills: ['Website', 'Mobile app', 'In-store kiosk', 'Phone', 'Marketplaces', 'Email and calendar', 'Batch jobs', 'API'],
+  chats: [{ i: 1, icon: 'smartphone', lab: 'Mobile app', q: 'Looking for a gift for my mom, around 2,000 TL.', a: 'I found three tea sets in your budget. Want to see the ones in stock?' }, { i: 3, icon: 'phone', lab: 'Phone', q: 'My order still hasn’t arrived.', a: 'I’ve opened a ticket and passed it to the team.' }],
+  s3: 'Karaca’s AI assistants run on Orko every day.',
+  stats: [['', 7, '%', 'higher sales conversion'], ['', 40, '%', 'less load on customer service'], ['', 600, '+', 'store staff with an assistant'], ['', 50000, '+', 'requests answered each week']],
+  shots: [['flowBuild-c', 'Build.', 'Lay out your business rules by drag and drop.'], ['flowDebug-b', 'Test.', 'See what happens at every step.'], ['flowPlay-b', 'Talk.', 'See the answer before you go live.'], ['tplQa-b', 'Approve.', 'Nothing is sent until you approve it.']],
+  s5: ['Build your first', 'agent today.'], btn: 'Try it free', url: 'orko.cloud', loc: 'en-US' } }[LANG];
+const ICON = n => `../../node_modules/lucide-static/icons/${n}.svg`;
+const PICONS = ['globe', 'smartphone', 'mic', 'phone', 'store', 'mail', 'layers', 'braces'];
+const $ = id => document.getElementById(id);
+// ---- build DOM ----
+$('s1e').textContent = T.eyebrow; $('s1h').innerHTML = T.h1.map(l => `<span>${l}</span>`).join('');
+$('s2h').textContent = T.s2;
+const P0 = 420, PH = 66, PG = 20, MID = P0 + (8 * PH + 7 * PG) / 2;
+$('pills').innerHTML = T.pills.map((p, i) => `<div class="pill" style="top:${P0 + i * (PH + PG)}px"><img src="${ICON(PICONS[i])}">${p}</div>`).join('');
+$('lines').innerHTML = T.pills.map((_, i) => { const y = P0 + i * (PH + PG) + PH / 2; return `<path pathLength="1" d="M0 ${y} C50 ${y} 40 ${MID} 90 ${MID}"/>`; }).join('') + '<circle id="dot" r="7" fill="#0B2B26" opacity="0"/>';
+$('hub').style.top = (MID - 62) + 'px';
+$('s3h').textContent = T.s3;
+$('stats').innerHTML = T.stats.map((s, i) => `<div class="stat" style="top:${440 + i * 178}px"><b></b><span>${s[3]}</span></div>`).join('');
+$('wins').innerHTML = T.shots.map(s => `<div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="../../src/assets/screens/${LANG}/${s[0]}.png"></div>`).join('');
+$('steps').innerHTML = T.shots.map(() => '<i><b></b></i>').join('');
+$('s5h').innerHTML = T.s5.map(l => `<span style="display:block">${l}</span>`).join(''); $('s5b').textContent = T.btn; $('s5u').textContent = T.url;
+// ---- timeline ----
+const cl = x => Math.max(0, Math.min(1, x)), pr = (t, a, d) => cl((t - a) / d), eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const show = (el, t, a, d = .55, dy = 34) => { const k = eo(pr(t, a, d)); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+const SC = { s1: [0, 4.2], s2: [4.2, 12.4], s3: [12.4, 18.6], s4: [18.6, 29.8], s5: [29.8, 34.5] }; const DUR = 34.5, F = .4;
+const fmt = n => new Intl.NumberFormat(T.loc).format(n);
+let curChat = -1;
+function setChat(i) { if (i === curChat) return; curChat = i; const c = T.chats[i]; $('clab').innerHTML = `<img src="${ICON(c.icon)}">${c.lab}`; $('cq').textContent = c.q; $('ca').textContent = c.a; $('card').style.top = '0px'; const h = $('card').offsetHeight; $('card').dataset.h = h; }
+window.DUR = DUR;
+window.render = function (t) {
+  for (const [id, [a, b]] of Object.entries(SC)) { const o = id === 's1' ? 1 - pr(t, b - F, F) : Math.min(pr(t, a - F / 2, F), id === 's5' ? 1 : 1 - pr(t, b - F, F)); $(id).style.opacity = o; }
+  // S1
+  show($('s1e'), t, .25); [...$('s1h').children].forEach((s, i) => show(s, t, .55 + i * .22, .6, 50));
+  // S2
+  const a2 = SC.s2[0]; show($('s2h'), t, a2 + .1);
+  const pills = [...document.querySelectorAll('.pill')], paths = [...document.querySelectorAll('#lines path')];
+  pills.forEach((p, i) => { const k = eo(pr(t, a2 + .5 + i * .07, .45)); p.style.opacity = k; p.style.transform = `translateX(${(k - 1) * 30}px)`; p.classList.remove('on'); });
+  paths.forEach((p, i) => p.style.strokeDashoffset = 1 - eo(pr(t, a2 + .9 + i * .07, .6)));
+  { const k = eo(pr(t, a2 + 1.2, .5)); $('hub').style.opacity = k; $('hub').style.transform = `scale(${.7 + .3 * k})`; }
+  const seg = [[a2 + 2.0, a2 + 5.1], [a2 + 5.1, SC.s2[1]]]; const ci = t < seg[1][0] ? 0 : 1; setChat(ci); const c = T.chats[ci], st = seg[ci][0];
+  $('card').style.top = (MID - (+$('card').dataset.h) / 2) + 'px';
+  { const k = ci === 0 ? eo(pr(t, st, .45)) : 1; $('card').style.opacity = k; $('card').style.transform = `translateX(${(1 - k) * 40}px)`; }
+  pills[c.i].classList.toggle('on', t >= st && t < st + 1.6);
+  { const k = pr(t, st + .1, .7), dot = $('dot'); if (k > 0 && k < 1) { const p = paths[c.i], pt = p.getPointAtLength(p.getTotalLength() * eio(k)); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.setAttribute('opacity', 1); } else dot.setAttribute('opacity', 0);
+    const pulse = pr(t, st + .8, .25) * (1 - pr(t, st + 1.05, .4)); $('hub').style.boxShadow = `0 0 0 ${10 + 10 * pulse}px rgba(255,255,255,${.35 + .25 * pulse})`; }
+  show($('clab'), t, st + (ci ? 0 : .2), .3, 10); show($('cq'), t, st + .35, .4, 16); show($('ca'), t, st + 1.25, .4, 16);
+  // S3
+  const a3 = SC.s3[0]; show(document.querySelector('#s3 .logo'), t, a3 + .1); show($('s3h'), t, a3 + .3);
+  document.querySelectorAll('.stat').forEach((el, i) => { const s = T.stats[i], st3 = a3 + .9 + i * .32; show(el, t, st3, .5, 30); el.querySelector('b').textContent = s[0] + fmt(Math.round(s[1] * eo(pr(t, st3 + .1, 1.1)))) + s[2]; });
+  // S4
+  const a4 = SC.s4[0], each = (SC.s4[1] - a4) / T.shots.length; const idx = Math.min(T.shots.length - 1, Math.max(0, Math.floor((t - a4) / each)));
+  $('s4c').textContent = T.shots[idx][1]; $('s4s').textContent = T.shots[idx][2];
+  const lt = t - (a4 + idx * each); show($('s4c'), lt, .05, .4, 40); show($('s4s'), lt, .2, .4, 20);
+  document.querySelectorAll('.win').forEach((w, i) => { const l = t - (a4 + i * each); const inK = eo(pr(l, 0, .55)), outK = i === T.shots.length - 1 ? 0 : pr(l, each - .3, .3); w.style.opacity = i === idx || (i === idx - 1 && false) ? inK * (1 - outK) : 0; const pan = [-110, -220, -120, -220][i] * eio(pr(l, .5, each - .6)); w.style.transform = `translate(${pan + (1 - inK) * 80}px, ${(1 - inK) * 30}px)`; });
+  document.querySelectorAll('#steps b').forEach((b, i) => b.style.transform = `scaleX(${pr(t, a4 + i * each, each)})`);
+  // S5
+  const a5 = SC.s5[0]; show(document.querySelector('#s5 .logo'), t, a5 + .1); [...$('s5h').children].forEach((s, i) => show(s, t, a5 + .35 + i * .2, .6, 50)); show($('s5b'), t, a5 + 1.0); show($('s5u'), t, a5 + 1.25);
+};
+document.fonts.ready.then(() => { window.READY = true; render(+(new URLSearchParams(location.search).get('t') || 0)); });
+</script></body></html>
