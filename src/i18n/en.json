@@ -472,6 +472,7 @@
     "groups": {
       "templates": "Ready-made templates",
       "flow": "Your own flow"
-    }
+    },
+    "groupsLabel": "Screen group"
   }
 }

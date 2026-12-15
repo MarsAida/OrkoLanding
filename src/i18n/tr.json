@@ -472,6 +472,7 @@
     "groups": {
       "templates": "Hazır şablonlar",
       "flow": "Kendi akışınız"
-    }
+    },
+    "groupsLabel": "Ekran grubu"
   }
 }

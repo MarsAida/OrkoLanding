@@ -1,6 +1,7 @@
 ---
 /*
- * Ürün vitrini (ayrı bölüm, mist zemin). ≥1024px: solda dikey seçici ve seçili öğenin cümlesi/bağlantısı,
+ * Ürün vitrini (ayrı bölüm, mist zemin). ≥1024px: solda ikili grup seçici (hazır şablonlar / kendi akışınız), altında o grubun dikey
+ * sekmeleri ve seçili öğenin cümlesi/bağlantısı,
  * sağda çerçeve; hepsi tek ekrana sığar. Daha dar: yatay seçici, altında çerçeve ve cümle.
  * Otomatik geçiş yok; kullanıcı sekmeye tıklar ya da ok tuşlarını kullanır.
  */
@@ -21,6 +22,8 @@ const s = dict.showcase;
 type ItemId = keyof typeof s.items & MediaId;
 const items = Object.entries(s.items) as [ItemId, (typeof s.items)['tplSurvey']][];
 const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
+/** Üstteki ikili seçici listeyi iki gruba böler: hazır şablonlar ve kendi akışınız. */
+const groupOf = (id: string) => (id.startsWith('flow') ? 'flow' : 'templates');
 ---
 
 <section class="show surface-mist section section--tight" id={dict.ids.product} aria-labelledby="show-title" data-showcase>
@@ -28,16 +31,25 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     <h2 class="h2" id="show-title" data-reveal>{s.title}</h2>
 
     <div class="show__layout">
-    <div class="show__tabs" role="tablist" aria-labelledby="show-title" style={`--show-count:${items.length}`} data-reveal>
+    <div class="show__side" data-reveal>
+    <div class="show__switch" role="group" aria-label={s.groupsLabel}>
+      {
+        (['templates', 'flow'] as const).map((group, i) => (
+          <button type="button" class="show__seg" aria-pressed={i === 0 ? 'true' : 'false'} data-group-switch={group}>
+            {s.groups[group]}
+          </button>
+        ))
+      }
+    </div>
+    <div class="show__tabs" role="tablist" aria-labelledby="show-title">
       {
         items.map(([id, item], index) => (
-          <>
-            {index === 0 && <p class="show__group" role="presentation">{s.groups.templates}</p>}
-            {id === 'flowBuild' && <p class="show__group" role="presentation">{s.groups.flow}</p>}
           <button
             type="button"
             role="tab"
             class="show__tab"
+            data-group={groupOf(id)}
+            hidden={groupOf(id) !== 'templates'}
             id={`show-tab-${id}`}
             aria-selected={index === 0 ? 'true' : 'false'}
             aria-controls="show-panel"
@@ -49,9 +61,9 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
               <span class="show__fill" />
             </span>
           </button>
-          </>
         ))
       }
+    </div>
     </div>
 
     <div class="show__panel" id="show-panel" role="tabpanel" aria-labelledby={`show-tab-${items[0][0]}`}>
@@ -92,7 +104,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     display: grid;
     grid-template-columns: repeat(var(--show-count, 5), minmax(0, 1fr));
     gap: var(--gutter);
-    margin-top: 24px;
+    margin-top: 16px;
   }
 
   .show__tab {
@@ -135,8 +147,46 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     background: var(--ink);
   }
 
-  /* Ara başlıklar yalnızca dikey listede (≥1024px) görünür. */
-  .show__group {
+  /* ---- İkili grup seçici ---- */
+
+  .show__side {
+    margin-top: 24px;
+  }
+
+  .show__switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+  }
+
+  .show__seg {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-1) var(--ease),
+      color var(--dur-1) var(--ease);
+  }
+
+  .show__seg:hover {
+    color: var(--ink);
+  }
+
+  .show__seg[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .show__tab[hidden] {
     display: none;
   }
 
@@ -213,46 +263,33 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
       margin-top: 32px;
     }
 
-    .show__tabs {
+    .show__side {
       grid-area: tabs;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
       margin-top: 0;
     }
 
-    /* On bir öğe çerçeveyle aynı boyda kalsın diye satırlar sıkı. */
+    .show__tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 16px;
+    }
+
     .show__tab {
       gap: 0;
       min-height: 0;
-      padding: 8px 0 0;
-      font-size: 1rem;
+      padding: 10px 0 0;
+      font-size: 1.0625rem;
     }
 
     .show__bar {
       height: 1px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .show__tab[aria-selected='true'] .show__bar {
       height: 2px;
-      margin-top: 7px;
-    }
-
-    /* Ara başlık: küçük, büyük harfli ve koyu; ikinci grup üstten belirgin boşlukla ayrılır. */
-    .show__group {
-      display: block;
-      margin-top: 32px;
-      padding-bottom: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .show__group:first-child {
-      margin-top: 0;
+      margin-top: 9px;
     }
 
     .show__panel {
@@ -278,9 +315,9 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
     }
   }
 
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
 
-    /* Mobilde seçici yatay kaydırılır ve kenar boşluğuna taşar. */
+    /* Dar ekranda seçici yatay kaydırılır ve kenar boşluğuna taşar. */
     .show__tabs {
       display: flex;
       gap: 20px;
@@ -321,15 +358,30 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
       captions.forEach((caption) => (caption.hidden = caption.dataset.caption !== id));
       frame?.dispatchEvent(new CustomEvent('videoframe:show', { detail: { id } }));
       if (moveFocus) tab.focus();
-      if (window.matchMedia('(max-width: 899px)').matches) {
+      if (window.matchMedia('(max-width: 1023px)').matches) {
         tablist.scrollTo({ left: tab.offsetLeft - tablist.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' });
       }
     };
 
-    tabs.forEach((tab, index) => {
+    // İkili seçici: yalnızca seçili grubun sekmeleri görünür; grup değişince ilk sekmesi açılır.
+    const switches = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-group-switch]'));
+    switches.forEach((button) => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.groupSwitch;
+        switches.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        tabs.forEach((tab) => (tab.hidden = tab.dataset.group !== group));
+        const first = tabs.find((tab) => !tab.hidden);
+        if (first) select(first, false);
+        tablist.scrollTo({ left: 0 });
+      });
+    });
+
+    tabs.forEach((tab) => {
       tab.addEventListener('click', () => select(tab, false));
       tab.addEventListener('keydown', (event) => {
-        const last = tabs.length - 1;
+        const visible = tabs.filter((other) => !other.hidden);
+        const index = visible.indexOf(tab);
+        const last = visible.length - 1;
         let next: number | null = null;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index === last ? 0 : index + 1;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index === 0 ? last : index - 1;
@@ -337,7 +389,7 @@ const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
         if (event.key === 'End') next = last;
         if (next === null) return;
         event.preventDefault();
-        select(tabs[next], true);
+        select(visible[next], true);
       });
     });
   });

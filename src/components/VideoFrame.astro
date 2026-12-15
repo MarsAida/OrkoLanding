@@ -131,11 +131,20 @@ const layers = await Promise.all(
     border-bottom: 1px solid var(--line);
   }
 
+  /* macOS pencere düğmeleri: kırmızı, sarı, yeşil. */
   .frame__bar span {
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
-    background: rgba(11, 43, 38, 0.16);
+    background: #ff5f57;
+  }
+
+  .frame__bar span:nth-child(2) {
+    background: #febc2e;
+  }
+
+  .frame__bar span:nth-child(3) {
+    background: #28c840;
   }
 
   .frame__viewport {
