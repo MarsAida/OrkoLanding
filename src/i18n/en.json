@@ -6,7 +6,7 @@
     "langName": "English",
     "title": "Orko | Enterprise AI agent platform",
     "description": "AI agents that connect to your systems. Build, test and run agents that chat, talk and handle phone calls, all from one place. Karaca's assistants run on Orko every day.",
-    "ogImageAlt": "Orko: AI agents, proven in production."
+    "ogImageAlt": "Orko: AI agents that connect to your systems."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -49,12 +49,12 @@
       "scenes": [
         {
           "label": "Mobile app",
-          "customer": "Looking for a gift for my mom, around $60.",
+          "customer": "Looking for a gift for my mom, around 2,000 TL.",
           "agent": "I found three tea sets in your budget. Want to see the ones in stock?"
         },
         {
           "label": "In-store kiosk",
-          "customer": "What's the difference between these two pot sets?",
+          "customer": "What's the difference between these two cookware sets?",
           "agent": "The left one is cast iron, the right one steel. The right one also works on induction."
         },
         {
@@ -161,7 +161,7 @@
       },
       "aida": {
         "label": "Mobile app",
-        "question": "Looking for a gift for my mom, around $60.",
+        "question": "Looking for a gift for my mom, around 2,000 TL.",
         "answer": "I found three tea sets in your budget:",
         "products": [
           "Porcelain set",
@@ -202,7 +202,7 @@
         "summary": "Kitchen comes first, followed by tableware:"
       }
     },
-    "statsNote": "Figures cover the period since the assistants went live.",
+    "statsNote": "The 7% and 40% figures cover the period since the assistants went live.",
     "highlight": "They came through two Black Fridays without a hitch."
   },
   "paths": {
@@ -286,7 +286,7 @@
         "body": "A reply to a customer, or a record written to your system, waits for a person's approval at any step you choose."
       },
       "knowledge": {
-        "title": "Knowledge Base",
+        "title": "Knowledge base",
         "body": "PDFs, spreadsheets, web pages, product catalogues: the agent grounds its answers in your own knowledge."
       },
       "integrations": {
@@ -319,7 +319,7 @@
       },
       {
         "question": "What's included in a free account?",
-        "answer": "Templates, the flow editor, Copilot, the Playground, the Knowledge Base and the chat widget for your site are all available. We don't ask for a credit card; trial credit is ready in your account, and if it runs out you ask for more from inside the app. Advanced features such as custom code, background jobs and phone lines are switched on after a call with us.",
+        "answer": "Templates, the flow editor, Copilot, the playground, the knowledge base and the chat widget for your site are all available. We don't ask for a credit card; trial credit is ready in your account, and if it runs out you ask for more from inside the app. Advanced features such as custom code, background jobs and phone lines are switched on after a call with us.",
         "anchor": ""
       },
       {

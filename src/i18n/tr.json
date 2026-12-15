@@ -6,7 +6,7 @@
     "langName": "Türkçe",
     "title": "Orko | Kurumsal yapay zekâ ajan platformu",
     "description": "Sistemlerinize bağlanan yapay zekâ ajanları. Yazışan, konuşan, telefonda görüşen ajanları Orko'da kurun, deneyin ve tek yerden yönetin. Karaca'nın asistanları her gün Orko'da çalışıyor.",
-    "ogImageAlt": "Orko: Sahada kendini kanıtlamış yapay zekâ ajanları."
+    "ogImageAlt": "Orko: Sistemlerinize bağlanan yapay zekâ ajanları."
   },
   "a11y": {
     "skipToContent": "İçeriğe geç",
@@ -202,7 +202,7 @@
         "summary": "Mutfak grubu ilk sırada, sofra ürünleri onu izliyor:"
       }
     },
-    "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar.",
+    "statsNote": "%7 ve %40, asistanların yayına alınmasından bugüne kadarki dönemi kapsar.",
     "highlight": "İki Black Friday'i de sorunsuz geçirdi."
   },
   "paths": {
@@ -319,7 +319,7 @@
       },
       {
         "question": "Ücretsiz hesapta neler var?",
-        "answer": "Şablonlar, akış editörü, Copilot, Playground, bilgi bankası ve sitenize koyacağınız sohbet penceresi açık. Kredi kartı istemiyoruz; deneme krediniz hesabınızda hazır gelir, yetmezse uygulamanın içinden daha fazlasını istersiniz. Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi gelişmiş özellikler görüşme sonrasında açılır.",
+        "answer": "Şablonlar, akış editörü, Copilot, deneme alanı, bilgi bankası ve sitenize koyacağınız sohbet penceresi açık. Kredi kartı istemiyoruz; deneme krediniz hesabınızda hazır gelir, yetmezse uygulamanın içinden daha fazlasını istersiniz. Özel kod çalıştırma, arka plan görevleri ve telefon hattı gibi gelişmiş özellikler görüşme sonrasında açılır.",
         "anchor": ""
       },
       {
