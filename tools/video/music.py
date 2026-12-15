@@ -12,6 +12,9 @@ BAR = 2.1            # sn; ~114 BPM. Sahne sınırları (4.2 / 12.4 / 18.6 / 29.
 BEAT = BAR / 4
 DUR = float(sys.argv[2]) if len(sys.argv) > 2 else 34.5
 N = int(DUR * SR)
+# Katmanların girdiği ölçüler (ortam değişkeniyle değiştirilebilir): arpej, bas+vuruş, zil, kapanış.
+import os
+ARP, DRUM, HAT, OUTRO = (int(os.environ.get(k, d)) for k, d in (('ARP', 2), ('DRUM', 6), ('HAT', 9), ('OUTRO', 14)))
 rng = np.random.default_rng(7)
 
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
@@ -69,17 +72,17 @@ for b in range(BARS):
     t0 = b * BAR; c = chord_at(b)
     if b % 2 == 0:                                     # ped: iki ölçülük akor
         for m in c['pad']: place(pad, pad_note(m, 2 * BAR + 1.7), t0 - 0.5 if b else t0)
-    if b >= 2:                                         # arpej: 2. sahneyle girer (sekizlikler)
-        gain = 1.0 if b < 14 else 0.6
+    if b >= ARP:                                       # arpej (sekizlikler)
+        gain = 1.0 if b < OUTRO else 0.6
         for k in range(8):
-            if b >= 14 and k % 2: continue             # kapanışta seyrelir
+            if b >= OUTRO and k % 2: continue          # kapanışta seyrelir
             place(arp, pluck(c['arp'][k], (0.9 if k % 2 == 0 else 0.6) * gain), t0 + k * BEAT / 2)
-    if b >= 6:                                         # bas ve vuruş: Karaca sahnesiyle girer
+    if b >= DRUM:                                      # bas ve vuruş
         place(bass, bass_note(c['bass'], BEAT * 2.4), t0)
         place(bass, bass_note(c['bass'], BEAT * 1.4) * 0.8, t0 + 2.5 * BEAT)
-        if b < 14:
+        if b < OUTRO:
             place(drums, kick(), t0); place(drums, kick() * 0.8, t0 + 2 * BEAT)
-    if 9 <= b < 14:                                    # ürün ekranlarında hafif hi-hat
+    if HAT <= b < OUTRO:                               # hafif hi-hat
         for k in (1, 3, 5, 7): place(hats, hat() * (0.9 if k in (3, 7) else 0.6), t0 + k * BEAT / 2)
 
 # arpeje noktalı sekizlik yankı
@@ -99,10 +102,10 @@ st = np.stack([L, R], axis=1)
 st = hp(st.T, 28).T
 # bölüm bölüm yükselen ana seviye: giriş sakin, Karaca sahnesinden itibaren tam
 tt = np.arange(N) / SR
-level = np.interp(tt, [0, 4.2, 12.0, 12.8, DUR], [0.62, 0.74, 0.86, 1.0, 1.0])
+level = np.interp(tt, [0, ARP * BAR, DRUM * BAR - 0.6, DRUM * BAR + 0.2, DUR], [0.62, 0.74, 0.86, 1.0, 1.0])
 st *= level[:, None]
 # giriş ve çıkış
-fi = int(0.6 * SR); fo = int(3.2 * SR)
+fi = int(0.6 * SR); fo = int(min(3.2, DUR * 0.14) * SR)
 st[:fi] *= np.linspace(0, 1, fi)[:, None] ** 2; st[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.6
 st = np.tanh(st / np.abs(st).max() * 1.35) / np.tanh(1.35) * 0.82          # yumuşak sınırlama, tepe ~ -1.7 dBFS
 wavfile.write(sys.argv[1], SR, (st * 32767).astype(np.int16))

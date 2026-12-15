@@ -17,3 +17,4 @@
 ## Müzik
 `music.py` telifsiz arka plan müziğini kodla üretir (numpy + scipy; `pip install -r requirements-music.txt`): `python music.py muzik.wav 34.5`. Ölçü 2,1 sn; sahne geçişleri ölçü başlarına denk gelir. Videoya gömmek için:
 `ffmpeg -i video.mp4 -i muzik.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-16:TP=-1.5 -c:a aac -b:a 192k -shortest cikti.mp4`
+Şablon videoları (18,6 sn) için kısa sürüm: `ARP=2 DRUM=4 HAT=5 OUTRO=7 python music.py kisa.wav 18.6`.
