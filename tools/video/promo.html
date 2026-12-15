@@ -10,9 +10,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--mint);font
 .big{font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1.02}
 .abs{position:absolute}
 .brand{position:absolute;left:84px;bottom:72px;height:44px}
+/* Mint zeminde logo beyaz bir kutunun içinde durur (yeşil işaret yeşil zeminde kaybolmasın). */
+.chip{position:absolute;left:84px;bottom:60px;padding:14px 22px;border-radius:16px;background:#fff;display:flex} .chip img{height:40px;display:block}
 /* S1 */
 #s1{background:var(--mint)} #s1 .eyebrow{left:84px;top:300px;font-size:34px;font-weight:600}
-#s1 h1{left:84px;top:372px;font-size:106px;width:960px;white-space:nowrap} #s1 h1 span{display:block}
+#s1 h1{left:84px;top:372px;font-size:94px;width:912px;white-space:nowrap} #s1 h1 span{display:block}
 /* S2 */
 #s2{background:var(--mint)} #s2 h2{left:84px;top:104px;font-size:76px;width:920px}
 .pill{position:absolute;left:72px;width:330px;height:66px;border-radius:33px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;font-size:27px;font-weight:600}
@@ -37,16 +39,16 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--mint);font
 .win img{display:block;width:1240px;height:775px}
 .steps{position:absolute;right:84px;bottom:90px;display:flex;gap:12px} .steps i{display:block;width:64px;height:6px;border-radius:3px;background:rgba(11,43,38,.16);overflow:hidden} .steps i b{display:block;height:100%;background:var(--ink);transform-origin:left}
 /* S5 */
-#s5{background:var(--mint)} #s5 .logo{left:84px;top:330px;height:112px}
-#s5 h2{left:84px;top:520px;font-size:104px;width:930px}
+#s5{background:var(--mint)} #s5 .logo{left:84px;top:300px;padding:26px 38px;border-radius:26px;background:#fff} #s5 .logo img{height:84px;display:block}
+#s5 h2{left:84px;top:540px;font-size:104px;width:930px}
 #s5 .btn{left:84px;top:900px;height:96px;padding:0 48px;border-radius:16px;background:var(--ink);color:#fff;font-size:40px;font-weight:700;display:flex;align-items:center}
 #s5 .url{left:84px;top:1040px;font-size:44px;font-weight:700}
 </style></head><body>
 <div class="s" id="s1"><p class="abs eyebrow" id="s1e"></p><h1 class="abs big" id="s1h"></h1></div>
-<div class="s" id="s2"><h2 class="abs big" id="s2h"></h2><div id="pills"></div><svg id="lines" width="90" height="1350"></svg><div class="abs" id="hub"><img src="../../src/assets/logos/orko-mark.png"></div><div class="abs" id="card"><p class="lab" id="clab"></p><p class="bub c" id="cq"></p><p class="bub a" id="ca"></p></div><img class="brand" src="../../src/assets/logos/logo.png"></div>
+<div class="s" id="s2"><h2 class="abs big" id="s2h"></h2><div id="pills"></div><svg id="lines" width="90" height="1350"></svg><div class="abs" id="hub"><img src="../../src/assets/logos/orko-mark.png"></div><div class="abs" id="card"><p class="lab" id="clab"></p><p class="bub c" id="cq"></p><p class="bub a" id="ca"></p></div><div class="chip"><img src="../../src/assets/logos/logo.png"></div></div>
 <div class="s" id="s3"><img class="abs logo" src="../../src/assets/customers/karaca.svg"><h2 class="abs" id="s3h" style="font-weight:600;line-height:1.2"></h2><div id="stats"></div><img class="brand" src="../../src/assets/logos/logo-dark.png"></div>
 <div class="s" id="s4"><p class="abs cap big" id="s4c"></p><p class="abs sub" id="s4s"></p><div id="wins"></div><div class="steps" id="steps"></div><img class="brand" src="../../src/assets/logos/logo.png"></div>
-<div class="s" id="s5"><img class="abs logo" src="../../src/assets/logos/logo.png"><h2 class="abs big" id="s5h"></h2><div class="abs btn" id="s5b"></div><p class="abs url" id="s5u"></p></div>
+<div class="s" id="s5"><div class="abs logo"><img src="../../src/assets/logos/logo.png"></div><h2 class="abs big" id="s5h"></h2><div class="abs btn" id="s5b"></div><p class="abs url" id="s5u"></p></div>
 <script>
 const LANG = new URLSearchParams(location.search).get('lang') || 'tr';
 const T = {
@@ -55,14 +57,14 @@ const T = {
   chats: [{ i: 1, icon: 'smartphone', lab: 'Mobil uygulama', q: 'Annem için hediye arıyorum, 2.000 TL civarı.', a: 'Bütçenize uyan üç çay seti buldum. Stokta olanları göstereyim mi?' }, { i: 3, icon: 'phone', lab: 'Telefon', q: 'Siparişim hâlâ gelmedi.', a: 'Kaydınızı açtım ve ekibe ilettim.' }],
   s3: 'Karaca’nın yapay zekâ asistanları her gün Orko’da çalışıyor.',
   stats: [['%', 7, '', 'satış dönüşümünde artış'], ['%', 40, '', 'müşteri hizmetlerine gelen yükte azalma'], ['', 600, '+', 'mağaza çalışanının yardımcısı'], ['', 50000, '+', 'haftada yanıtlanan istek']],
-  shots: [['flowBuild-c', 'Kurun.', 'İş kurallarınızı sürükleyip bırakarak dizin.'], ['flowDebug-b', 'Deneyin.', 'Her adımda ne olduğunu görün.'], ['flowPlay-b', 'Konuşun.', 'Yayına almadan yanıtını görün.'], ['tplQa-b', 'Onaylayın.', 'Yanıt, siz onaylamadan gitmez.']],
+  shots: [['flowBuild-c', 'Kurun.', 'İş kurallarınızı sürükleyip bırakarak dizin.'], ['flowRag', 'Öğretin.', 'Ajan yanıtını sizin bilginize dayandırsın.'], ['flowDebug-b', 'Deneyin.', 'Her adımda ne olduğunu görün.'], ['flowPlay-b', 'Konuşun.', 'Yayına almadan yanıtını görün.']],
   s5: ['İlk ajanınızı', 'bugün kurun.'], btn: 'Ücretsiz deneyin', url: 'orko.cloud', loc: 'tr-TR' },
  en: { eyebrow: 'Enterprise AI agent platform', h1: ['AI agents that', 'connect to', 'your systems.'], s2: 'Wherever your customers are, your agent is there.',
   pills: ['Website', 'Mobile app', 'In-store kiosk', 'Phone', 'Marketplaces', 'Email and calendar', 'Batch jobs', 'API'],
   chats: [{ i: 1, icon: 'smartphone', lab: 'Mobile app', q: 'Looking for a gift for my mom, around 2,000 TL.', a: 'I found three tea sets in your budget. Want to see the ones in stock?' }, { i: 3, icon: 'phone', lab: 'Phone', q: 'My order still hasn’t arrived.', a: 'I’ve opened a ticket and passed it to the team.' }],
   s3: 'Karaca’s AI assistants run on Orko every day.',
   stats: [['', 7, '%', 'higher sales conversion'], ['', 40, '%', 'less load on customer service'], ['', 600, '+', 'store staff with an assistant'], ['', 50000, '+', 'requests answered each week']],
-  shots: [['flowBuild-c', 'Build.', 'Lay out your business rules by drag and drop.'], ['flowDebug-b', 'Test.', 'See what happens at every step.'], ['flowPlay-b', 'Talk.', 'See the answer before you go live.'], ['tplQa-b', 'Approve.', 'Nothing is sent until you approve it.']],
+  shots: [['flowBuild-c', 'Build.', 'Lay out your business rules by drag and drop.'], ['flowRag', 'Teach.', 'Ground every answer in your own knowledge.'], ['flowDebug-b', 'Test.', 'See what happens at every step.'], ['flowPlay-b', 'Talk.', 'See the answer before you go live.']],
   s5: ['Build your first', 'agent today.'], btn: 'Try it free', url: 'orko.cloud', loc: 'en-US' } }[LANG];
 const ICON = n => `../../node_modules/lucide-static/icons/${n}.svg`;
 const PICONS = ['globe', 'smartphone', 'mic', 'phone', 'store', 'mail', 'layers', 'braces'];
@@ -111,7 +113,7 @@ window.render = function (t) {
   const a4 = SC.s4[0], each = (SC.s4[1] - a4) / T.shots.length; const idx = Math.min(T.shots.length - 1, Math.max(0, Math.floor((t - a4) / each)));
   $('s4c').textContent = T.shots[idx][1]; $('s4s').textContent = T.shots[idx][2];
   const lt = t - (a4 + idx * each); show($('s4c'), lt, .05, .4, 40); show($('s4s'), lt, .2, .4, 20);
-  document.querySelectorAll('.win').forEach((w, i) => { const l = t - (a4 + i * each); const inK = eo(pr(l, 0, .55)), outK = i === T.shots.length - 1 ? 0 : pr(l, each - .3, .3); w.style.opacity = i === idx || (i === idx - 1 && false) ? inK * (1 - outK) : 0; const pan = [-110, -220, -120, -220][i] * eio(pr(l, .5, each - .6)); w.style.transform = `translate(${pan + (1 - inK) * 80}px, ${(1 - inK) * 30}px)`; });
+  document.querySelectorAll('.win').forEach((w, i) => { const l = t - (a4 + i * each); const inK = eo(pr(l, 0, .55)), outK = i === T.shots.length - 1 ? 0 : pr(l, each - .3, .3); w.style.opacity = i === idx || (i === idx - 1 && false) ? inK * (1 - outK) : 0; const pan = [-110, -120, -220, -120][i] * eio(pr(l, .5, each - .6)); w.style.transform = `translate(${pan + (1 - inK) * 80}px, ${(1 - inK) * 30}px)`; });
   document.querySelectorAll('#steps b').forEach((b, i) => b.style.transform = `scaleX(${pr(t, a4 + i * each, each)})`);
   // S5
   const a5 = SC.s5[0]; show(document.querySelector('#s5 .logo'), t, a5 + .1); [...$('s5h').children].forEach((s, i) => show(s, t, a5 + .35 + i * .2, .6, 50)); show($('s5b'), t, a5 + 1.0); show($('s5u'), t, a5 + 1.25);

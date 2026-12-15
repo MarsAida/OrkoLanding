@@ -8,4 +8,5 @@
 
 - Metinler ve sahne süreleri `promo.html` içindeki `T` ve `SC` nesnelerinde; `?lang=en` İngilizce sürüm.
 - Ses yok; müzik sonradan eklenecek.
-- Sahneler: başlık · kanallar ve konuşma · Karaca rakamları · dört ürün ekranı (Kurun, Deneyin, Konuşun, Onaylayın) · çağrı.
+- Sahneler: başlık · kanallar ve konuşma · Karaca rakamları · dört ürün ekranı (Kurun, Öğretin, Deneyin, Konuşun) · çağrı.
+- Mint zeminde logo beyaz kutu içinde gösterilir. Şablonlara özel kısa videolar (ör. e-ticaret soru-cevap onay akışı) ayrı kurgular olarak planlandı; bu video platformu anlatır.
