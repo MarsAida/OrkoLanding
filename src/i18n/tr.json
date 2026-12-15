@@ -419,12 +419,34 @@
     "tplVoice": "Sesli asistan şablonunda ses ve konuşma ayarları",
     "tplSummary": "Yorum özeti şablonunda üslup notları ve yorum girişi",
     "tplImage": "Görsel dönüştürme şablonunda oluşturma ayarları",
-    "flowPlay": "Deneme alanında ajanla yapılan bir konuşma: hediye sorusu ve ürün önerileri"
+    "flowPlay": "Deneme alanında ajanla yapılan bir konuşma: hediye sorusu ve ürün önerileri",
+    "flowResources": "Akış editöründe kaynaklar paneli: modeller, promptlar, çıktılar, araçlar, MCP ve OpenAPI bağlantıları",
+    "flowRag": "Bilgi bankası ekranı: iade, kargo ve garanti gibi kayıtların listesi"
   },
   "showcase": {
     "title": "Orko'yu iş başında görün.",
     "tryLink": "Bu şablonu deneyin",
     "items": {
+      "flowBuild": {
+        "name": "Akış editörü",
+        "sentence": "İş kurallarınızı sürükleyip bırakarak dizin ya da Copilot'a anlatın."
+      },
+      "flowResources": {
+        "name": "Kaynaklar",
+        "sentence": "Modeller, promptlar, araçlar, MCP ve OpenAPI bağlantıları: akışın kullandığı her şey tek panelde."
+      },
+      "flowDebug": {
+        "name": "Adım adım deneme",
+        "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
+      },
+      "flowPlay": {
+        "name": "Deneme alanı",
+        "sentence": "Kurduğunuz ajanla konuşun; yanıtını yayına almadan görün."
+      },
+      "flowRag": {
+        "name": "Bilgi bankası",
+        "sentence": "Ajanın yanıtlarını dayandıracağı bilgiyi ekleyin; kayıt girin ya da dosya yükleyin."
+      },
       "tplGallery": {
         "name": "Tüm şablonlar",
         "sentence": "Sekiz hazır şablondan birini seçin, formu doldurun."
@@ -460,18 +482,6 @@
       "tplImage": {
         "name": "Görsel dönüştürme",
         "sentence": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu."
-      },
-      "flowBuild": {
-        "name": "Akış editörü",
-        "sentence": "İş kurallarınızı sürükleyip bırakarak dizin ya da Copilot'a anlatın."
-      },
-      "flowDebug": {
-        "name": "Adım adım deneme",
-        "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
-      },
-      "flowPlay": {
-        "name": "Deneme alanı",
-        "sentence": "Kurduğunuz ajanla konuşun; yanıtını yayına almadan görün."
       }
     },
     "groups": {

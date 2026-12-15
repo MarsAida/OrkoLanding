@@ -419,12 +419,34 @@
     "tplVoice": "Voice and speech settings in the Voice Agent template",
     "tplSummary": "Tone notes and review input in the Comment Summary template",
     "tplImage": "Generation settings in the Image to Image template",
-    "flowPlay": "A conversation with the agent in the playground: a gift question and product suggestions"
+    "flowPlay": "A conversation with the agent in the playground: a gift question and product suggestions",
+    "flowResources": "Resources panel in the flow editor: models, prompts, outputs, tools, MCP and OpenAPI connections",
+    "flowRag": "Knowledge base screen listing records such as returns, shipping and warranty"
   },
   "showcase": {
     "title": "See Orko at work.",
     "tryLink": "Try this template",
     "items": {
+      "flowBuild": {
+        "name": "Flow editor",
+        "sentence": "Lay out your business rules by drag and drop, or describe them to Copilot."
+      },
+      "flowResources": {
+        "name": "Resources",
+        "sentence": "Models, prompts, tools, MCP and OpenAPI connections: everything the flow uses, in one panel."
+      },
+      "flowDebug": {
+        "name": "Step-by-step testing",
+        "sentence": "See what went in, what came out and which decision was made at every step."
+      },
+      "flowPlay": {
+        "name": "Playground",
+        "sentence": "Talk to the agent you built and see its answers before going live."
+      },
+      "flowRag": {
+        "name": "Knowledge base",
+        "sentence": "Add the knowledge your agent grounds its answers in; enter records or upload files."
+      },
       "tplGallery": {
         "name": "All templates",
         "sentence": "Pick one of eight ready-made templates and fill in the form."
@@ -460,18 +482,6 @@
       "tplImage": {
         "name": "Image to Image",
         "sentence": "Restage photos from a written instruction, one by one or in bulk."
-      },
-      "flowBuild": {
-        "name": "Flow editor",
-        "sentence": "Lay out your business rules by drag and drop, or describe them to Copilot."
-      },
-      "flowDebug": {
-        "name": "Step-by-step testing",
-        "sentence": "See what went in, what came out and which decision was made at every step."
-      },
-      "flowPlay": {
-        "name": "Playground",
-        "sentence": "Talk to the agent you built and see its answers before going live."
       }
     },
     "groups": {

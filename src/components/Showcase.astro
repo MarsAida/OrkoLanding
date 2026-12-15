@@ -22,7 +22,7 @@ const s = dict.showcase;
 type ItemId = keyof typeof s.items & MediaId;
 const items = Object.entries(s.items) as [ItemId, (typeof s.items)['tplSurvey']][];
 const tryLinks = templateTryLinks as Partial<Record<ItemId, string>>;
-/** Üstteki ikili seçici listeyi iki gruba böler: hazır şablonlar ve kendi akışınız. */
+/** Üstteki ikili seçici listeyi iki gruba böler: platform (varsayılan) ve hazır şablonlar. */
 const groupOf = (id: string) => (id.startsWith('flow') ? 'flow' : 'templates');
 ---
 
@@ -34,7 +34,7 @@ const groupOf = (id: string) => (id.startsWith('flow') ? 'flow' : 'templates');
     <div class="show__side" data-reveal>
     <div class="show__switch" role="group" aria-label={s.groupsLabel}>
       {
-        (['templates', 'flow'] as const).map((group, i) => (
+        (['flow', 'templates'] as const).map((group, i) => (
           <button type="button" class="show__seg" aria-pressed={i === 0 ? 'true' : 'false'} data-group-switch={group}>
             {s.groups[group]}
           </button>
@@ -49,7 +49,7 @@ const groupOf = (id: string) => (id.startsWith('flow') ? 'flow' : 'templates');
             role="tab"
             class="show__tab"
             data-group={groupOf(id)}
-            hidden={groupOf(id) !== 'templates'}
+            hidden={groupOf(id) !== 'flow'}
             id={`show-tab-${id}`}
             aria-selected={index === 0 ? 'true' : 'false'}
             aria-controls="show-panel"

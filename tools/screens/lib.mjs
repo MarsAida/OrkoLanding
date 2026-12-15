@@ -29,6 +29,7 @@ export async function mask(page, map) {
 
 import { writeFileSync } from 'node:fs';
 export async function snap(page, path) {
+  await page.bringToFront().catch(() => {}); // sekme arka plandaysa ekran görüntüsü süresiz bekler
   await page._cdp.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 750, deviceScaleFactor: 2, mobile: false });
   await page.waitForTimeout(250);
   const { data } = await page._cdp.send('Page.captureScreenshot', { format: 'png' });
@@ -84,6 +85,7 @@ export async function persistMask(page, pairs) {
   await page.evaluate(fn, pairs);
 }
 export async function snapClip(page, path, clip) {
+  await page.bringToFront().catch(() => {});
   await page._cdp.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 750, deviceScaleFactor: 2, mobile: false });
   await page.waitForTimeout(250);
   const { data } = await page._cdp.send('Page.captureScreenshot', { format: 'png', clip: { ...clip, scale: 1 } });
