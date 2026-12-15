@@ -44,7 +44,7 @@
     "lead": "Yazışan, konuşan, telefonda görüşen ajanları Orko'da kurun, deneyin ve tek yerden yönetin.",
     "primaryCta": "Demo isteyin",
     "secondaryCta": "Ücretsiz deneyin",
-    "trialNote": "Ücretsiz hesap, kredi kartı yok. İlk asistanınızı dakikalar içinde deneyin.",
+    "trialNote": "Ücretsiz hesap, kredi kartı yok. İlk ajanınızı dakikalar içinde deneyin.",
     "chat": {
       "scenes": [
         {
@@ -214,7 +214,7 @@
         "audience": "Bugün denemek isteyenler için.",
         "points": [
           "Formu doldurun, çalışsın; akış çizmek, kod yazmak yok.",
-          "Asistan, e-ticaret soru-cevap, sesli anket ve beş şablon daha.",
+          "Ajan, e-ticaret soru-cevap, sesli anket ve beş şablon daha.",
           "Dar gelirse tek tıkla serbest akışa çevirin."
         ],
         "cta": "Ücretsiz deneyin",
@@ -309,7 +309,7 @@
     "items": [
       {
         "question": "Hazır bir chatbot'tan farkı ne?",
-        "answer": "Orko tek bir sohbet penceresi değil. Aynı ajanı sitenizde, uygulamanızda, mağazanızda, telefonda ve arka plan işlerinizde çalıştıran bir platform. Ajan yalnızca yanıt vermez; sistemlerinize bağlanır, işlem yapar, gerektiğinde bir kişinin onayını bekler.",
+        "answer": "Orko tek bir sohbet penceresi değil. Ajanlarınızı sitenizde, uygulamanızda, mağazanızda, telefonda ve arka plan işlerinizde çalıştıran bir platform. Ajan yalnızca yanıt vermez; sistemlerinize bağlanır, işlem yapar, gerektiğinde bir kişinin onayını bekler.",
         "anchor": ""
       },
       {
@@ -348,7 +348,7 @@
   },
   "demo": {
     "title": "Senaryonuzu anlatın, nasıl kuracağımızı gösterelim.",
-    "body": "Yarım saatlik bir görüşmede ihtiyacınızı dinleyelim, Orko'nun sizin sistemlerinizle nasıl çalışacağını birlikte konuşalım.",
+    "body": "Yarım saatlik bir görüşme yeter.",
     "emailLabel": "E-posta",
     "form": {
       "label": "Demo talep formu",
@@ -411,12 +411,12 @@
     "tplGallery": "Orko'da yeni proje penceresi: sekiz hazır şablon",
     "tplSurvey": "Sesli anket şablonunda soruların düzenlendiği ekran",
     "tplQa": "E-ticaret soru-cevap şablonunda onay ekranı: müşteri sorusu, yanıt taslağı, dayandığı kaynak ve onay düğmeleri",
-    "tplAgent": "Asistan şablonunda persona ve hazır rol seçimi",
+    "tplAgent": "Ajan şablonunda persona ve hazır rol seçimi",
     "flowBuild": "Orko akış editörü: solda adımlar, ortada ajan akışı",
     "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli",
     "tplAnalysis": "Yorum analizi şablonunda değerlendirme ölçütleri ekranı",
     "tplSearch": "Ürün arama şablonunda katalog özeti ve ürün ekleme formu",
-    "tplVoice": "Sesli asistan şablonunda ses ve konuşma ayarları",
+    "tplVoice": "Sesli ajan şablonunda ses ve konuşma ayarları",
     "tplSummary": "Yorum özeti şablonunda üslup notları ve yorum girişi",
     "tplImage": "Görsel dönüştürme şablonunda oluşturma ayarları",
     "flowPlay": "Deneme alanında ajanla yapılan bir konuşma: hediye sorusu ve ürün önerileri",
@@ -452,11 +452,11 @@
         "sentence": "Sekiz hazır şablondan birini seçin, formu doldurun."
       },
       "tplAgent": {
-        "name": "Asistan",
-        "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
+        "name": "Ajan",
+        "sentence": "Sitenizde kendi bilginizle konuşan bir ajan."
       },
       "tplVoice": {
-        "name": "Sesli asistan",
+        "name": "Sesli ajan",
         "sentence": "Sesi, üslubu ve araçları ayarlanabilen gerçek zamanlı sesli ajan."
       },
       "tplQa": {

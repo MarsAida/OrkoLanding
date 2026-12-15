@@ -290,11 +290,12 @@ const paths = channels.map((_, i) => {
     display: grid;
   }
 
+  /* Kısa sahneler kartta dikeyde ortalanır; altta boşluk birikmez. */
   .scene {
     grid-area: 1 / 1;
     display: grid;
     gap: 10px;
-    align-content: start;
+    align-content: center;
   }
 
   .scene:not(:first-child) {
@@ -430,7 +431,7 @@ const paths = channels.map((_, i) => {
     }
 
     .hero__title {
-      font-size: clamp(2.5rem, 3.9vw, 3.75rem);
+      font-size: clamp(2.75rem, 4.3vw, 4.125rem);
     }
 
     .hero__frame {

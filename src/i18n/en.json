@@ -44,7 +44,7 @@
     "lead": "Build, test and run agents that chat, talk and handle phone calls, all from one place.",
     "primaryCta": "Book a demo",
     "secondaryCta": "Try it free",
-    "trialNote": "Free account, no credit card. Try your first assistant in minutes.",
+    "trialNote": "Free account, no credit card. Try your first agent in minutes.",
     "chat": {
       "scenes": [
         {
@@ -54,8 +54,8 @@
         },
         {
           "label": "In-store kiosk",
-          "customer": "What's the difference between these two cookware sets?",
-          "agent": "The left one is cast iron, the right one steel. The right one also works on induction."
+          "customer": "How do these two cookware sets differ?",
+          "agent": "Left is cast iron, right is steel. The steel one works on induction too."
         },
         {
           "label": "Phone",
@@ -214,7 +214,7 @@
         "audience": "For those who want to try it today.",
         "points": [
           "Fill in a form and it runs; no flows to draw, no code to write.",
-          "Assistant, e-commerce Q&A, voice survey and five more templates.",
+          "Agent, e-commerce Q&A, voice survey and five more templates.",
           "If it feels too narrow, turn it into a free-form flow in one click."
         ],
         "cta": "Try it free",
@@ -309,7 +309,7 @@
     "items": [
       {
         "question": "How is this different from an off-the-shelf chatbot?",
-        "answer": "Orko isn't a single chat window. It's a platform that runs the same agent on your site, in your app, in your stores, on the phone and in your background jobs. The agent doesn't just answer; it connects to your systems, takes action, and waits for a person's approval when needed.",
+        "answer": "Orko isn't a single chat window. It's a platform that runs your agents on your site, in your app, in your stores, on the phone and in your background jobs. The agent doesn't just answer; it connects to your systems, takes action, and waits for a person's approval when needed.",
         "anchor": ""
       },
       {
@@ -348,7 +348,7 @@
   },
   "demo": {
     "title": "Tell us your use case. We'll show you how we'd build it.",
-    "body": "In a half-hour call, we'll hear what you need and talk through how Orko would work with your systems.",
+    "body": "A half-hour call is all it takes.",
     "emailLabel": "Email",
     "form": {
       "label": "Demo request form",
@@ -453,7 +453,7 @@
       },
       "tplAgent": {
         "name": "Agent",
-        "sentence": "An assistant on your site that speaks from your own knowledge."
+        "sentence": "An agent on your site that speaks from your own knowledge."
       },
       "tplVoice": {
         "name": "Voice Agent",
