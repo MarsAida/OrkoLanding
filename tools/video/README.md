@@ -13,3 +13,7 @@
 
 ## Şablon videoları
 `template.html` şablona özel ~18 sn'lik kurgudur (ad, üç numaralı adım, çağrı): `TEMPLATE=agent|qa node render.mjs tr <çıktı.mp4>`. Metinler ve ekranlar dosyadaki `ALL` nesnesinde; yalnızca videoda kullanılan ekran görüntüleri `shots/{tr,en}/` altında. Yeni şablon eklemek için `ALL`'a bir giriş (üç adım: başlık, alt cümle, görsel, kaydırma) yeter.
+
+## Müzik
+`music.py` telifsiz arka plan müziğini kodla üretir (numpy + scipy; `pip install -r requirements-music.txt`): `python music.py muzik.wav 34.5`. Ölçü 2,1 sn; sahne geçişleri ölçü başlarına denk gelir. Videoya gömmek için:
+`ffmpeg -i video.mp4 -i muzik.wav -map 0:v -map 1:a -c:v copy -af loudnorm=I=-16:TP=-1.5 -c:a aac -b:a 192k -shortest cikti.mp4`
