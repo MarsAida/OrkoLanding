@@ -30,12 +30,18 @@ import tplAnalysisTr from '../assets/screens/tr/tplAnalysis-b.png';
 import tplAnalysisEn from '../assets/screens/en/tplAnalysis-b.png';
 import tplSearchTr from '../assets/screens/tr/tplSearch.png';
 import tplSearchEn from '../assets/screens/en/tplSearch.png';
+import tplVoiceTr from '../assets/screens/tr/tplVoice.png';
+import tplVoiceEn from '../assets/screens/en/tplVoice.png';
+import tplSummaryTr from '../assets/screens/tr/tplSummary.png';
+import tplSummaryEn from '../assets/screens/en/tplSummary.png';
+import tplImageTr from '../assets/screens/tr/tplImage.png';
+import tplImageEn from '../assets/screens/en/tplImage.png';
 import flowBuildTr from '../assets/screens/tr/flowBuild-c.png';
 import flowBuildEn from '../assets/screens/en/flowBuild-c.png';
 import flowDebugTr from '../assets/screens/tr/flowDebug-b.png';
 import flowDebugEn from '../assets/screens/en/flowDebug-b.png';
 
-export type MediaId = 'hero' | 'tplGallery' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'tplAnalysis' | 'tplSearch' | 'flowBuild' | 'flowDebug';
+export type MediaId = 'hero' | 'tplGallery' | 'tplSurvey' | 'tplQa' | 'tplAgent' | 'tplAnalysis' | 'tplSearch' | 'tplVoice' | 'tplSummary' | 'tplImage' | 'flowBuild' | 'flowDebug';
 
 export interface MediaSource {
   /** Kapak görseli: src/assets altından içe aktarılan görsel ya da public/ altındaki yol. */
@@ -98,6 +104,9 @@ const sources: Record<MediaId, Record<Locale, MediaSource>> = {
   tplAgent: shots(tplAgentTr, tplAgentEn),
   tplAnalysis: shots(tplAnalysisTr, tplAnalysisEn),
   tplSearch: shots(tplSearchTr, tplSearchEn),
+  tplVoice: shots(tplVoiceTr, tplVoiceEn),
+  tplSummary: shots(tplSummaryTr, tplSummaryEn),
+  tplImage: shots(tplImageTr, tplImageEn),
   flowBuild: shots(flowBuildTr, flowBuildEn),
   flowDebug: shots(flowDebugTr, flowDebugEn),
 };

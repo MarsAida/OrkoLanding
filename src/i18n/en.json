@@ -67,7 +67,7 @@
   },
   "karaca": {
     "logoAlt": "Karaca",
-    "statement": "Karaca's AI assistants run on Orko every day, and came through two Black Fridays without a hitch.",
+    "statement": "Karaca's AI assistants run on Orko every day.",
     "stats": [
       {
         "value": "7%",
@@ -196,7 +196,8 @@
         "summary": "Kitchen comes first, followed by tableware:"
       }
     },
-    "statsNote": "Figures cover the period since the assistants went live."
+    "statsNote": "Figures cover the period since the assistants went live.",
+    "highlight": "They came through two Black Fridays without a hitch."
   },
   "paths": {
     "title": "Start the way that suits you.",
@@ -408,7 +409,10 @@
     "flowBuild": "Orko flow editor: steps on the left, the agent flow in the middle",
     "flowDebug": "Debug panel listing each step of the flow with its duration; the path taken is highlighted on the canvas",
     "tplAnalysis": "Evaluation criteria screen in the Comment Analysis template",
-    "tplSearch": "Product Search template: catalogue summary and the add-product form"
+    "tplSearch": "Product Search template: catalogue summary and the add-product form",
+    "tplVoice": "Voice and speech settings in the Voice Agent template",
+    "tplSummary": "Tone notes and review input in the Comment Summary template",
+    "tplImage": "Generation settings in the Image to Image template"
   },
   "showcase": {
     "title": "See Orko at work.",
@@ -422,6 +426,10 @@
         "name": "Agent",
         "sentence": "An assistant on your site that speaks from your own knowledge."
       },
+      "tplVoice": {
+        "name": "Voice Agent",
+        "sentence": "A real-time voice agent with an adjustable voice, tone and tools."
+      },
       "tplQa": {
         "name": "E-commerce Q&A",
         "sentence": "Connect your Trendyol or Hepsiburada store; it answers questions with your store's knowledge."
@@ -434,9 +442,17 @@
         "name": "Comment Analysis",
         "sentence": "Assess reviews against the criteria you define."
       },
+      "tplSummary": {
+        "name": "Comment Summary",
+        "sentence": "Turn hundreds of reviews into a short summary fit for the product page."
+      },
       "tplSearch": {
         "name": "Product Search",
         "sentence": "Search your catalogue by text, by photo or by similar product."
+      },
+      "tplImage": {
+        "name": "Image to Image",
+        "sentence": "Restage photos from a written instruction, one by one or in bulk."
       },
       "flowBuild": {
         "name": "Flow editor",
@@ -446,6 +462,10 @@
         "name": "Step-by-step testing",
         "sentence": "See what went in, what came out and which decision was made at every step."
       }
+    },
+    "groups": {
+      "templates": "Ready-made templates",
+      "flow": "Your own flow"
     }
   }
 }

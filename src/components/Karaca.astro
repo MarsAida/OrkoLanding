@@ -29,8 +29,8 @@ function parseFigure(value: string) {
 type BeyondId = keyof typeof k.beyond.items;
 /** Logolar optik olarak eşitlensin diye yükseklikler ayrı. */
 const beyondLogos: Record<BeyondId, { id: CustomerId; height: number }> = {
-  umvion: { id: 'umvion', height: 28 },
-  alarko: { id: 'alarko', height: 24 },
+  umvion: { id: 'umvion', height: 44 },
+  alarko: { id: 'alarko', height: 26 },
 };
 const beyond = Object.entries(k.beyond.items) as [BeyondId, (typeof k.beyond.items)['umvion']][];
 const beyondIcons = { umvion: 'phone', alarko: 'message-square' } as const;
@@ -49,7 +49,10 @@ const sc = k.scenes;
   <div class="container">
     <div class="karaca__proof" data-reveal>
       <CustomerLogo id="karaca" label={k.logoAlt} height={32} onDark solid class="karaca__logo" />
-      <p class="karaca__statement">{k.statement}</p>
+      <p class="karaca__statement">
+        {k.statement}
+        <strong class="karaca__bf">{k.highlight}</strong>
+      </p>
     </div>
 
     <dl class="stats" data-reveal-stagger>
@@ -268,12 +271,14 @@ const sc = k.scenes;
               <div class="beyond__logo">
                 <CustomerLogo id={beyondLogos[id].id} label={item.logoAlt} height={beyondLogos[id].height} onDark solid />
               </div>
-              <p class="beyond__channel">
-                <Icon name={beyondIcons[id]} size={16} />
-                {item.channel}
-              </p>
-              <h4 class="beyond__name">{item.title}</h4>
-              <p class="beyond__body">{item.body}</p>
+              <div class="beyond__text">
+                <p class="beyond__channel">
+                  <Icon name={beyondIcons[id]} size={16} />
+                  {item.channel}
+                </p>
+                <h4 class="beyond__name">{item.title}</h4>
+                <p class="beyond__body">{item.body}</p>
+              </div>
             </li>
           ))
         }
@@ -305,6 +310,13 @@ const sc = k.scenes;
     font-weight: 500;
     line-height: 1.35;
     text-wrap: balance;
+  }
+
+  /* Black Friday cümlesi kendi satırında, vurgu renginde. */
+  .karaca__bf {
+    display: block;
+    color: var(--mint);
+    font-weight: 700;
   }
 
   .stats {
@@ -768,11 +780,13 @@ const sc = k.scenes;
     list-style: none;
   }
 
+  /* Solda logo kendi kutusunda, sağda metin. */
   .beyond__card {
     display: grid;
-    gap: 12px;
-    align-content: start;
-    padding: 32px;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    padding: 20px;
     border: 1px solid var(--line-on-ink);
     border-radius: var(--radius-media);
     transition: border-color var(--dur-1) var(--ease);
@@ -783,10 +797,19 @@ const sc = k.scenes;
   }
 
   .beyond__logo {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    margin-bottom: 8px;
+    display: grid;
+    place-items: center;
+    min-height: 132px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .beyond__text {
+    display: grid;
+    gap: 10px;
+    align-content: center;
+    padding-block: 8px;
   }
 
   .beyond__channel {
@@ -892,6 +915,16 @@ const sc = k.scenes;
 
     .beyond__card {
       padding: 24px;
+    }
+  }
+  @media (max-width: 1179px) {
+    .beyond__card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .beyond__logo {
+      min-height: 96px;
     }
   }
 </style>

@@ -67,7 +67,7 @@
   },
   "karaca": {
     "logoAlt": "Karaca",
-    "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor; iki Black Friday'i de sorunsuz geçirdi.",
+    "statement": "Karaca'nın yapay zekâ asistanları her gün Orko'da çalışıyor.",
     "stats": [
       {
         "value": "%7",
@@ -196,7 +196,8 @@
         "summary": "Mutfak grubu ilk sırada, sofra ürünleri onu izliyor:"
       }
     },
-    "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar."
+    "statsNote": "Rakamlar, asistanların yayına alınmasından bugüne kadarki dönemi kapsar.",
+    "highlight": "İki Black Friday'i de sorunsuz geçirdi."
   },
   "paths": {
     "title": "Size uyan yoldan başlayın.",
@@ -408,7 +409,10 @@
     "flowBuild": "Orko akış editörü: solda adımlar, ortada ajan akışı",
     "flowDebug": "Hata ayıklama paneli: akışın her adımı süresiyle listeleniyor, izlenen yol tuvalde işaretli",
     "tplAnalysis": "Yorum analizi şablonunda değerlendirme ölçütleri ekranı",
-    "tplSearch": "Ürün arama şablonunda katalog özeti ve ürün ekleme formu"
+    "tplSearch": "Ürün arama şablonunda katalog özeti ve ürün ekleme formu",
+    "tplVoice": "Sesli asistan şablonunda ses ve konuşma ayarları",
+    "tplSummary": "Yorum özeti şablonunda üslup notları ve yorum girişi",
+    "tplImage": "Görsel dönüştürme şablonunda oluşturma ayarları"
   },
   "showcase": {
     "title": "Orko'yu iş başında görün.",
@@ -422,6 +426,10 @@
         "name": "Asistan",
         "sentence": "Sitenize kendi bilginizle konuşan bir asistan."
       },
+      "tplVoice": {
+        "name": "Sesli asistan",
+        "sentence": "Sesi, üslubu ve araçları ayarlanabilen gerçek zamanlı sesli ajan."
+      },
       "tplQa": {
         "name": "E-ticaret soru-cevap",
         "sentence": "Trendyol ya da Hepsiburada mağazanızı bağlayın; sorulara mağaza bilginizle yanıt versin."
@@ -434,9 +442,17 @@
         "name": "Yorum analizi",
         "sentence": "Yorumları kendi belirlediğiniz ölçütlere göre değerlendirin."
       },
+      "tplSummary": {
+        "name": "Yorum özeti",
+        "sentence": "Yüzlerce yorumu ürün sayfasına uygun kısa bir özete dönüştürün."
+      },
       "tplSearch": {
         "name": "Ürün arama",
         "sentence": "Kataloğunuzda metinle, fotoğrafla ya da benzer ürünle arayın."
+      },
+      "tplImage": {
+        "name": "Görsel dönüştürme",
+        "sentence": "Fotoğrafları yazılı talimatla yeniden sahneleyin; tek tek ya da toplu."
       },
       "flowBuild": {
         "name": "Akış editörü",
@@ -446,6 +462,10 @@
         "name": "Adım adım deneme",
         "sentence": "Her adımda ne girdi, ne çıktı, hangi karar verildi, görün."
       }
+    },
+    "groups": {
+      "templates": "Hazır şablonlar",
+      "flow": "Kendi akışınız"
     }
   }
 }
